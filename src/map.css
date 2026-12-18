@@ -12,6 +12,7 @@ header{position:relative;z-index:2;min-height:72px;padding:0 32px;gap:23px;borde
 nav{margin-left:auto;gap:20px}nav button{gap:7px;min-height:44px;font-size:14px;padding:0 5px}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(338px,26vw,410px);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:'map side' 'strip side';min-height:0}
 #map{grid-area:map;position:relative;overflow:hidden;isolation:isolate;user-select:none;touch-action:none;background:#f0ebd6;cursor:grab;outline-offset:-4px}
+#map[aria-busy]::before{content:"正在加载地图…";position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font:18px var(--serif)}
 #map.panning{cursor:grabbing}#map.panning #labels{pointer-events:none}
 #earth,#labels,#terrain,#relief{position:absolute;left:0;top:0;pointer-events:none}
 #earth{width:4608px;height:4096px;transform-origin:0 0;will-change:transform}

@@ -3,6 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f9f6eb">
 <title>城濮之战 · 前632年 | 山河纪年</title>
+<link rel="preload" href="map-data.js" as="script">
+<link rel="preload" href="index.data.js" as="script">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23973c28' rx='4'/%3E%3Cpath d='M7 12V32H33V12M20 6V32' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
 :root{--ink:#203832;--muted:#5c6a5f;--rule:#d9d5c3;--paper:#fbf8ef;--red:#9b361f;--serif:"Noto Serif SC","STSong","Songti SC","SimSun",serif;--shadow:0 3px 16px #31351b18,0 1px 4px #33290f15}
@@ -18,6 +21,7 @@ header{position:relative;z-index:2;min-height:72px;padding:0 32px;gap:23px;borde
 nav{margin-left:auto;gap:20px}nav button{gap:7px;min-height:44px;font-size:14px;padding:0 5px}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(338px,26vw,410px);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:'map side' 'strip side';min-height:0}
 #map{grid-area:map;position:relative;overflow:hidden;isolation:isolate;user-select:none;touch-action:none;background:#f0ebd6;cursor:grab;outline-offset:-4px}
+#map[aria-busy]::before{content:"正在加载地图…";position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font:18px var(--serif)}
 #map.panning{cursor:grabbing}#map.panning #labels{pointer-events:none}
 #earth,#labels,#terrain,#relief{position:absolute;left:0;top:0;pointer-events:none}
 #earth{width:4608px;height:4096px;transform-origin:0 0;will-change:transform}
@@ -251,7 +255,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red)}
  </nav>
 </header>
 <main>
- <section id="map" tabindex="0" aria-label="春秋列国地图，方向键平移，加减键缩放，Home 恢复全图">
+ <section id="map" aria-busy="true" inert tabindex="0" aria-label="春秋列国地图，方向键平移，加减键缩放，Home 恢复全图">
   <canvas id="base" aria-hidden="true"></canvas>
   <div hidden>
    <img id="national-map" data-src="national-map.webp" alt="">
@@ -274,7 +278,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red)}
   </div>
   <div id="compass" aria-hidden="true">北<svg viewBox="0 0 36 49"><path d="M18 1L5 45l13-10 13 10Z" fill="#fff9e8" stroke="currentColor"/><path d="M18 1 5 45l13-10Z" fill="currentColor"/><circle cx="18" cy="26" r="12" stroke="currentColor" fill="none" stroke-width=".7"/></svg></div>
   <div id="tools"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="恢复列国全图" title="恢复列国全图"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-  <div id="legend" role="group" aria-label="图层开关">
+  <div id="legend" hidden role="group" aria-label="图层开关">
    <button type="button" data-layer="areas"><i class="areaKey"></i>活动中心示意</button>
    <button type="button" data-layer="cities"><i class="capital"></i>都邑</button>
    <button type="button" data-layer="sites"><i class="pinKey"></i>史事</button>
@@ -1420,4 +1424,6 @@ $('sources').onclick=()=>dialog('读图与史源',
   '<small>Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data courtesy of the U.S. National Oceanic and Atmospheric Administration.</small>');
 readHash();
 
+map.inert=false;
+map.removeAttribute('aria-busy');
 </script></body></html>

@@ -45,7 +45,10 @@ function render(atlas){
  const picker='<select id="volumePicker" aria-label="朝代与专题">'+volumes.map(([id,v])=>
     '<option value="'+id+'.html'+(v.journeys?'#catalog':'')+'"'+(v===current?' selected':'')+'>'+v.title+(v.timeline&&!v.journeys?' · '+time.westRange({start:v.start,end:v.last}):'')+'</option>').join('')+'</select>';
  const tabs='<div class="volume">'+picker+volumes.map(([path,v])=>'<a href="'+path+'.html'+(v.journeys?'#catalog':'')+'"'+(current===v?' aria-current="page"':'')+'>'+v.title+'</a>').join('')+'</div>';
- html=html.replace('<!-- PERIODS -->',tabs);
+ // The opening view of these two volumes uses the regional tile at desktop sizes.
+ const preload=['west','spring'].includes(atlas.volume)?
+   '<link rel="preload" href="region.webp" as="image" media="(min-width:960px) and (min-height:650px) and (max-height:1260px)">':'';
+ html=html.replace('<!-- PERIODS -->',tabs).replace('<!-- TERRAIN PRELOAD -->',preload);
  if(atlas.journeys){
    html=html.replace('<body>','<body class="journeys">')
     .replace('城濮之战 · 前632年','历史专题').replace('春秋列国地图','历史专题地图').replace('>春秋列国<','>古代列国<')
@@ -66,7 +69,7 @@ function render(atlas){
      .replace('前632年',time.westYear(atlas.start)).replace('周襄王二十年',atlas.royals[0].name).replace('活动中心示意',atlas.west?'封国与王畿':'主要势力范围');
  }
  return html.replace('/* STYLE */',()=>read('src/map.css')+read('src/library.css')+(atlas.journeys?read('src/journeys.css'):timed?read('src/west.css'):''))
- .replace('VOLUME.data.js',(atlas.volume||'index')+'.data.js')
+ .replaceAll('VOLUME.data.js',(atlas.volume||'index')+'.data.js')
  .replace('/* APP */',()=>parts.map(file=>read('src/'+file+'.js')).join('\n'));
 }
 if(!process.argv.includes('--check'))mkdirSync('dist/packs',{recursive:true});
