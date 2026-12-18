@@ -26,7 +26,7 @@ function paintBase(canvas,frame,layers,mode){
   const margin=130;
   // Select coverage from the viewport, not its invisible panning margin.
   const outside=left>0||top>0||left+4608*z<w||top+4096*z<h;
-  const key=[w,h,z,outside,devicePixelRatio,mode,layers.modernBase,layers.relief,layers.borders,layers.wetlands,layers.coasts,layers.modernWater,
+  const key=[w,h,z,outside,devicePixelRatio,mode,domainStamp,layers.domains,layers.modernBase,layers.relief,layers.borders,layers.wetlands,layers.coasts,layers.modernWater,
     ...terrainTiles.map(([key])=>document.getElementById(key).naturalWidth)].join('/');
   if(cached&&cached.key===key&&Math.abs(left-cached.left)<margin&&Math.abs(top-cached.top)<margin){
     canvas.style.transform='translate('+(left-cached.left-margin)+'px,'+(top-cached.top-margin)+'px)';
@@ -95,6 +95,7 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
     stroke(shapes.frontier,'#faf5e5',3.4);
     stroke(shapes.frontier,'#384b65',1.7);
   }
+  if(mode!=='modern'&&layers.domains)paintDomains(ctx,z,coast);
   ctx.save();
   ctx.clip(paleoshore?oldSea:sea,'evenodd');
   const seaTone=ctx.createLinearGradient(1700,0,7000,5000);

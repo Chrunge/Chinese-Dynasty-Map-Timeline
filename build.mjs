@@ -1,3 +1,4 @@
+import {attachDomains} from './tools/domains.mjs';
 import {identities,connectEvents,library,splitJourneys} from './tools/library.mjs';
 import {medievalAtlas,addModern} from './tools/medieval.mjs';
 import {chronologyAtlas} from './tools/han-data.mjs';
@@ -30,6 +31,7 @@ for(const {volume,adapter} of JSON.parse(read('data/volumes.json'))){
  if(v.volume!==volume||prior&&(v.start<prior.last-1||v.start>=prior.start))throw Error('年代缺口或顺序错误 '+volume);
  periods[volume]=v;
 }
+attachDomains(periods);
 const persons=identities();
 const events=connectEvents(periods,persons.people);
 const journeys=journeyAtlas(periods,geo,landscape);
@@ -39,7 +41,7 @@ function render(atlas){
  const timed=!!atlas.timeline;
 
  const viewScripts=atlas.journeys?['catalog','journeys']:timed?['territory','west']:['reader'];
- const parts=['west-period','navigation','geometry','basemap','map','library','dialogs',...viewScripts];
+ const parts=['west-period','navigation','geometry','domains','basemap','map','library','dialogs',...viewScripts];
  let html=read('src/index.html');
  const current=atlas===data?journeys:atlas;
  const picker='<select id="volumePicker" aria-label="朝代与专题">'+volumes.map(([id,v])=>

@@ -3,7 +3,7 @@ const places=new Map(atlas.places.map(p=>[p.id,p]));
 const view=camera(atlas.volume,atlas.home), map=$('map');
 let chapter=atlas.events[atlas.timeline?0:1], place=null;
 let scene=null,route=null;
-const layers={coasts:true,wetlands:true,modernWater:true,areas:true,relief:true,streams:true,nations:true,cities:true,sites:true,land:true,borders:true,modernCities:true};
+const layers={domains:true,coasts:true,wetlands:true,modernWater:true,areas:true,relief:true,streams:true,nations:true,cities:true,sites:true,land:true,borders:true,modernCities:true};
 // Keep the early reconstruction available without projecting it onto later maps.
 function waterDefaults(volume){
   const modernBase=['yuan','ming','qing'].includes(volume);
@@ -139,7 +139,12 @@ function layoutLabels({w,h,left,top,z}){
     if(l.type==='landmark')return l.major?5.1:5.2;
     return 7;
   };
+  let domainsPlaced=false;
   for(const l of labels.slice().sort((a,b)=>rank(a)-rank(b))){
+    if(!domainsPlaced&&rank(l)>3){
+      layoutDomains({w,h,left,top,z},fits,occupy);
+      domainsPlaced=true;
+    }
     const {el,type,record:p,text,angle,xy}=l;
     if(atlas.timeline&&(l.inactive||(type==='site'&&p!==chapter))){el.hidden=true;continue}
     const active=!!chapter&&p===chapter, chosen=!!place&&p===place;
@@ -269,6 +274,7 @@ function redraw(){
   if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
 }
 function layerAvailable(key){
+  if(key==='domains')return !continental&&domainRows.length>0&&mode!=='modern';
   if(key==='relief'||(atlas.journeys&&key==='sites')||(layers.modernBase&&key==='modernWater'))return true;
   return ['modernCities','borders','modernWater'].includes(key)?mode!=='ancient':mode!=='modern';
 }
@@ -364,6 +370,7 @@ map.addEventListener('click',e=>{
 },true);
 
 function applyPeriod(period,originById,records=atlas){
+  setDomains(records.domains,period);
   for(const [id,original] of originById){
     const region=period.active.get(id),p=region||original;
     places.set(id,p);

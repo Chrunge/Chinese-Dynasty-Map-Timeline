@@ -42,6 +42,10 @@ if(atlas.west){
 }
 $('territory').onclick=()=>{
   dialog(atlas.west?westYear(period.year)+' · 分封关系':'版图变迁','<div class="ledger">'+(atlas.west?distribution():transfers())+'</div>');
+  if(atlas.domains){
+    $('content').insertAdjacentHTML('afterbegin','<button class="domainMore">查看疆域与设治图录 →</button>');
+    $('content').querySelector('.domainMore').onclick=()=>openDomains();
+  }
   if(atlas.west)$('groupColors').onchange=e=>{
     layers.fiefs=e.target.checked;
     if(layers.fiefs){layers.areas=layers.nations=true;if(mode==='modern')mode='compare'}

@@ -165,7 +165,7 @@ function renderWest(){
   $('story').innerHTML=(place?'<button data-return class="back">← 回到'+(chapter?.title||'本年')+'</button>':'')+
     '<div class="rubric">'+phase+' · '+caption+(!place&&chapter?.date?' · '+chapter.date.label:'')+'</div><h1>'+label+'</h1>'+compare+
     (events.length>1&&!place?'<div class="chips dual">'+yearLinks(events)+'</div>':'')+
-    body.map(t=>'<p>'+t+'</p>').join('')+
+    domainSummary()+body.map(t=>'<p>'+t+'</p>').join('')+
     (!place&&chapter?personChips(chapter.people)+(chapter.parallels||[]).map(r=>'<a class="crossRef" href="'+r.url+'">对读'+volumes.find(v=>v.volume===r.volume).title+'卷 · '+safe(r.title)+' →</a>').join(''):'')+
     (place?.events?.length?'<div class="chips">'+place.events.map(e=>'<button data-key="'+e.key+'">'+westYear(e.year)+' · '+e.title+'</button>').join('')+'</div>':'')+
     (!atlas.west&&!atlas.dataset&&!place&&chapter?.original?'<p class="geography">'+chapter.how+'</p>':'')+detail+
@@ -183,6 +183,8 @@ function renderWest(){
 function openEvent(key){select(atlas.events.find(e=>e.key===key))}
 $('story').onclick=async e=>{
   const btn=e.target.closest('button');if(!btn)return;stop();
+  if(btn.id==='domainDetails')openDomains();
+  if(btn.id==='domainOverview')fitDomains();
   if(btn.hasAttribute('data-return'))showYear(period.year,chapter?.key,null,{home:true});
   if(btn.dataset.key)openEvent(btn.dataset.key);
   if(btn.dataset.land)locateLand(btn.dataset.land);
@@ -260,6 +262,7 @@ $('sources').onclick=()=>dialog('读图与史源',
   '<h3>'+atlas.title+' · 前'+atlas.start+'年至前'+atlas.last+'年</h3><p>可以逐年拖动，点上排分期跳至一段历史的开头。播放键按顺序展示'+atlas.events.length+'项史事。「版图变迁」可查主要都邑迁移和地区易手。</p>'+
   '<h3>怎样读版图</h3><p>按当年变化后的格局着色，点击“旧地”可回看此前的国都。色块只画较有把握的活动区，留白处也可能有人居住或受诸侯控制。大致分期的年份包括郑人东迁、晋据汾水上游、齐在莒地和燕在辽东的发展。</p>'+
   '<p>君主与史事沿用《中国朝代时间线》。春秋参照《春秋》《左传》，战国参照《史记·六国年表》及各国世家。晋从前453年起与三家并列，前376年后不再单绘。前256年周王室结束，此后以秦君纪年作参照，卫君在秦统一后仍存。</p>')+
+  (atlas.domains?domainGuide():'')+
   '<h3>地理图例</h3><p>方框为都邑，虚线圆圈为区域，菱形标史事。'+(atlas.west?'赭色虚线连接王室中心与史事地点。':'')+'色块示意活动中心。'+(layers.modernBase?'默认以现代岸线与水系参照方位。图层中的先秦推绘可单独开启。':'海岸带、河流、湖泽共用春秋版的古地理推绘，只作方位参照，未随黄河历次改道逐年调整。')+'现代区划、海岸及地形据 DataV、Natural Earth 和 AWS Terrain Tiles / Mapzen 整理。</p>'+
   '<p>'+(atlas.dataset?'':link('https://zh.wikisource.org/zh-hans/史記/卷004','《史记·周本纪》')+'　'+link('https://zh.wikisource.org/zh-hans/史記/卷014','《史记·十二诸侯年表》'))+'　'+link('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','地形数据署名')+'</p>'+
   '<small>GMTED2010 and SRTM courtesy of the U.S. Geological Survey. ETOPO1 courtesy of NOAA.</small>');

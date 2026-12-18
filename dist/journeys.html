@@ -220,6 +220,22 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red)}
  header .volume a:last-child{display:none}
  #volumePicker{width:116px}
 }
+
+.domainKey{height:12px;width:17px;border:1.5px dashed #774629;background:#c58b5036}
+#labels .domainLabel{transform:none;padding:0 6px;display:flex;align-items:center;gap:5px;color:#293e36;background:#fffdf2f5;border-radius:4px;border:1px solid var(--domain);font:600 12px/21px var(--serif);box-shadow:0 1px 3px #241a1121}
+#labels .domainLabel::after{content:"";position:absolute;pointer-events:none;left:var(--dx);top:var(--dy);height:1px;background:var(--domain);width:var(--length);transform-origin:left;transform:rotate(var(--angle))}
+#labels .domainLabel::before{content:"";background:var(--domain);width:7px;height:7px}
+#labels .domainLabel.office::before{transform:rotate(45deg)}
+#labels .domainLabel.contact::before{background:none;border:1px solid var(--domain);border-radius:50%}
+#labels .domainLabel:is(.map,.range)::before{width:10px;background:transparent;border:1px dashed var(--domain)}
+#labels .domainLabel:hover{background:#f7e9cb}
+.domainPanel{padding:10px 12px;margin:14px 0;display:grid;grid-template-columns:1fr auto;gap:5px 10px;background:#eef1e6;border-left:3px solid #567361;border-radius:3px}
+.domainPanel button,.domainMore{color:#235e50;font-weight:600;font-size:14px;text-align:left}
+.domainPanel small,.domainNote small{color:#555e50;font-size:13px;grid-column:1/-1}
+.domainNote{padding:16px 0;border-top:1px solid var(--rule)}
+.domainNote h3{margin:4px 0}
+.domainNote .references{display:grid;gap:4px;font-size:13px}
+.domainMore{margin-top:10px;padding:6px 11px;border-radius:4px;background:#e7eee4}
 #libQuery{width:100%;padding:10px 12px;border:1px solid #bbb5a3;background:#fff;border-radius:5px}
 #libTabs,.peopleLinks{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 #libTabs button,.peopleLinks button{padding:5px 9px;border:1px solid var(--rule);border-radius:4px;font-size:14px;color:#24564b}
@@ -361,6 +377,7 @@ body.journeys{grid-template-rows:auto auto 1fr}
   <div id="tools"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="恢复列国全图" title="恢复列国全图"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   <div id="legend" hidden role="group" aria-label="图层开关">
    <button type="button" data-layer="areas"><i class="areaKey"></i>主要势力范围</button>
+   <button type="button" data-layer="domains" hidden><i class="domainKey"></i>疆域与设治</button>
    <button type="button" data-layer="cities"><i class="capital"></i>都邑</button>
    <button type="button" data-layer="sites"><i class="pinKey"></i>站点</button>
    <button type="button" data-layer="modernCities" hidden><i class="modernKey"></i>现代城市</button>
@@ -562,6 +579,123 @@ function camera(western=false,frame){
   return {set,home,nationwide,resize,move,expand,get frame(){return {w,h,x,y,z,min,max,preset,left:w/2-x*z,top:h/2-y*z}}};
 }
 
+// Keep dated territorial sketches separate from the timeline's local activity areas.
+let domainRows=[],domainStamp=0,domainTable=null;
+const domainKinds={line:'局部疆界',map:'分界示意',range:'区域概略',seat:'治所与驻地',office:'军政管辖',contact:'交往'};
+function setDomains(table,period){
+  const rows=(table?.entries||[]).filter(r=>r.start>=period.year&&r.end<=period.year&&(!r.state||period.active.has(r.state)));
+  if(domainTable===table&&rows.length===domainRows.length&&rows.every((r,i)=>r===domainRows[i].record))return;
+  domainTable=table;
+  domainStamp++;
+  for(const row of domainRows)row.el.remove();
+  domainRows=rows.map(record=>{
+    const {xy,areas,state,kind,name}=record;
+    const color=period.active.get(state)?.color||'#35695b';
+    const el=document.createElement('button');
+    el.className='domainLabel '+kind;el.hidden=true;
+    el.textContent=name;el.title=record.note;
+    el.setAttribute('aria-label',domainKinds[kind]+' · '+name+'，查阅依据');
+    el.style.setProperty('--domain',color);
+    el.onclick=()=>openDomains(record);
+    $('labels').append(el);
+    const rings=areas.map(key=>table.regions[key].map(project));
+    const paths=rings.map(points=>new Path2D('M'+points.join('L')+(kind==='line'?'':'Z')));
+    return {record,el,point:project(xy),rings,paths,color};
+  });
+}
+function paintDomains(ctx,z,land){
+  if(!domainRows.length)return;
+  ctx.save();
+  ctx.clip(land,'evenodd');
+  ctx.lineJoin='round';
+  for(const {record,paths,color} of domainRows){
+    const sketch=['map','line'].includes(record.kind);
+    ctx.fillStyle=ctx.strokeStyle=color;
+    ctx.setLineDash(sketch?[9/z,3/z]:[3/z,4/z]);
+    ctx.lineWidth=(sketch?1.85:1.3)/z;
+    for(const path of paths){
+      if(record.kind!=='line'){ctx.globalAlpha=sketch ? .23:.14;ctx.fill(path)}
+      ctx.globalAlpha=sketch ? .96:.78;ctx.stroke(path);
+    }
+  }
+  ctx.restore();
+}
+function layoutDomains({w:width,h:height,left,top,z},fits,occupy){
+  for(const {el,point,record} of domainRows){
+    el.hidden=true;
+    if(mode==='modern'||!layers.domains||continental)continue;
+    const x=left+point[0]*z,y=top+point[1]*z;
+    if(record.kind==='map'&&layers.nations&&!nationLabels.get(record.state)?.hidden)continue;
+    const w=record.name.length*13+24,h=24;
+    // Leave the centre free for the capital or event at the same location.
+    const offsets=[[-w/2,22],[-w/2,-47],[18,-12],[-w-18,-12],[16,18],[-w-16,-40]];
+    const pos=offsets.find(([dx,dy])=>fits(x+dx,y+dy,w,h));
+    if(!pos||x<0||y<0||x>width||y>height)continue;
+    const a=x+pos[0],b=y+pos[1];
+    el.style.left=a+'px';el.style.top=b+'px';
+    const dx=clamp(-pos[0],0,w),dy=clamp(-pos[1],0,h);
+    el.style.setProperty('--dx',(dx-1)+'px');
+    el.style.setProperty('--dy',(dy-1)+'px');
+    el.style.setProperty('--angle',Math.atan2(-pos[1]-dy,-pos[0]-dx)+'rad');
+    el.style.setProperty('--length',Math.hypot(pos[0]+dx,pos[1]+dy)+'px');
+    el.hidden=false;occupy(a,b,w,h);
+  }
+}
+function domainGuide(){
+  return '<h3>疆域与设治</h3><p>长虚线表示据历史形势图概绘的政权分界，原图只画出一段的地方保留开放边线，短虚线圈出资料提到的主要地区。方形标记指治所或驻地，菱形指军政管理，空心圆只标交往。点标记可查依据。</p>'+
+    '<p>底图坐标和轮廓由本项目概绘。图录的年份是本图选取的展示时段，机构存续时间见各条说明。留白处未绘，不能据此推算疆域面积。</p>';
+}
+function domainSummary(){
+  if(!atlas.domains)return '';
+  const title=domainRows.map(r=>r.record.name).join('、');
+  const note=domainRows.some(r=>['map','line'].includes(r.record.kind))?'长虚线 · 形势图概绘':
+    domainRows.some(r=>r.paths.length)?'短虚线 · 地区概略':'标记 · 地望参照';
+  return '<div class="domainPanel"><button id="domainDetails">疆域与设治 · '+(title?'查依据':'本卷图录')+' →</button>'+
+    (title?'<button id="domainOverview">看全图</button><small>'+note+'<br>'+title+'</small>':'<small>查看本卷有资料的年份</small>')+'</div>';
+}
+function domainDate(r){
+  return r.start===r.end?westYear(r.start):westRange(r);
+}
+function openDomains(selected){
+  if(atlas.journeys)pause();else stop();
+  const table=domainTable||atlas.domains;
+  const visible=domainRows.map(r=>r.record);
+  const rows=selected?[selected]:[...visible,...table.entries.filter(r=>!visible.includes(r))];
+  const year=atlas.journeys?route.steps[index].year:period.year;
+  dialog(westYear(year)+' · 疆域与设治',domainGuide()+
+    rows.map(r=>{
+      const current=visible.includes(r);
+      return '<section class="domainNote"><small>'+(current?'本年 · ':'')+domainKinds[r.kind]+'　'+domainDate(r)+'</small>'+
+        '<h3>'+r.name+'</h3><p>'+r.note+'</p><div class="references">'+r.sources.map(id=>{
+          const [title,url]=table.references[id];
+          return '<a target="_blank" rel="noopener" href="'+url+'">'+title+' ↗</a>';
+        }).join('')+'</div>'+(atlas.journeys?'':'<button class="domainMore" data-domain="'+table.entries.indexOf(r)+'">'+
+        (current?'查看位置':'转到'+westYear(r.start))+' →</button>')+'</section>';
+    }).join(''));
+  for(const button of $('content').querySelectorAll('[data-domain]'))button.onclick=()=>{
+    const r=table.entries[+button.dataset.domain];
+    modal.close();
+    if(!visible.includes(r))showYear(r.start,null,null,{home:true});
+    fitDomains(r);
+  };
+}
+function fitDomains(record){
+  const rows=domainRows.filter(r=>!record||r.record===record);
+  if(!rows.length)return;
+  const pts=rows.flatMap(r=>[r.point,...r.rings.flat()]);
+  if(!record)for(const r of rows){
+    const capital=period.active.get(r.record.state);
+    if(capital)pts.push(project(capital.xy));
+  }
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const l=Math.min(...xs),t=Math.min(...ys),r=Math.max(...xs),b=Math.max(...ys);
+  const {w,h}=view.frame;
+  layers.domains=true;
+  if(mode==='modern')mode='compare';
+  view.set((l+r)/2,(t+b)/2,Math.min(.55,w*.77/Math.max(r-l,1),h*.68/Math.max(b-t,1)));
+  refresh();
+}
+
 // All terrain resolutions share the same Mercator origin. Draw only visible pixels.
 const shapes=Object.fromEntries(['coast','oldCoast','oldEdge','nowEdge','changed','mainRivers','tributaries','lakes','divisions','country','frontier','maritime']
   .map(key=>[key,new Path2D(geo[key])]));
@@ -590,7 +724,7 @@ function paintBase(canvas,frame,layers,mode){
   const margin=130;
   // Select coverage from the viewport, not its invisible panning margin.
   const outside=left>0||top>0||left+4608*z<w||top+4096*z<h;
-  const key=[w,h,z,outside,devicePixelRatio,mode,layers.modernBase,layers.relief,layers.borders,layers.wetlands,layers.coasts,layers.modernWater,
+  const key=[w,h,z,outside,devicePixelRatio,mode,domainStamp,layers.domains,layers.modernBase,layers.relief,layers.borders,layers.wetlands,layers.coasts,layers.modernWater,
     ...terrainTiles.map(([key])=>document.getElementById(key).naturalWidth)].join('/');
   if(cached&&cached.key===key&&Math.abs(left-cached.left)<margin&&Math.abs(top-cached.top)<margin){
     canvas.style.transform='translate('+(left-cached.left-margin)+'px,'+(top-cached.top-margin)+'px)';
@@ -659,6 +793,7 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
     stroke(shapes.frontier,'#faf5e5',3.4);
     stroke(shapes.frontier,'#384b65',1.7);
   }
+  if(mode!=='modern'&&layers.domains)paintDomains(ctx,z,coast);
   ctx.save();
   ctx.clip(paleoshore?oldSea:sea,'evenodd');
   const seaTone=ctx.createLinearGradient(1700,0,7000,5000);
@@ -738,7 +873,7 @@ const places=new Map(atlas.places.map(p=>[p.id,p]));
 const view=camera(atlas.volume,atlas.home), map=$('map');
 let chapter=atlas.events[atlas.timeline?0:1], place=null;
 let scene=null,route=null;
-const layers={coasts:true,wetlands:true,modernWater:true,areas:true,relief:true,streams:true,nations:true,cities:true,sites:true,land:true,borders:true,modernCities:true};
+const layers={domains:true,coasts:true,wetlands:true,modernWater:true,areas:true,relief:true,streams:true,nations:true,cities:true,sites:true,land:true,borders:true,modernCities:true};
 // Keep the early reconstruction available without projecting it onto later maps.
 function waterDefaults(volume){
   const modernBase=['yuan','ming','qing'].includes(volume);
@@ -874,7 +1009,12 @@ function layoutLabels({w,h,left,top,z}){
     if(l.type==='landmark')return l.major?5.1:5.2;
     return 7;
   };
+  let domainsPlaced=false;
   for(const l of labels.slice().sort((a,b)=>rank(a)-rank(b))){
+    if(!domainsPlaced&&rank(l)>3){
+      layoutDomains({w,h,left,top,z},fits,occupy);
+      domainsPlaced=true;
+    }
     const {el,type,record:p,text,angle,xy}=l;
     if(atlas.timeline&&(l.inactive||(type==='site'&&p!==chapter))){el.hidden=true;continue}
     const active=!!chapter&&p===chapter, chosen=!!place&&p===place;
@@ -1004,6 +1144,7 @@ function redraw(){
   if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
 }
 function layerAvailable(key){
+  if(key==='domains')return !continental&&domainRows.length>0&&mode!=='modern';
   if(key==='relief'||(atlas.journeys&&key==='sites')||(layers.modernBase&&key==='modernWater'))return true;
   return ['modernCities','borders','modernWater'].includes(key)?mode!=='ancient':mode!=='modern';
 }
@@ -1099,6 +1240,7 @@ map.addEventListener('click',e=>{
 },true);
 
 function applyPeriod(period,originById,records=atlas){
+  setDomains(records.domains,period);
   for(const [id,original] of originById){
     const region=period.active.get(id),p=region||original;
     places.set(id,p);
@@ -1353,6 +1495,7 @@ $('find').onclick=()=>{
 };
 $('layers').onclick=()=>{
   const names={coasts:'古岸带与海陆变化',wetlands:'古湖泊与沼泽',modernWater:'现代主要河流与湖泊',borders:'现代省级区划',modernCities:'现代城市和县区',areas:'诸侯活动中心',nations:'国名',cities:'都邑与区域标记',sites:'史事地点',streams:'古水系示意',land:'山名与其他地名',relief:'地形晕渲'};
+  if(domainRows.length)names.domains='疆域与设治';
   if(atlas.timeline){names.areas=atlas.west?'封国与王畿':'主要势力范围';names.coasts='古岸带参照';names.wetlands='古湖泽参照'}
   if(atlas.journeys)names.sites='专题站点与连线';
   if(layers.modernBase)Object.assign(names,{streams:'先秦河道参照',coasts:'先秦岸带参照',wetlands:'先秦湖泽参照'});
