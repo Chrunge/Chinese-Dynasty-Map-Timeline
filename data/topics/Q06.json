@@ -1,0 +1,129 @@
+{
+  "id": "Q06",
+  "title": "从金田到天京",
+  "intro": "从广西进入湘江流域，再顺长江东下。安庆失守后，战事回到天京。",
+  "categories": [
+    "战争与事件"
+  ],
+  "people": [
+    "qing-person-hong-xiuquan"
+  ],
+  "tracks": [
+    "太平军东下",
+    "湘军攻城"
+  ],
+  "steps": [
+    {
+      "volume": "qing",
+      "event": "qing-event-07-taiping-second-opium-war-xinyou",
+      "actor": "太平天国",
+      "source": "ymq-source-qsg-20",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1851-ldki2x",
+      "actor": "太平天国",
+      "source": "tpg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1852-tj3lg9k5q",
+      "actor": "太平天国",
+      "source": "tpg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1853-l7qk5oios",
+      "actor": "太平天国",
+      "source": "tpg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1853-hm1fjg",
+      "actor": "太平天国",
+      "source": "tpg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1861-i2xio6",
+      "actor": "太平天国",
+      "source": "tpg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1864-hm1fjg",
+      "actor": "太平天国",
+      "source": "tpg",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "ymq-source-qsg-20",
+        "tpg"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "tpg"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "tpg"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "tpg"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "tpg"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "tpg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "H02",
+  "title": "从河西走廊到西域都护",
+  "intro": "沿着祁连山向西看，长安通往西域的道路上，先后出现了郡城、关塞和都护治所。各站跨越百余年。",
+  "categories": [
+    "外交与会盟",
+    "山河变迁"
+  ],
+  "people": [
+    "qh-person-ban-chao",
+    "qh-person-huo-qubing",
+    "qh-person-zhang-qian"
+  ],
+  "tracks": [
+    "河西与西域"
+  ],
+  "steps": [
+    {
+      "volume": "qin-han",
+      "event": "qh-event-19-zhangqian",
+      "actor": "张骞",
+      "source": "zhang",
+      "kind": "文献记载",
+      "year": 138,
+      "site": "qh-003",
+      "heading": "初使西域",
+      "story": "张骞奉命联络大月氏。使团经陇西出发，出使途中被匈奴留居多年。这次远行早于河西诸郡的建立。",
+      "people": [
+        "qh-person-zhang-qian"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "event": "hexi-qh-086-bce121",
+      "actor": "霍去病",
+      "source": "hexi",
+      "kind": "文献记载",
+      "year": 121,
+      "site": "qh-086",
+      "heading": "祁连山以北",
+      "story": "汉军进入河西走廊。走廊南面紧靠祁连山，河流从山间流出，在山前形成绿洲。",
+      "people": [
+        "qh-person-huo-qubing"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "actor": "汉廷",
+      "source": "lang",
+      "kind": "学术推定",
+      "date": "武帝时",
+      "year": 101,
+      "site": "qh-083",
+      "heading": "河西西端的郡城",
+      "story": "从酒泉继续向西，敦煌绿洲是出关前的重镇。图取诸郡陆续建立后的阶段，敦煌置郡有不同系年。"
+    },
+    {
+      "volume": "qin-han",
+      "event": "wudi-qh-097-bce89",
+      "actor": "汉武帝",
+      "source": "lang",
+      "kind": "地望有异",
+      "year": 89,
+      "site": "qh-097",
+      "heading": "屯田之议",
+      "story": "汉廷收到在轮台扩大屯田的建议。武帝在诏书里谈到这里离车师还有千余里，最终没有采纳。"
+    },
+    {
+      "volume": "qin-han",
+      "event": "qh-event-23-xiyu-duhu",
+      "actor": "郑吉",
+      "source": "du",
+      "kind": "地望有异",
+      "year": 60,
+      "site": "qh-093",
+      "heading": "并护南北两道",
+      "story": "西域都护设治乌垒，靠近渠犁的屯田区。各绿洲王国的政治关系仍各有不同。"
+    },
+    {
+      "volume": "qin-han",
+      "event": "ban-qh-094-ce91",
+      "actor": "班超",
+      "source": "ban",
+      "kind": "文献记载",
+      "year": -90,
+      "site": "qh-094",
+      "heading": "东汉都护驻龟兹",
+      "story": "东汉几度重建西域联系。班超任都护后驻龟兹的它乾城，图中取库车绿洲作参照。",
+      "people": [
+        "qh-person-ban-chao"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "zhang",
+        "hexi"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "hexi",
+        "lang"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "lang"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "lang",
+        "du"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "du",
+        "ban"
+      ]
+    }
+  ]
+}

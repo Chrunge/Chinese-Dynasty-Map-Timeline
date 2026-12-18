@@ -1,0 +1,183 @@
+{
+  "id": "H01",
+  "title": "从鸿门到垓下",
+  "intro": "项羽和刘邦在关中相遇，分封后各自离开。把彭城、荥阳和垓下放在一起，便能看到争夺的重心怎样东移又西移。",
+  "categories": [
+    "战争与事件",
+    "国家兴亡"
+  ],
+  "people": [
+    "qh-person-xiang-yu",
+    "qh-person-liu-bang"
+  ],
+  "tracks": [
+    "刘邦",
+    "项羽"
+  ],
+  "steps": [
+    {
+      "volume": "qin-han",
+      "actor": "刘邦与项羽",
+      "source": "julu",
+      "kind": "文献记载",
+      "year": 206,
+      "site": "qh-012",
+      "heading": "鸿门相会",
+      "story": "刘邦先到关中。项羽抵达新丰鸿门后，刘邦从霸上前往相见。故事发生在分封以前，按汉元年系年。",
+      "people": [
+        "qh-person-xiang-yu",
+        "qh-person-liu-bang"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "event": "qh-event-13-qin-fall",
+      "actor": "项羽",
+      "source": "julu",
+      "kind": "文献记载",
+      "year": 206,
+      "site": "qh-011",
+      "heading": "诸侯各就其国",
+      "story": "项羽分封诸侯，自己号西楚霸王，定都彭城。汉王刘邦分到巴、蜀和汉中。",
+      "people": [
+        "qh-person-xiang-yu"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "actor": "刘邦",
+      "source": "han",
+      "kind": "文献记载",
+      "year": 206,
+      "site": "qh-006",
+      "heading": "汉王入汉中",
+      "story": "刘邦到南郑后任用韩信。汉中北隔秦岭，南通巴蜀，成了汉王重新出发的地方。",
+      "people": [
+        "qh-person-liu-bang"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "event": "julu-qh-005-bce205",
+      "actor": "项羽与刘邦",
+      "source": "julu",
+      "kind": "文献记载",
+      "year": 205,
+      "site": "qh-005",
+      "heading": "彭城得而复失",
+      "story": "刘邦联合诸侯进入彭城。项羽率军返回，汉军败退，刘邦一路向西收拢部众。",
+      "people": [
+        "qh-person-xiang-yu",
+        "qh-person-liu-bang"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "actor": "刘邦",
+      "source": "han",
+      "kind": "文献记载",
+      "year": 204,
+      "site": "qh-035",
+      "heading": "荥阳与成皋",
+      "story": "汉军在荥阳、成皋之间反复进退。两城都在黄河南岸，向西通洛阳，向东接梁、楚。",
+      "people": [
+        "qh-person-liu-bang"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "event": "qh-event-14-gaixia",
+      "actor": "项羽",
+      "source": "julu",
+      "kind": "地望有异",
+      "year": 202,
+      "site": "qh-013",
+      "heading": "四面楚歌",
+      "story": "汉军与诸侯在垓下围住楚军。夜里四面传来楚歌，项羽带领少数随从离开营地。",
+      "people": [
+        "qh-person-xiang-yu"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "event": "han-qh-014-bce202",
+      "actor": "刘邦",
+      "source": "han",
+      "kind": "文献记载",
+      "year": 202,
+      "site": "qh-014",
+      "heading": "氾水之阳",
+      "story": "诸侯推举刘邦为帝。由此向西看，汉廷后来定都长安，政治中心又回到关中。",
+      "people": [
+        "qh-person-liu-bang"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 3,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "julu",
+        "han"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "track": 1,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "julu"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "han",
+        "julu"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "julu",
+        "han"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "han",
+        "julu"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "julu",
+        "han"
+      ]
+    }
+  ]
+}

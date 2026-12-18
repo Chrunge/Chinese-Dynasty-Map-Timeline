@@ -1,0 +1,491 @@
+[
+  {
+    "date": "前221",
+    "entry": "qh-event-07-unification",
+    "site": "qh-001",
+    "title": "秦统一六国",
+    "ids": [
+      "qin",
+      "wei"
+    ],
+    "story": "六国相继灭亡，秦王政在咸阳定下“皇帝”的称号。关中成为统辖各郡的中心。野王仍有卫君的居所。"
+  },
+  {
+    "date": "前215",
+    "entry": "qh-event-08-great-wall",
+    "site": "qh-017",
+    "title": "秦军北至河套",
+    "ids": [
+      "qin",
+      "xiongnu"
+    ],
+    "story": "蒙恬率军北上，秦在黄河沿岸置县、筑塞。沿着河套往南，便是上郡和关中。"
+  },
+  {
+    "date": "前214",
+    "source": "qin",
+    "site": "qh-062",
+    "title": "秦置岭南三郡",
+    "ids": [
+      "qin"
+    ],
+    "story": "秦在岭南设置南海、桂林、象郡。湘江和漓江分属长江、珠江两大水系，灵渠在分水岭上把它们接了起来。"
+  },
+  {
+    "date": "前213",
+    "entry": "qh-event-09-fenshu",
+    "site": "qh-001",
+    "title": "咸阳议政与焚书令",
+    "ids": [
+      "qin"
+    ],
+    "story": "咸阳宫的一场郡县与分封之争，引出了李斯的焚书建议。次年坑杀诸生，史书记为另一件事。"
+  },
+  {
+    "date": "前210",
+    "entry": "qh-event-10-shaqiu",
+    "site": "qh-010",
+    "title": "始皇死于沙丘",
+    "ids": [
+      "qin"
+    ],
+    "story": "秦始皇最后一次东巡，归途中死于沙丘。车驾继续北行，绕道九原，回到咸阳后才公布死讯。"
+  },
+  {
+    "date": "前209",
+    "entry": "qh-event-11-dazexiang",
+    "site": "qh-008",
+    "title": "大泽乡起义",
+    "ids": [
+      "qin",
+      "zhang-chu",
+      "wei"
+    ],
+    "story": "陈胜、吴广大泽乡起事，队伍西进至陈，陈胜称王，国号张楚。同年，秦二世废去卫君角。"
+  },
+  {
+    "date": "前207",
+    "entry": "qh-event-12-julu",
+    "site": "qh-009",
+    "title": "巨鹿之战",
+    "ids": [
+      "qin"
+    ],
+    "story": "赵地告急，各路援军集于巨鹿。项羽率楚军渡河，秦军失利。此后，章邯所部也向项羽投降。"
+  },
+  {
+    "date": "前206",
+    "entry": "qh-event-13-qin-fall",
+    "site": "qh-011",
+    "title": "戏下分封",
+    "ids": [
+      "western-chu",
+      "western-han",
+      "qin"
+    ],
+    "story": "刘邦先入关，子婴向刘邦投降，秦朝至此结束。项羽入关后分封诸侯，自己都彭城，刘邦受封汉王，往南郑。秦亡按汉元年系年，换算公历另有前207年说。"
+  },
+  {
+    "date": "前205",
+    "source": "julu",
+    "site": "qh-005",
+    "title": "彭城之战",
+    "ids": [
+      "western-chu",
+      "western-han"
+    ],
+    "story": "刘邦率诸侯联军进入西楚都城彭城。项羽自齐地回师，汉军大败，双方争夺的重心逐渐西移到荥阳、成皋。"
+  },
+  {
+    "date": "前202",
+    "entry": "qh-event-14-gaixia",
+    "site": "qh-013",
+    "title": "垓下之战",
+    "ids": [
+      "western-chu",
+      "western-han"
+    ],
+    "story": "楚军在垓下被围。项羽突围南走，西楚覆亡。图中以安徽固镇一带标出垓下，战场所在另有不同解释。"
+  },
+  {
+    "date": "前202",
+    "source": "han",
+    "site": "qh-014",
+    "title": "刘邦称帝",
+    "ids": [
+      "western-han"
+    ],
+    "story": "诸侯推尊汉王。刘邦在氾水之阳即皇帝位，取定陶附近一说。先居洛阳，随后听从娄敬、张良的建议，西入关中。"
+  },
+  {
+    "date": "前200",
+    "entry": "qh-event-15-baideng",
+    "site": "qh-015",
+    "title": "白登之围",
+    "ids": [
+      "western-han",
+      "xiongnu"
+    ],
+    "story": "刘邦北上至平城，在白登一带被冒顿单于围困。汉廷此后与匈奴议定和亲。"
+  },
+  {
+    "date": "前180",
+    "entry": "qh-event-16-zhulv",
+    "site": "qh-003",
+    "title": "诸吕败亡，代王入京",
+    "ids": [
+      "western-han"
+    ],
+    "story": "吕后去世，长安局势骤变。周勃、陈平等迎代王刘恒入京，刘恒在这一年即位，次年为文帝元年。"
+  },
+  {
+    "date": "前154",
+    "entry": "qh-event-17-qiguo",
+    "site": "qh-045",
+    "title": "吴楚七国之乱",
+    "ids": [
+      "western-han"
+    ],
+    "story": "吴、楚等七国起兵，梁都睢阳处在东部诸侯通往关中的路上。梁国守住了城，叛乱在数月内平定。"
+  },
+  {
+    "date": "前138",
+    "entry": "qh-event-19-zhangqian",
+    "site": "qh-003",
+    "title": "张骞初使西域",
+    "ids": [
+      "western-han",
+      "xiongnu"
+    ],
+    "story": "汉廷希望联络大月氏。张骞从长安出发，经陇西向西，十余年后归来。出发年份取通行系年。"
+  },
+  {
+    "date": "前134",
+    "entry": "qh-event-18-duzun-rushu",
+    "site": "qh-003",
+    "title": "武帝求贤问政",
+    "ids": [
+      "western-han"
+    ],
+    "story": "汉武帝向贤良询问治国之道。董仲舒的对策将教化与选士联系起来。推恩令颁行还要再过几年。"
+  },
+  {
+    "date": "前127",
+    "source": "xiongnu",
+    "site": "qh-019",
+    "title": "汉置朔方、五原",
+    "ids": [
+      "western-han",
+      "xiongnu"
+    ],
+    "story": "汉取得河南地，在黄河大弯以南置朔方郡，并改九原为五原。地图以五原附近为观察点。"
+  },
+  {
+    "date": "前121",
+    "source": "hexi",
+    "site": "qh-086",
+    "title": "河西之战",
+    "ids": [
+      "western-han",
+      "xiongnu"
+    ],
+    "story": "霍去病两度出河西，浑邪王随后归汉。从金城向西，沿祁连山北麓可抵敦煌。河西诸郡陆续建立，并非都在这一年。"
+  },
+  {
+    "date": "前119",
+    "entry": "qh-event-20-mobei",
+    "site": "qh-020",
+    "title": "漠北之战",
+    "ids": [
+      "western-han",
+      "xiongnu"
+    ],
+    "story": "卫青、霍去病分别从定襄和代郡方向出发。地图取代地作出发区域，战事发生在大漠以北。"
+  },
+  {
+    "date": "前111",
+    "source": "nan",
+    "site": "qh-059",
+    "title": "汉平南越",
+    "ids": [
+      "western-han",
+      "nanyue"
+    ],
+    "story": "汉军进入番禺，南越政权覆亡。汉廷分置诸郡，珠江水系与岭北的联系日益密切。"
+  },
+  {
+    "date": "前109",
+    "source": "dian",
+    "site": "qh-074",
+    "title": "汉置益州郡",
+    "ids": [
+      "western-han",
+      "dian"
+    ],
+    "story": "汉军至滇，滇王降汉。汉廷置益州郡，又赐滇王印，原有的地方首领仍参与治理。"
+  },
+  {
+    "date": "前104",
+    "entry": "qh-event-21-taichu-shiji",
+    "site": "qh-003",
+    "title": "改用太初历",
+    "ids": [
+      "western-han"
+    ],
+    "story": "汉廷颁行太初历，改以正月为岁首。读秦汉之际的史事要留意，此前朝廷以十月为岁首。"
+  },
+  {
+    "date": "前89",
+    "source": "wudi",
+    "site": "qh-097",
+    "title": "轮台诏",
+    "ids": [
+      "western-han"
+    ],
+    "story": "汉武帝晚年，桑弘羊等建议在轮台一带扩大屯田。武帝下诏拒绝。图上标出议论所涉之地。"
+  },
+  {
+    "date": "前81",
+    "entry": "qh-event-22-luntai-huoguang",
+    "site": "qh-003",
+    "title": "盐铁会议",
+    "ids": [
+      "western-han"
+    ],
+    "story": "各郡国推举的贤良文学来到长安，围绕盐铁经营、财政和边地开支展开辩论。"
+  },
+  {
+    "date": "前60",
+    "entry": "qh-event-23-xiyu-duhu",
+    "site": "qh-093",
+    "title": "设置西域都护",
+    "ids": [
+      "western-han",
+      "xiongnu"
+    ],
+    "story": "郑吉并护南北两道，西域都护治乌垒。沿天山南麓向西可以找到龟兹、疏勒。绿洲诸国仍各有君长。"
+  },
+  {
+    "date": "前51",
+    "source": "xuan",
+    "site": "qh-003",
+    "title": "呼韩邪单于入朝",
+    "ids": [
+      "western-han",
+      "xiongnu"
+    ],
+    "story": "呼韩邪单于南下入朝。汉廷在长安接待单于，随后派人护送他返回塞外。"
+  },
+  {
+    "date": "前1",
+    "entry": "qh-event-24-pingdi-accession",
+    "site": "qh-003",
+    "title": "汉平帝即位",
+    "ids": [
+      "western-han"
+    ],
+    "story": "汉哀帝去世，王莽迎立中山王刘衎，史称汉平帝。把时间轴往后拨一年，便是元始元年。"
+  },
+  {
+    "date": "公元9",
+    "entry": "qh-event-25-wangmang-xin",
+    "site": "qh-099",
+    "title": "王莽改国号为新",
+    "ids": [
+      "xin",
+      "western-han"
+    ],
+    "story": "王莽代汉，改国号为新。新朝沿用西汉都城，改长安为常安。"
+  },
+  {
+    "date": "公元23",
+    "entry": "qh-event-26-kunyang",
+    "site": "qh-044",
+    "title": "昆阳之战",
+    "ids": [
+      "xin",
+      "gengshi-han"
+    ],
+    "story": "刘玄称帝后，新军围攻昆阳，刘秀等击败新军。这一年，长安的王莽政权也走到了尽头。"
+  },
+  {
+    "date": "公元25",
+    "entry": "qh-event-27-guangwu-establishment",
+    "site": "qh-031",
+    "title": "刘秀即位",
+    "ids": [
+      "eastern-han",
+      "gengshi-han",
+      "shu-han"
+    ],
+    "story": "刘秀在鄗南即位，改元建武，随后定都洛阳。蜀地有公孙述，统一还要等十一年。"
+  },
+  {
+    "date": "公元36",
+    "source": "shu",
+    "site": "qh-071",
+    "title": "成家覆亡",
+    "ids": [
+      "eastern-han",
+      "shu-han"
+    ],
+    "story": "公孙述在成都称帝已有十余年。汉军沿江入蜀，成都陷落，东汉基本完成统一。"
+  },
+  {
+    "date": "公元48",
+    "source": "nanhu",
+    "site": "qh-019",
+    "title": "匈奴南北分立",
+    "ids": [
+      "eastern-han",
+      "north",
+      "south"
+    ],
+    "story": "日逐王比被拥立为单于，匈奴分为南北两部。这里以南部后来内附的塞边作参照。"
+  },
+  {
+    "date": "公元73",
+    "source": "ban",
+    "site": "qh-092",
+    "title": "班超出使鄯善",
+    "ids": [
+      "eastern-han"
+    ],
+    "story": "班超随窦固出塞，随后与郭恂出使西域。鄯善位于塔里木盆地东南缘，是通往南道的一站。"
+  },
+  {
+    "date": "公元89",
+    "entry": "qh-event-28-banchao-yanran",
+    "site": "qh-019",
+    "title": "窦宪北出塞外",
+    "ids": [
+      "eastern-han",
+      "north",
+      "south"
+    ],
+    "story": "窦宪等与南匈奴合兵北上，北匈奴战败。图取出发地所在的五原郡，勒石的燕然山远在北方。"
+  },
+  {
+    "date": "公元91",
+    "source": "ban",
+    "site": "qh-094",
+    "title": "班超任西域都护",
+    "ids": [
+      "eastern-han"
+    ],
+    "story": "班超任西域都护，驻龟兹的它乾城。地图取库车绿洲，与西汉都护所治乌垒分开标示。"
+  },
+  {
+    "date": "公元105",
+    "entry": "qh-event-29-yongyuan-cailun",
+    "site": "qh-004",
+    "title": "蔡伦呈上造纸法",
+    "ids": [
+      "eastern-han"
+    ],
+    "story": "蔡伦向朝廷上呈造纸成果。此前已有纸张出土，这一站标出史书所记的改进和推广。"
+  },
+  {
+    "date": "公元166",
+    "entry": "qh-event-30-liangji-danggu",
+    "site": "qh-004",
+    "title": "第一次党锢",
+    "ids": [
+      "eastern-han"
+    ],
+    "story": "李膺等人被捕，案件从京师牵连各地士人。三年后，又发生第二次党锢。"
+  },
+  {
+    "date": "公元184",
+    "entry": "qh-event-31-huangjin",
+    "site": "qh-029",
+    "title": "黄巾起义",
+    "ids": [
+      "eastern-han"
+    ],
+    "story": "张角等人在冀州一带组织太平道，起义波及多州。广宗是这一年河北战事的中心之一。"
+  },
+  {
+    "date": "公元190",
+    "source": "dong",
+    "site": "qh-100",
+    "title": "董卓迁都",
+    "ids": [
+      "eastern-han"
+    ],
+    "story": "关东诸州郡起兵反对董卓。献帝被迫离开洛阳，向西迁到长安。"
+  },
+  {
+    "date": "公元196",
+    "source": "dong",
+    "site": "qh-033",
+    "title": "献帝迁许",
+    "ids": [
+      "eastern-han",
+      "cao"
+    ],
+    "story": "曹操迎献帝到许。此后汉廷的名义与各地实际控制的范围逐渐分离。"
+  },
+  {
+    "date": "公元200",
+    "source": "cao",
+    "site": "qh-034",
+    "title": "官渡之战",
+    "ids": [
+      "eastern-han",
+      "cao",
+      "yuan-shao"
+    ],
+    "story": "袁绍从河北南下，与曹操相持于官渡。袁绍战败后，河北仍在袁氏手中，直到数年后邺城易主。"
+  },
+  {
+    "date": "公元208",
+    "source": "liu",
+    "site": "qh-067",
+    "title": "赤壁之战",
+    "ids": [
+      "eastern-han",
+      "cao",
+      "sun",
+      "liu"
+    ],
+    "story": "孙权与刘备联合，在长江中游击退曹操。赤壁所在有多种说法，图取今湖北赤壁市一带。"
+  },
+  {
+    "date": "公元214",
+    "source": "liu",
+    "site": "qh-071",
+    "title": "刘备入成都",
+    "ids": [
+      "eastern-han",
+      "liu",
+      "yi"
+    ],
+    "story": "刘璋出降，刘备取得成都。由此向北越过山地，便是汉中盆地。"
+  },
+  {
+    "date": "公元219",
+    "source": "liu",
+    "site": "qh-049",
+    "title": "汉中易手",
+    "ids": [
+      "liu",
+      "cao",
+      "sun"
+    ],
+    "story": "刘备在汉中击败曹军，随后称汉中王。这一年，孙权一方取得江陵，荆州局面也随之改变。"
+  },
+  {
+    "date": "公元220",
+    "entry": "qh-event-32-dongzhuo-fall",
+    "site": "qh-004",
+    "title": "曹魏代汉",
+    "ids": [
+      "eastern-han",
+      "cao",
+      "sun",
+      "liu"
+    ],
+    "story": "曹丕在繁阳受禅，随后以洛阳为都。刘备据蜀，孙权据江东。图中所标洛阳为新朝都城。"
+  }
+]

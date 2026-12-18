@@ -1,0 +1,54 @@
+{
+  "id": "ST03",
+  "title": "安史之乱中的两座朝廷",
+  "intro": "玄宗西行，太子北上灵武。两人分途以后，收复长安的战事与朝廷转移分开阅读。",
+  "categories": [
+    "战争与事件"
+  ],
+  "people": [
+    "st-person-li-longji",
+    "st-person-li-heng",
+    "st-person-an-lushan"
+  ],
+  "tracks": [
+    "唐与燕"
+  ],
+  "steps": [
+    {
+      "volume": "sui-tang",
+      "event": "st-event-12-talas-an-shi-rebellion",
+      "actor": "安禄山",
+      "source": "st-source-jts-08",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "sui-tang-756-105",
+      "actor": "唐玄宗",
+      "source": "jt",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "sui-tang-756-102",
+      "actor": "唐肃宗",
+      "source": "jt",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "sui-tang-757-4",
+      "actor": "唐军与回纥援军",
+      "source": "jt",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "sui-tang-763-4",
+      "actor": "吐蕃军",
+      "source": "jt",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": []
+}

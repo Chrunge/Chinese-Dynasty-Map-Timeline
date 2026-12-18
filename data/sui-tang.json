@@ -1,0 +1,445 @@
+{
+  "title": "隋唐",
+  "principal": [
+    "s",
+    "t",
+    "wp"
+  ],
+  "home": [
+    108,
+    35.8,
+    7370,
+    5440
+  ],
+  "scale": [
+    581,
+    625,
+    670,
+    715,
+    760,
+    810,
+    860,
+    907
+  ],
+  "phases": [
+    [
+      581,
+      "开皇",
+      "隋文帝在关中建都大兴，向南兼并陈朝。新都成为后来唐长安城的基础。"
+    ],
+    [
+      605,
+      "大业",
+      "洛阳居水陆交通之中。通济渠和永济渠分别联系江淮与河北。"
+    ],
+    [
+      617,
+      "隋末",
+      "晋阳、长安、洛阳和河北各有政治中心。唐朝先取关中，随后控制中原。"
+    ],
+    [
+      626,
+      "贞观",
+      "唐廷经营北方和西域，与青藏高原上的吐蕃也有直接往来。"
+    ],
+    [
+      650,
+      "高宗",
+      "唐廷在西域、辽东等地设置都护府。绿洲、军镇和各部首领之间的关系随时局改变。"
+    ],
+    [
+      690,
+      "武周",
+      "洛阳称神都，武则天改国号为周。长安与洛阳之间的崤函通道联系两京。"
+    ],
+    [
+      705,
+      "盛唐",
+      "唐朝恢复后，开元、天宝年间的长安与江淮通过运河联系。边地节度使的权力扩大。"
+    ],
+    [
+      755,
+      "安史",
+      "范阳、洛阳和长安先后卷入战事。朝廷一度分处成都与灵武。"
+    ],
+    [
+      763,
+      "藩镇",
+      "唐廷收复两京，河北诸镇仍长期掌握地方军政。河西与陇右的形势也发生变化。"
+    ],
+    [
+      875,
+      "唐末",
+      "黄巢军北入长安，朝廷再次前往成都。各镇独立性增强，朱温最终代唐。"
+    ]
+  ],
+  "events": [
+    {
+      "key": "st-event-01-sui-founding-institutions",
+      "year": 581,
+      "entry": "st-event-01-sui-founding-institutions",
+      "site": "长安",
+      "polities": [
+        "s"
+      ],
+      "title": "杨坚建隋",
+      "story": "杨坚在长安受北周禅让，改元开皇。长江以南仍有陈朝。"
+    },
+    {
+      "key": "sui-tang-583-3",
+      "year": 583,
+      "source": "suishu",
+      "site": "大兴",
+      "polities": [
+        "s"
+      ],
+      "title": "隋迁大兴",
+      "story": "宇文恺等规划的新都建在汉长安城东南。入唐以后，大兴城改名长安。"
+    },
+    {
+      "key": "st-event-02-sui-conquest-of-chen",
+      "year": 589,
+      "entry": "st-event-02-sui-conquest-of-chen",
+      "site": "建康",
+      "polities": [
+        "s",
+        "sc"
+      ],
+      "title": "隋平陈",
+      "story": "隋军渡江攻入建康，陈朝覆亡。江南的户口、州县陆续纳入隋的行政体系。"
+    },
+    {
+      "key": "st-event-03-grand-canal-keju",
+      "year": 605,
+      "entry": "st-event-03-grand-canal-keju",
+      "site": "洛阳东",
+      "polities": [
+        "s"
+      ],
+      "title": "营东都，开通济渠",
+      "story": "隋炀帝在汉魏洛阳故城以西营建东都。通济渠沟通洛阳、黄河与淮河，江淮漕粮可以北运。"
+    },
+    {
+      "key": "sui-tang-608-31",
+      "year": 608,
+      "source": "suishu",
+      "site": "蓟",
+      "polities": [
+        "s"
+      ],
+      "title": "开永济渠",
+      "story": "永济渠北通涿郡。把视野从洛阳移至今天的北京，可以看出运河联系北方的另一端。"
+    },
+    {
+      "key": "st-event-04-goguryeo-wars-late-sui-uprisings",
+      "year": 612,
+      "entry": "st-event-04-goguryeo-wars-late-sui-uprisings",
+      "site": "高句丽",
+      "polities": [
+        "s"
+      ],
+      "title": "隋军至辽东",
+      "story": "隋炀帝自涿郡出发征高句丽，战事延至辽东与朝鲜半岛。频繁征发加重了民间负担。"
+    },
+    {
+      "key": "sui-tang-617-33",
+      "year": 617,
+      "source": "jt",
+      "site": "晋阳",
+      "polities": [
+        "t"
+      ],
+      "title": "李渊起兵",
+      "story": "李渊从晋阳起兵，经河东进入关中，年底占领大兴城，拥立杨侑。"
+    },
+    {
+      "key": "st-event-05-jinyang-uprising-tang-founding",
+      "year": 618,
+      "entry": "st-event-05-jinyang-uprising-tang-founding",
+      "site": "唐长安",
+      "polities": [
+        "t",
+        "s"
+      ],
+      "title": "李渊建唐",
+      "story": "隋炀帝在江都遇害。李渊在长安受禅，洛阳与河北还分别有其他势力。"
+    },
+    {
+      "key": "sui-tang-621-66",
+      "year": 621,
+      "source": "jt",
+      "site": "虎牢",
+      "polities": [
+        "t",
+        "dx",
+        "wz"
+      ],
+      "title": "虎牢之战",
+      "story": "李世民在虎牢击败窦建德，王世充随后献洛阳投降。唐廷由此取得中原重要地区。"
+    },
+    {
+      "key": "st-event-06-xuanwumen-zhenguan",
+      "year": 626,
+      "entry": "st-event-06-xuanwumen-zhenguan",
+      "site": "唐长安",
+      "polities": [
+        "t"
+      ],
+      "title": "玄武门之变",
+      "story": "李世民在长安宫城北门发动政变，随后被立为太子，当年即位，次年改元贞观。"
+    },
+    {
+      "key": "st-event-07-east-turks-heavenly-qaghan",
+      "year": 630,
+      "entry": "st-event-07-east-turks-heavenly-qaghan",
+      "site": "定襄",
+      "polities": [
+        "t"
+      ],
+      "title": "唐灭东突厥",
+      "story": "李靖等出塞，颉利可汗被俘。图取定襄附近作参照，草原各部与唐廷的关系此后仍多次变化。"
+    },
+    {
+      "key": "sui-tang-640-92",
+      "year": 640,
+      "source": "xt",
+      "site": "高昌",
+      "polities": [
+        "t"
+      ],
+      "title": "高昌改置西州",
+      "story": "唐军入高昌，唐廷置西州，安西都护府最初也设在这一带。"
+    },
+    {
+      "key": "sui-tang-641-98",
+      "year": 641,
+      "source": "jt",
+      "site": "逻些",
+      "polities": [
+        "t",
+        "tb"
+      ],
+      "title": "文成公主入藏",
+      "story": "文成公主嫁给松赞干布。图以逻些标示吐蕃政治中心，迎亲地和行程各有不同记载。"
+    },
+    {
+      "key": "st-event-08-xuanzang-west-journey",
+      "year": 645,
+      "entry": "st-event-08-xuanzang-west-journey",
+      "site": "唐长安",
+      "polities": [
+        "t"
+      ],
+      "title": "玄奘归长安",
+      "story": "玄奘结束多年西行，携带大批经卷回到长安，在弘福寺等处译经。"
+    },
+    {
+      "key": "st-event-09-yonghui-code-west-turks-goguryeo",
+      "year": 668,
+      "entry": "st-event-09-yonghui-code-west-turks-goguryeo",
+      "site": "平壤",
+      "polities": [
+        "t"
+      ],
+      "title": "高句丽灭亡",
+      "story": "唐与新罗攻下平壤，安东都护府初设于此，后来数次内迁。"
+    },
+    {
+      "key": "st-event-10-wuzhou-dianshi-shenlong",
+      "year": 690,
+      "entry": "st-event-10-wuzhou-dianshi-shenlong",
+      "site": "洛阳东",
+      "polities": [
+        "wp",
+        "t"
+      ],
+      "title": "武则天改国号为周",
+      "story": "武则天在神都洛阳称帝，国号周。长安仍是关中重镇。"
+    },
+    {
+      "key": "sui-tang-698-120",
+      "year": 698,
+      "source": "xt",
+      "site": "东牟山",
+      "polities": [
+        "bo"
+      ],
+      "title": "大祚荣立国",
+      "story": "大祚荣在东牟山一带建立政权，后来受封渤海郡王。东牟山位置取吉林敦化附近一说。"
+    },
+    {
+      "key": "sui-tang-705-1",
+      "year": 705,
+      "source": "jt",
+      "site": "洛阳东",
+      "polities": [
+        "wp",
+        "t"
+      ],
+      "title": "神龙政变",
+      "story": "张柬之等在洛阳发动政变，中宗复位，恢复唐的国号。同年朝廷回到长安。"
+    },
+    {
+      "key": "st-event-11-kaiyuan-golden-age",
+      "year": 713,
+      "entry": "st-event-11-kaiyuan-golden-age",
+      "site": "唐长安",
+      "polities": [
+        "t"
+      ],
+      "title": "开元之始",
+      "story": "玄宗在长安掌握朝政，年底改元开元。东西两京与江淮漕运维持着朝廷的运转。"
+    },
+    {
+      "key": "sui-tang-738-113",
+      "year": 738,
+      "source": "xt",
+      "site": "太和城",
+      "polities": [
+        "nzhao",
+        "t"
+      ],
+      "title": "南诏兴起",
+      "story": "皮罗阁兼并洱海周围诸诏，受唐廷册封为云南王。图取太和城作为早期都城。"
+    },
+    {
+      "key": "st-event-12-talas-an-shi-rebellion",
+      "year": 755,
+      "entry": "st-event-12-talas-an-shi-rebellion",
+      "site": "蓟",
+      "polities": [
+        "t"
+      ],
+      "title": "安禄山起兵",
+      "story": "安禄山从范阳起兵，沿河北平原南下，攻占洛阳。次年在洛阳称帝，国号燕。"
+    },
+    {
+      "key": "sui-tang-756-105",
+      "year": 756,
+      "source": "jt",
+      "site": "马嵬",
+      "polities": [
+        "t",
+        "an"
+      ],
+      "title": "玄宗西行",
+      "story": "潼关失守后，玄宗离开长安，在马嵬发生兵变。玄宗继续入蜀，太子李亨转往北方。"
+    },
+    {
+      "key": "sui-tang-756-102",
+      "year": 756,
+      "source": "jt",
+      "site": "灵州",
+      "polities": [
+        "t"
+      ],
+      "title": "肃宗在灵武即位",
+      "story": "李亨到达灵武，在北方即位。地图标出灵州所在地区，与西南的成都遥相对照。"
+    },
+    {
+      "key": "sui-tang-757-4",
+      "year": 757,
+      "source": "jt",
+      "site": "唐长安",
+      "polities": [
+        "t",
+        "an"
+      ],
+      "title": "唐收复两京",
+      "story": "唐军先后收复长安与洛阳，肃宗回到长安。洛阳后来又在双方之间易手。"
+    },
+    {
+      "key": "sui-tang-763-4",
+      "year": 763,
+      "source": "jt",
+      "site": "唐长安",
+      "polities": [
+        "t",
+        "tb"
+      ],
+      "title": "吐蕃短暂进入长安",
+      "story": "安史之乱结束的同一年，吐蕃军进入长安，代宗出奔。唐廷很快收复京城，河西陇右却陆续易手。"
+    },
+    {
+      "key": "st-event-13-two-tax-law",
+      "year": 780,
+      "entry": "st-event-13-two-tax-law",
+      "site": "唐长安",
+      "polities": [
+        "t"
+      ],
+      "title": "两税法",
+      "story": "杨炎建议按资产与土地等征收夏秋两税。战乱和人口流动已经改变了旧有的户籍基础。"
+    },
+    {
+      "key": "st-event-14-yuanhe-restoration",
+      "year": 817,
+      "entry": "st-event-14-yuanhe-restoration",
+      "site": "蔡州",
+      "polities": [
+        "t"
+      ],
+      "title": "淮西平定",
+      "story": "李愬入蔡州，吴元济被俘。长期割据的淮西重新受唐廷控制。"
+    },
+    {
+      "key": "st-event-15-ganlu-huichang-dazhong",
+      "year": 845,
+      "entry": "st-event-15-ganlu-huichang-dazhong",
+      "site": "唐长安",
+      "polities": [
+        "t"
+      ],
+      "title": "会昌灭佛",
+      "story": "唐武宗下令拆毁大量寺院，僧尼还俗。三年后河西张议潮起事，另列一站。"
+    },
+    {
+      "key": "sui-tang-848-29",
+      "year": 848,
+      "source": "jt",
+      "site": "敦煌",
+      "polities": [
+        "t"
+      ],
+      "title": "张议潮举沙州",
+      "story": "张议潮在沙州起事，脱离吐蕃统治。使者后来带着河西诸州图籍前往长安，唐廷置归义军。"
+    },
+    {
+      "key": "st-event-16-huangchao-tang-fall",
+      "year": 880,
+      "entry": "st-event-16-huangchao-tang-fall",
+      "site": "唐长安",
+      "polities": [
+        "hq",
+        "t"
+      ],
+      "title": "黄巢入长安",
+      "story": "黄巢军进入长安，僖宗出奔成都。此处按广明元年系事，换算公历已近次年。"
+    },
+    {
+      "key": "sui-tang-904-1",
+      "year": 904,
+      "source": "jt",
+      "site": "洛阳东",
+      "polities": [
+        "t"
+      ],
+      "title": "唐廷迁洛",
+      "story": "朱温迫使唐昭宗迁往洛阳，长安宫室遭拆毁。三年后，唐朝结束。"
+    },
+    {
+      "key": "sui-tang-907-82",
+      "year": 907,
+      "source": "wd",
+      "site": "开封",
+      "polities": [
+        "ly",
+        "t"
+      ],
+      "title": "后梁建立",
+      "story": "朱温代唐，国号梁，升汴州为开封府。中原王朝与南方各政权并立。"
+    }
+  ],
+  "general": "jt",
+  "intro": "长安、洛阳与江淮是本卷的主线。安史乱后藩镇仍以唐的名义着色，西域都护府和绿洲按重点地点示意。"
+}

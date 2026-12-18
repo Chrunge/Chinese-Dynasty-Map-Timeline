@@ -1,0 +1,177 @@
+{
+  "id": "TK01",
+  "title": "刘备从荆州到益州",
+  "intro": "隆中与江陵在荆州，成都与汉中在益州。回望白帝城，正处在两地之间。",
+  "categories": [
+    "人物生平"
+  ],
+  "people": [
+    "tk-person-liu-bei"
+  ],
+  "tracks": [
+    "刘备",
+    "蜀军"
+  ],
+  "steps": [
+    {
+      "volume": "three-kingdoms",
+      "event": "tk-event-05-longzhong",
+      "actor": "刘备",
+      "source": "tk-source-sgz-32",
+      "kind": "地望有异",
+      "people": [
+        "tk-person-liu-bei"
+      ]
+    },
+    {
+      "volume": "three-kingdoms",
+      "event": "tk-event-06-chibi",
+      "actor": "刘备",
+      "source": "tk-source-sgz-01",
+      "kind": "地望有异",
+      "people": [
+        "tk-person-liu-bei"
+      ],
+      "evidence": {
+        "presence": "未单独核实",
+        "place": "取湖北赤壁一说，参战各方驻地有别"
+      }
+    },
+    {
+      "volume": "three-kingdoms",
+      "event": "three-kingdoms-211-14",
+      "actor": "刘备",
+      "source": "sg",
+      "kind": "文献记载",
+      "people": [
+        "tk-person-liu-bei"
+      ]
+    },
+    {
+      "volume": "three-kingdoms",
+      "event": "tk-event-07-liubei-yizhou",
+      "actor": "刘备",
+      "source": "tk-source-sgz-01",
+      "kind": "文献记载",
+      "people": [
+        "tk-person-liu-bei"
+      ]
+    },
+    {
+      "volume": "three-kingdoms",
+      "event": "tk-event-08-hanzhong-jingzhou",
+      "actor": "刘备",
+      "source": "tk-source-sgz-01",
+      "kind": "文献记载",
+      "people": [
+        "tk-person-liu-bei"
+      ]
+    },
+    {
+      "volume": "three-kingdoms",
+      "event": "tk-event-11-shu-establishment",
+      "actor": "刘备",
+      "source": "tk-source-sgz-32",
+      "kind": "文献记载",
+      "people": [
+        "tk-person-liu-bei"
+      ]
+    },
+    {
+      "volume": "three-kingdoms",
+      "event": "tk-event-12-yiling",
+      "actor": "刘备",
+      "source": "tk-source-sgz-32",
+      "kind": "文献记载",
+      "people": [
+        "tk-person-liu-bei"
+      ]
+    },
+    {
+      "volume": "three-kingdoms",
+      "event": "tk-event-14-baidicheng",
+      "actor": "刘备",
+      "source": "tk-source-sgz-32",
+      "kind": "文献记载",
+      "people": [
+        "tk-person-liu-bei"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "tk-source-sgz-32",
+        "tk-source-sgz-01"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "tk-source-sgz-01",
+        "sg"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "sg",
+        "tk-source-sgz-01"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "tk-source-sgz-01"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "tk-source-sgz-01",
+        "tk-source-sgz-32"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "tk-source-sgz-32"
+      ]
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "tk-source-sgz-32"
+      ]
+    }
+  ]
+}

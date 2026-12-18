@@ -1,0 +1,99 @@
+import {identities,connectEvents,library,splitJourneys} from './tools/library.mjs';
+import {medievalAtlas,addModern} from './tools/medieval.mjs';
+import {chronologyAtlas} from './tools/han-data.mjs';
+import {validateVolume} from './tools/volume.mjs';
+import time from './src/west-period.js';
+import {journeyAtlas} from './tools/journeys.mjs';
+import {easternAtlas} from './tools/east-data.mjs';
+import {westernAtlas} from './tools/west-data.mjs';
+import {readFileSync,writeFileSync,copyFileSync,mkdirSync} from 'node:fs';
+import {validate} from './tools/validate.mjs';
+const read=file=>readFileSync(file,'utf8').replaceAll('\r\n','\n');
+const data=JSON.parse(read('data/atlas.json'));
+const landscape=JSON.parse(read('data/landscape.json'));
+const water=JSON.parse(read('data/hydrology.json'));
+validate(data,landscape,water);
+const geo=addModern(JSON.parse(read('data/geography.json')));
+if(geo.provinces.length!==34||geo.cities.length<340||!geo.coast||!geo.divisions)throw Error('地理数据不完整');
+const files=['overview.webp','relief.webp','central.webp'];
+const adapters={
+ west:()=>westernAtlas(data,geo),
+ east:id=>easternAtlas(id,data,geo),
+ chronology:id=>chronologyAtlas(id,data,geo),
+ medieval:id=>medievalAtlas(id,data,geo)
+};
+const periods={};
+for(const {volume,adapter} of JSON.parse(read('data/volumes.json'))){
+ if(!/^[a-z][a-z-]*$/.test(volume)||periods[volume]||!Object.hasOwn(adapters,adapter))throw Error('分卷配置错误 '+volume);
+ const v=validateVolume(adapters[adapter](volume));
+ const prior=Object.values(periods).at(-1);
+ if(v.volume!==volume||prior&&(v.start<prior.last-1||v.start>=prior.start))throw Error('年代缺口或顺序错误 '+volume);
+ periods[volume]=v;
+}
+const persons=identities();
+const events=connectEvents(periods,persons.people);
+const journeys=journeyAtlas(periods,geo,landscape);
+const {directory:libraryIndex,profiles,places}=library(periods,journeys,events,persons);
+const volumes=[...Object.entries(periods),['journeys',journeys],['index',data]];
+function render(atlas){
+ const timed=!!atlas.timeline;
+
+ const viewScripts=atlas.journeys?['catalog','journeys']:timed?['territory','west']:['reader'];
+ const parts=['west-period','navigation','geometry','basemap','map','library','dialogs',...viewScripts];
+ let html=read('src/index.html');
+ const picker='<select id="volumePicker" aria-label="朝代与专题">'+volumes.map(([id,v])=>
+    '<option value="'+id+'.html'+(v.journeys?'#catalog':'')+'"'+(v===atlas?' selected':'')+'>'+(v.title||'城濮专题')+(v.timeline&&!v.journeys?' · '+time.westRange({start:v.start,end:v.last}):'')+'</option>').join('')+'</select>';
+ const tabs='<div class="volume">'+picker+volumes.map(([path,v])=>'<a href="'+path+'.html'+(v.journeys?'#catalog':'')+'"'+(atlas===v?' aria-current="page"':'')+'>'+(v.title||'城濮专题')+'</a>').join('')+'</div>';
+ html=html.replace('<!-- PERIODS -->',tabs);
+ if(atlas.journeys){
+   html=html.replace('<body>','<body class="journeys">')
+    .replace('城濮之战 · 前632年','历史专题').replace('春秋列国地图','历史专题地图').replace('>春秋列国<','>古代列国<')
+    .replace(/<button id="landscapes".*?<\/button>/,'<button id="catalog">专题目录 ▾</button>')
+    .replace('查找地名</span>','查找专题</span>').replace('aria-label="查找地名"','aria-label="查找专题"')
+    .replace('史事</span>','站点</span>').replace('活动中心示意','主要势力范围')
+    .replace('<main>','<div id="topics" role="group" aria-label="专题分类"></div><main>')
+    .replace(/<section id="steps".*?<\/section>/,()=>read('src/journeys-strip.html'))
+    .replace('前632年','').replace('周襄王二十年','');
+ }else if(timed){
+   if(atlas.last<1)html=html.replace('古河道</span>','先秦河道参照</span>').replace('古湖泽</span>','湖泽参照</span>').replace('古岸带</span>','岸带参照</span>');
+   html=html.replace('<body>','<body class="west">')
+     .replace('城濮之战 · 前632年',atlas.title+'地图时间线')
+     .replaceAll('查找地名','查找年份与地名')
+     .replace('春秋列国地图',atlas.title+'地图').replace('>春秋列国<','>'+atlas.title+(atlas.dataset?'形势':'列国')+'<')
+     .replace(/<button id="landscapes".*?<\/button>/, '<button id="directory">'+(atlas.west?'王世':'时期')+'与史事 ▾</button>')
+     .replace(/<section id="steps".*?<\/section>/,()=>read('src/west-strip.html').replace('西周',atlas.title).replace('周王纪年',atlas.west?'周王纪年':'历史分期'))
+     .replace('前632年',time.westYear(atlas.start)).replace('周襄王二十年',atlas.royals[0].name).replace('活动中心示意',atlas.west?'封国与王畿':'主要势力范围');
+ }
+ return html.replace('/* STYLE */',()=>read('src/map.css')+read('src/library.css')+(atlas.journeys?read('src/journeys.css'):timed?read('src/west.css'):''))
+ .replace('VOLUME.data.js',(atlas.volume||'index')+'.data.js')
+ .replace('/* APP */',()=>parts.map(file=>read('src/'+file+'.js')).join('\n'));
+}
+if(!process.argv.includes('--check'))mkdirSync('dist/packs',{recursive:true});
+function pack(id,payload){
+ assertPack(id);
+ emit('packs/'+id+'.js','registerPack('+JSON.stringify(id)+','+JSON.stringify(payload)+');\n');
+}
+function assertPack(id){
+ if(!/^[a-zA-Z0-9-]+$/.test(id))throw Error('资料包编号无效 '+id);
+}
+function emit(file,contents){
+ if(process.argv.includes('--check')){
+   if(read('dist/'+file)!==contents)throw Error('请重新生成 '+file);
+ }else writeFileSync('dist/'+file,contents);
+}
+const directory=Object.values(periods).map(({volume,title,start,last})=>({volume,title,start,last}));
+pack('library',libraryIndex);
+for(const [book,payload] of Object.entries(profiles))pack('people-'+book,payload);
+const placeIndex=places.rows;
+emit('map-data.js','const geo='+JSON.stringify({...geo,...water})+';\nconst volumes='+JSON.stringify(directory)+';\nconst placeIndex='+JSON.stringify(placeIndex)+';\nconst placeGroups='+JSON.stringify(places.groups)+';\n');
+for(const [name,atlas] of volumes){
+ const regions=atlas.timeline?{...landscape,outliers:[],scenes:[]}:landscape;
+ emit(name+'.data.js','const landscape='+JSON.stringify(regions)+';\nconst atlas='+JSON.stringify(atlas.journeys?splitJourneys(atlas,pack):atlas)+';\n');
+ emit(name+'.html',render(atlas));
+}
+for(const f of files){
+ if(process.argv.includes('--check')){
+   if(!readFileSync('data/'+f).equals(readFileSync('dist/'+f)))throw Error('请重新生成 '+f);
+ }else copyFileSync('data/'+f,'dist/'+f);
+}
+console.log(volumes.map(([name,v])=>name+' '+(v.journeys?v.topics.length+' 篇':v.events.length+' 项')).join(' · '));

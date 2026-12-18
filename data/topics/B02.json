@@ -1,0 +1,134 @@
+{
+  "id": "B02",
+  "title": "三监之乱与周公东征",
+  "intro": "从管、蔡和殷地辨认参与者，再看周人怎样经营东方。封地只标位置，东征所经各城的先后难以逐一排定。",
+  "categories": [
+    "战争与事件",
+    "民族与迁徙",
+    "国家兴亡"
+  ],
+  "people": [
+    "person-001"
+  ],
+  "tracks": [
+    "周人东征",
+    "殷民迁洛"
+  ],
+  "steps": [
+    {
+      "volume": "west",
+      "event": "e1",
+      "actor": "周公与成王",
+      "source": 33,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 1042,
+      "site": "fenghao",
+      "heading": "武王去世之后",
+      "story": "成王年幼，周公摄政。管叔等人怀疑周公有意取代成王。围绕王位的冲突，很快把关中的王室与东方各地卷在一起。"
+    },
+    {
+      "volume": "west",
+      "actor": "管叔鲜",
+      "source": 35,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 1042,
+      "site": "guan",
+      "heading": "从管地看东方",
+      "story": "管在今郑州附近，向西是洛邑，往北渡河就是殷商故地。管叔是武王之弟。关于“三监”具体由哪三人组成，历来有不同说法。"
+    },
+    {
+      "volume": "west",
+      "actor": "蔡叔度",
+      "source": 35,
+      "kind": "地望有异",
+      "approx": true,
+      "year": 1042,
+      "site": "caishu",
+      "heading": "蔡叔的封地",
+      "story": "蔡叔与管叔、武庚一起反周。图取上蔡一带标示蔡地。周公平乱后，蔡叔被放逐，后来继封的是蔡仲。"
+    },
+    {
+      "volume": "west",
+      "event": "e1",
+      "actor": "武庚与周公",
+      "source": 33,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 1042,
+      "site": "yin",
+      "heading": "殷商旧地",
+      "story": "《鲁周公世家》把管、蔡、武庚和淮夷写在同一场变故中。周公奉成王之命东征。武庚死后，周人重新安排商王室后裔及旧部的去处。"
+    },
+    {
+      "volume": "west",
+      "actor": "周公与东方诸国",
+      "source": 4,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 1041,
+      "site": "yanlu",
+      "heading": "东至奄地",
+      "story": "传世文献还记录了对奄的征讨。图取曲阜一带示意奄地。各次东征的先后存在不同系年，这里借这一站说明战事向东延伸的范围。"
+    },
+    {
+      "volume": "west",
+      "event": "e3",
+      "actor": "微子启",
+      "source": 33,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 1040,
+      "site": "song",
+      "heading": "商祀留在宋国",
+      "story": "周人让商王室后裔微子启在宋奉祀先王。图上以商丘标出宋地，朝歌一带同时成为卫国早期的重要中心。"
+    },
+    {
+      "volume": "west",
+      "event": "luoyi",
+      "actor": "周公与殷遗多士",
+      "source": "duoshi",
+      "kind": "学术推定",
+      "approx": true,
+      "year": 1036,
+      "site": "luoyi",
+      "heading": "新邑洛的来客",
+      "story": "《多士》记周公在新邑洛告诫殷商旧臣。对这些从东方迁来的人而言，周人营建的洛邑也是新居。此站沿用地图营洛的约年。"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 4,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        33
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        33,
+        4
+      ]
+    },
+    {
+      "from": 4,
+      "to": 7,
+      "track": 1,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        33,
+        "duoshi"
+      ]
+    }
+  ]
+}

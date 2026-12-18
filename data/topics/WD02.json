@@ -1,0 +1,43 @@
+{
+  "id": "WD02",
+  "title": "成都的两次建国",
+  "intro": "同一座城，先后成为王建、孟知祥的国都。点击成都的数字，可以切换四个年代。",
+  "categories": [
+    "国家兴亡"
+  ],
+  "people": [],
+  "tracks": [
+    "前蜀与后蜀"
+  ],
+  "steps": [
+    {
+      "volume": "five-dynasties",
+      "event": "five-dynasties-907-12",
+      "actor": "前蜀与后蜀",
+      "source": "wd",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "five-dynasties",
+      "event": "five-dynasties-925-12",
+      "actor": "前蜀与后蜀",
+      "source": "wd",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "five-dynasties",
+      "event": "five-dynasties-934-12",
+      "actor": "前蜀与后蜀",
+      "source": "wd",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "five-dynasties",
+      "event": "five-dynasties-965-12",
+      "actor": "前蜀与后蜀",
+      "source": "ss",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": []
+}

@@ -1,0 +1,122 @@
+{
+  "id": "Q01",
+  "title": "从赫图阿拉到北京",
+  "intro": "先看辽河两岸的三座都城，再循辽西走廊入关。",
+  "categories": [
+    "国家兴亡"
+  ],
+  "people": [
+    "ymq-person-nurhaci",
+    "ymq-person-hong-taiji"
+  ],
+  "tracks": [
+    "后金迁都",
+    "清军入关"
+  ],
+  "steps": [
+    {
+      "volume": "qing",
+      "event": "qing-1616-rxnh6mtofjih",
+      "actor": "后金与清",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1621-se5to3k5q",
+      "actor": "后金与清",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1625-lfsto3",
+      "actor": "后金与清",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-event-01-nurhaci-hongtaiji-founding",
+      "actor": "后金与清",
+      "source": "ymq-source-qsg-1",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1642-tgmiji",
+      "actor": "后金与清",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-event-02-shanhaiguan-conquest",
+      "actor": "后金与清",
+      "source": "ymq-source-qsg-4",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1644-gevfjg",
+      "actor": "后金与清",
+      "source": "qsg",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "qsg"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "qsg"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ymq-source-qsg-1",
+        "qsg"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "qsg",
+        "ymq-source-qsg-4"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 1,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ymq-source-qsg-4",
+        "qsg"
+      ]
+    }
+  ]
+}

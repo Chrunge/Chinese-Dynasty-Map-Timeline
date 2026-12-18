@@ -1,0 +1,22 @@
+#libQuery{width:100%;padding:10px 12px;border:1px solid #bbb5a3;background:#fff;border-radius:5px}
+#libTabs,.peopleLinks{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#libTabs button,.peopleLinks button{padding:5px 9px;border:1px solid var(--rule);border-radius:4px;font-size:14px;color:#24564b}
+#libTabs [aria-pressed=true]{background:#26594e;color:white}
+.openLibrary,.libMore{font-size:14px;color:#8d3d2d;padding:10px 0}
+.libRow{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:10px 1px;color:#234f46;border-bottom:1px solid var(--rule)}
+.libRow:hover,.peopleLinks button:hover,.libMore:hover{background:#f0eadc;text-decoration:none}
+.libRow small{display:block;color:#736653;font-size:12px}
+.libCard{background:#f4efe3;padding:10px 14px;margin-bottom:10px;border-radius:4px;font-size:14px}
+.libCard .libRow{padding:5px 0}
+.libCard b{color:#834025}
+#libProfile details{margin:12px 0}
+#libProfile summary{cursor:pointer;font-weight:600}
+#libProfile small{font-size:12px}
+#quickLibrary:empty{display:none}
+#story .crossRef{font-size:14px;display:block;margin:7px 0}
+#story .basisNote{font-size:13px;line-height:1.7;color:var(--muted)}
+#story .basisNote summary{cursor:pointer}
+.placeBooks{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:6px}
+.profileLink{float:right;font-size:13px;padding:10px}
+#lineKey .trackToggle{pointer-events:auto}
+#lineKey .trackToggle[aria-pressed=false]{opacity:.45;text-decoration:line-through}

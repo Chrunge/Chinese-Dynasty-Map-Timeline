@@ -1,0 +1,227 @@
+{
+  "id": "A01",
+  "title": "伍子胥出楚奔吴",
+  "intro": "伍员从楚国逃往吴国时，身边还有太子建的儿子胜。十余年后，他随吴军回到了故国。",
+  "categories": [
+    "人物生平",
+    "民族与迁徙"
+  ],
+  "people": [
+    "person-105"
+  ],
+  "tracks": [
+    "伍子胥",
+    "吴军入楚"
+  ],
+  "steps": [
+    {
+      "volume": "spring",
+      "actor": "伍员与太子建",
+      "source": 66,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 522,
+      "site": "chengfu",
+      "heading": "父兄留在楚国",
+      "story": "楚平王命太子建居城父，伍奢担任太傅。太子受谗逃往宋国，伍奢被捕。伍尚决定回去见父亲，弟弟伍员另选了一条路。城父标出这场家难的起因。",
+      "people": [
+        "person-105"
+      ]
+    },
+    {
+      "volume": "spring",
+      "actor": "伍员",
+      "source": 66,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 522,
+      "site": "song",
+      "heading": "在宋找到太子",
+      "story": "伍员赶到宋国，见到了太子建。宋国这时也发生内乱，他们很快又动身前往郑国。图中以宋都商丘代表这次短暂停留。",
+      "people": [
+        "person-105"
+      ]
+    },
+    {
+      "volume": "spring",
+      "actor": "伍员与胜",
+      "source": 66,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 522,
+      "site": "zheng",
+      "heading": "又一次出奔",
+      "story": "太子建在郑国卷入政治冲突，被郑人杀死。伍员带着他的儿子胜离开新郑，向东南投奔吴国。",
+      "people": [
+        "person-105"
+      ]
+    },
+    {
+      "volume": "spring",
+      "actor": "伍员",
+      "source": 66,
+      "kind": "后世传说",
+      "approx": true,
+      "year": 522,
+      "site": "zhaoguan",
+      "heading": "过昭关",
+      "story": "《伍子胥列传》记伍员在昭关险些被捕，脱身后一路步行。后世戏曲把这一关写成了“一夜白头”，这个细节在《史记》中没有出现。",
+      "people": [
+        "person-105"
+      ]
+    },
+    {
+      "volume": "spring",
+      "actor": "伍员与渔父",
+      "source": 66,
+      "kind": "地望有异",
+      "approx": true,
+      "year": 522,
+      "site": "jiang",
+      "heading": "渡江赠剑",
+      "story": "追兵将至，一位渔父载伍员渡江。伍员解下佩剑相赠，渔父没有收下。史书写到了这次相遇，渡口在何处却难以确定。",
+      "people": [
+        "person-105"
+      ]
+    },
+    {
+      "volume": "spring",
+      "event": "e44",
+      "actor": "伍子胥与公子光",
+      "source": 66,
+      "kind": "地望有异",
+      "year": 515,
+      "site": "wu",
+      "heading": "从楚客到吴臣",
+      "story": "伍员在吴国结识公子光，把专诸引荐给他。公子光夺得王位，是为吴王阖闾。当年流亡的伍员，成了吴王倚重的大夫。",
+      "people": [
+        "person-105"
+      ]
+    },
+    {
+      "volume": "spring",
+      "event": "e45",
+      "actor": "伍子胥与阖闾",
+      "source": 31,
+      "kind": "地望有异",
+      "year": 506,
+      "site": "bo",
+      "heading": "再往楚国",
+      "story": "吴与蔡、唐合兵伐楚。伍子胥此时已在吴国多年，这一次，他跟随吴王阖闾回到故国。柏举是这次战争的转折点。",
+      "people": [
+        "person-105"
+      ]
+    },
+    {
+      "volume": "spring",
+      "event": "e45",
+      "actor": "伍子胥与申包胥",
+      "source": 66,
+      "kind": "文献记载",
+      "year": 506,
+      "site": "ying",
+      "heading": "两位故人的选择",
+      "story": "吴军进入郢都，楚昭王出走。伍子胥要为父兄复仇，他的楚国故人申包胥则赶往秦国求援。两人的故事从同一座城走向两个方向。",
+      "people": [
+        "person-105"
+      ]
+    },
+    {
+      "volume": "spring",
+      "actor": "伍子胥与夫差",
+      "source": 66,
+      "kind": "地望有异",
+      "year": 484,
+      "site": "wu",
+      "heading": "吴国的最后岁月",
+      "story": "阖闾去世后，伍子胥继续辅佐夫差。君臣在如何对待越国的问题上日渐疏远。夫差北上与齐交兵前后，伍子胥被赐死。",
+      "people": [
+        "person-105"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        66
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        66
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        66
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        66
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        66
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        66,
+        31
+      ]
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        31,
+        66
+      ]
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        66
+      ]
+    }
+  ]
+}

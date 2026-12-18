@@ -1,0 +1,73 @@
+{
+  "id": "WJ01",
+  "title": "从洛阳到建康",
+  "intro": "洛阳与长安相继失守，晋廷在建康重建。地图串起政治中心，南迁人群实际分走多条道路。",
+  "categories": [
+    "民族与迁徙"
+  ],
+  "people": [],
+  "tracks": [
+    "两晋"
+  ],
+  "steps": [
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wj-event-01-westernjin-founding",
+      "actor": "两晋",
+      "source": "tk-source-jinshu-003",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wj-event-03-war-of-eight-princes",
+      "actor": "两晋",
+      "source": "wj-source-jinshu-004",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wj-event-05-yongjia-disaster",
+      "actor": "两晋",
+      "source": "wj-source-jinshu-005",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wei-jin-nan-bei-316-2",
+      "actor": "两晋",
+      "source": "jinshu",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wj-event-06-eastern-jin-founding",
+      "actor": "两晋",
+      "source": "wj-source-jinshu-006",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "wj-source-jinshu-005",
+        "jinshu"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "jinshu",
+        "wj-source-jinshu-006"
+      ]
+    }
+  ]
+}

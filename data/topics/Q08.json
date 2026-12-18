@@ -1,0 +1,109 @@
+{
+  "id": "Q08",
+  "title": "从武昌起义到清帝退位",
+  "intro": "10月武昌首义，12月上海议和。此后南京成立临时政府，北京颁布退位诏书。",
+  "categories": [
+    "国家兴亡"
+  ],
+  "people": [
+    "map-sun-wen",
+    "ymq-person-puyi"
+  ],
+  "tracks": [
+    "辛亥革命"
+  ],
+  "steps": [
+    {
+      "volume": "qing",
+      "event": "qing-1911-l7qk5oios",
+      "actor": "辛亥革命",
+      "source": "xh",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1911-ggnfjg",
+      "actor": "辛亥革命",
+      "source": "xh",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1911-feylmf",
+      "actor": "辛亥革命",
+      "source": "xh",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1912-ssxtpxios",
+      "actor": "辛亥革命",
+      "source": "sgz",
+      "kind": "文献记载",
+      "people": [
+        "map-sun-wen"
+      ],
+      "evidence": {
+        "presence": "文献记载"
+      }
+    },
+    {
+      "volume": "qing",
+      "event": "qing-event-09-jiawu-wuxu-xinhai-abdication",
+      "actor": "辛亥革命",
+      "source": "xh",
+      "kind": "文献记载",
+      "people": [
+        "ymq-person-puyi",
+        "map-longyu"
+      ],
+      "evidence": {
+        "place": "北京为退位诏书颁布地"
+      }
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "xh"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "xh"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "xh",
+        "sgz"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "sgz",
+        "xh"
+      ]
+    }
+  ]
+}

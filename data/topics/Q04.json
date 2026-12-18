@@ -1,0 +1,129 @@
+{
+  "id": "Q04",
+  "title": "从伊犁驻防到新疆建省",
+  "intro": "从伊犁将军到新疆巡抚，沿天山两侧阅读清廷在西北的治理变化。",
+  "categories": [
+    "国家兴亡"
+  ],
+  "people": [],
+  "tracks": [
+    "天山南北"
+  ],
+  "steps": [
+    {
+      "volume": "qing",
+      "event": "qing-1755-fm2mm9",
+      "actor": "天山南北",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-event-05-qianlong-xinjiang-tibet-siku",
+      "actor": "天山南北",
+      "source": "ymq-source-qsg-10",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1762-fm2mm9",
+      "actor": "天山南北",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-event-08-yangwu-recover-xinjiang",
+      "actor": "天山南北",
+      "source": "qing-source-qsg-21",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1877-gw0fk0",
+      "actor": "天山南北",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1881-fm2mm9",
+      "actor": "天山南北",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1884-fgsuwxkdkvgw",
+      "actor": "天山南北",
+      "source": "qsg",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qsg",
+        "ymq-source-qsg-10"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ymq-source-qsg-10",
+        "qsg"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qsg",
+        "qing-source-qsg-21"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qing-source-qsg-21",
+        "qsg"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qsg"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qsg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "guiling",
+  "title": "围魏救赵",
+  "intro": "把邯郸之围和桂陵之战分作两年，分别观察魏军与齐军的去向。",
+  "tag": "孙膑",
+  "categories": [
+    "战争与事件"
+  ],
+  "people": [
+    "person-015",
+    "person-014"
+  ],
+  "tracks": [
+    "魏军",
+    "田忌、孙膑"
+  ],
+  "steps": [
+    {
+      "volume": "war",
+      "actor": "魏惠王",
+      "source": 65,
+      "kind": "文献记载",
+      "year": 354,
+      "site": "daliang",
+      "heading": "从魏都看赵国",
+      "story": "魏惠王迁都大梁后，魏国的重心向东移动。由大梁往北，越过卫地，便是赵国所在的太行山东麓。以魏都作为这一篇的起点。"
+    },
+    {
+      "volume": "war",
+      "event": "e69",
+      "actor": "魏军与赵国",
+      "source": 65,
+      "kind": "文献记载",
+      "year": 354,
+      "site": "handan",
+      "heading": "邯郸被围",
+      "story": "魏军进攻赵国，围住邯郸。赵国向东方的齐国求援。围城延续到次年，后来的桂陵之战由此而起。"
+    },
+    {
+      "volume": "war",
+      "actor": "齐威王与田忌",
+      "source": 65,
+      "kind": "文献记载",
+      "year": 353,
+      "site": "linzi",
+      "heading": "齐国应援",
+      "story": "齐威王任田忌为将，孙膑在军中参与谋划。这里用齐都临淄标出齐国一方，出发的具体地点未详。",
+      "people": [
+        "person-014"
+      ]
+    },
+    {
+      "volume": "war",
+      "actor": "孙膑与田忌",
+      "source": 65,
+      "kind": "文献记载",
+      "year": 353,
+      "site": "daliang",
+      "heading": "大梁再现",
+      "story": "《孙子吴起列传》把叙事从被围的邯郸转到魏都大梁。成语里的“围魏”说的就是这段转折。图上取大梁为所指方向，史书没有说齐军占领了魏都。",
+      "people": [
+        "person-015",
+        "person-014"
+      ]
+    },
+    {
+      "volume": "war",
+      "event": "e70",
+      "actor": "齐魏两军",
+      "source": 65,
+      "kind": "地望有异",
+      "year": 353,
+      "site": "guiling",
+      "heading": "会于桂陵",
+      "story": "齐魏两军在桂陵相遇，魏军战败。此役和邯郸交还赵国之间还有一段时间，二者不能合并成同一天发生的事。桂陵取今菏泽附近一说。"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "from": 2,
+      "to": 5,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    }
+  ]
+}

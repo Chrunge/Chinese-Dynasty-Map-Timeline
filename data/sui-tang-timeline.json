@@ -1,0 +1,766 @@
+{
+  "start": -580,
+  "last": -906,
+  "rulers": [
+    {
+      "id": "wj-tenure-chen-houzhu",
+      "name": "陈后主陈叔宝",
+      "stateId": "southern-chen",
+      "start": -581,
+      "end": -588,
+      "sourceIds": [
+        "wj-source-chenshu-06"
+      ]
+    },
+    {
+      "id": "st-tenure-sui-wendi",
+      "name": "隋文帝杨坚",
+      "stateId": "sui",
+      "start": -580,
+      "end": -603,
+      "sourceIds": [
+        "st-source-suishu-01"
+      ]
+    },
+    {
+      "id": "st-tenure-sui-yangdi",
+      "name": "隋炀帝杨广",
+      "stateId": "sui",
+      "start": -603,
+      "end": -617,
+      "sourceIds": [
+        "st-source-suishu-03"
+      ]
+    },
+    {
+      "id": "st-tenure-sui-gongdi",
+      "name": "隋恭帝杨侑",
+      "stateId": "sui",
+      "start": -616,
+      "end": -617,
+      "sourceIds": [
+        "st-source-suishu-05"
+      ]
+    },
+    {
+      "id": "st-tenure-wagang-limi",
+      "name": "魏公李密（瓦岗军统帅）",
+      "stateId": "wagang-wei",
+      "start": -616,
+      "end": -617,
+      "sourceIds": [
+        "st-source-suishu-70",
+        "st-source-jts-53"
+      ]
+    },
+    {
+      "id": "st-tenure-xia-doujiande",
+      "name": "夏王窦建德",
+      "stateId": "xia-dou",
+      "start": -616,
+      "end": -620,
+      "sourceIds": [
+        "st-source-jts-53"
+      ]
+    },
+    {
+      "id": "st-tenure-zheng-wangshichong",
+      "name": "郑帝王世充",
+      "stateId": "zheng-wang",
+      "start": -618,
+      "end": -620,
+      "sourceIds": [
+        "st-source-suishu-85",
+        "st-source-jts-53"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-gaozu",
+      "name": "唐高祖李渊",
+      "stateId": "tang",
+      "start": -617,
+      "end": -625,
+      "sourceIds": [
+        "st-source-jts-01"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-taizong",
+      "name": "唐太宗李世民",
+      "stateId": "tang",
+      "start": -625,
+      "end": -648,
+      "sourceIds": [
+        "st-source-jts-02"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-gaozong",
+      "name": "唐高宗李治",
+      "stateId": "tang",
+      "start": -648,
+      "end": -682,
+      "sourceIds": [
+        "st-source-jts-04"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-zhongzong-1",
+      "name": "唐中宗李显（首次在位）",
+      "stateId": "tang",
+      "start": -683,
+      "end": -683,
+      "sourceIds": [
+        "st-source-jts-07"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-ruizong-1",
+      "name": "唐睿宗李旦（首次在位）",
+      "stateId": "tang",
+      "start": -683,
+      "end": -689,
+      "sourceIds": [
+        "st-source-jts-07"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-wuhou-regency",
+      "name": "武太后武则天（临朝称制）",
+      "stateId": "tang",
+      "start": -683,
+      "end": -689,
+      "sourceIds": [
+        "st-source-jts-06"
+      ]
+    },
+    {
+      "id": "st-tenure-wuzhou-wuzetian",
+      "name": "武周圣神皇帝武曌（武则天）",
+      "stateId": "wu-zhou",
+      "start": -689,
+      "end": -704,
+      "sourceIds": [
+        "st-source-jts-06"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-zhongzong-2",
+      "name": "唐中宗李显（神龙复辟）",
+      "stateId": "tang",
+      "start": -704,
+      "end": -709,
+      "sourceIds": [
+        "st-source-jts-07"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-ruizong-2",
+      "name": "唐睿宗李旦（二次在位）",
+      "stateId": "tang",
+      "start": -709,
+      "end": -711,
+      "sourceIds": [
+        "st-source-jts-07"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-xuanzong",
+      "name": "唐玄宗李隆基",
+      "stateId": "tang",
+      "start": -711,
+      "end": -755,
+      "sourceIds": [
+        "st-source-jts-08"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-suzong",
+      "name": "唐肃宗李亨",
+      "stateId": "tang",
+      "start": -755,
+      "end": -761,
+      "sourceIds": [
+        "st-source-jts-10"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-daizong",
+      "name": "唐代宗李豫",
+      "stateId": "tang",
+      "start": -761,
+      "end": -778,
+      "sourceIds": [
+        "st-source-jts-11"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-dezong",
+      "name": "唐德宗李适",
+      "stateId": "tang",
+      "start": -778,
+      "end": -804,
+      "sourceIds": [
+        "st-source-jts-12"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-shunzong",
+      "name": "唐顺宗李诵",
+      "stateId": "tang",
+      "start": -804,
+      "end": -804,
+      "sourceIds": [
+        "st-source-jts-14"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-xianzong",
+      "name": "唐宪宗李纯",
+      "stateId": "tang",
+      "start": -804,
+      "end": -819,
+      "sourceIds": [
+        "st-source-jts-14"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-muzong",
+      "name": "唐穆宗李恒",
+      "stateId": "tang",
+      "start": -819,
+      "end": -823,
+      "sourceIds": [
+        "st-source-jts-16"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-jingzong",
+      "name": "唐敬宗李湛",
+      "stateId": "tang",
+      "start": -823,
+      "end": -825,
+      "sourceIds": [
+        "st-source-jts-16"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-wenzong",
+      "name": "唐文宗李昂",
+      "stateId": "tang",
+      "start": -825,
+      "end": -839,
+      "sourceIds": [
+        "st-source-jts-16"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-wuzong",
+      "name": "唐武宗李炎",
+      "stateId": "tang",
+      "start": -839,
+      "end": -845,
+      "sourceIds": [
+        "st-source-jts-18a"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-xuanzong-late",
+      "name": "唐宣宗李忱",
+      "stateId": "tang",
+      "start": -845,
+      "end": -858,
+      "sourceIds": [
+        "st-source-jts-18b"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-yizong",
+      "name": "唐懿宗李漼",
+      "stateId": "tang",
+      "start": -858,
+      "end": -872,
+      "sourceIds": [
+        "st-source-jts-19"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-xizong",
+      "name": "唐僖宗李儇",
+      "stateId": "tang",
+      "start": -872,
+      "end": -887,
+      "sourceIds": [
+        "st-source-jts-19"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-zhaozong",
+      "name": "唐昭宗李晔",
+      "stateId": "tang",
+      "start": -887,
+      "end": -903,
+      "sourceIds": [
+        "st-source-jts-20"
+      ]
+    },
+    {
+      "id": "st-tenure-tang-aidi",
+      "name": "唐哀帝（昭宣帝）李柷",
+      "stateId": "tang",
+      "start": -903,
+      "end": -906,
+      "sourceIds": [
+        "st-source-jts-20"
+      ]
+    },
+    {
+      "id": "st-tenure-tufan-songtsen",
+      "name": "吐蕃赞普松赞干布",
+      "stateId": "tufan",
+      "start": -628,
+      "end": -649,
+      "sourceIds": [
+        "st-source-jts-196a"
+      ]
+    },
+    {
+      "id": "st-tenure-tufan-trisong",
+      "name": "吐蕃赞普赤松德赞",
+      "stateId": "tufan",
+      "start": -754,
+      "end": -796,
+      "sourceIds": [
+        "st-source-jts-196a"
+      ]
+    },
+    {
+      "id": "st-tenure-yan-anlushan",
+      "name": "大燕皇帝安禄山",
+      "stateId": "yan-an-shi",
+      "start": -755,
+      "end": -756,
+      "sourceIds": [
+        "st-source-jts-200a"
+      ]
+    },
+    {
+      "id": "st-tenure-yan-shisiming",
+      "name": "大燕皇帝史思明",
+      "stateId": "yan-an-shi",
+      "start": -758,
+      "end": -760,
+      "sourceIds": [
+        "st-source-jts-200a"
+      ]
+    },
+    {
+      "id": "st-tenure-qi-huangchao",
+      "name": "大齐皇帝黄巢",
+      "stateId": "qi-huang-chao",
+      "start": -879,
+      "end": -883,
+      "sourceIds": [
+        "st-source-jts-200b"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "st-event-01-sui-founding-institutions",
+      "name": "杨坚代周建隋与三省六部、开皇律令创设",
+      "kind": "制度",
+      "year": -580,
+      "sourceIds": [
+        "st-source-suishu-01",
+        "st-source-suishu-24",
+        "st-source-suishu-41",
+        "st-source-suishu-68"
+      ]
+    },
+    {
+      "id": "st-event-02-sui-conquest-of-chen",
+      "name": "隋灭陈之战与南北朝分裂终结",
+      "kind": "军事",
+      "year": -588,
+      "sourceIds": [
+        "st-source-suishu-01",
+        "st-source-suishu-52",
+        "wj-source-chenshu-06"
+      ]
+    },
+    {
+      "id": "st-event-03-grand-canal-keju",
+      "name": "隋炀帝营建东都、开凿大运河与始设进士科",
+      "kind": "制度",
+      "year": -604,
+      "sourceIds": [
+        "st-source-suishu-03",
+        "st-source-suishu-24",
+        "st-source-suishu-68"
+      ]
+    },
+    {
+      "id": "st-event-04-goguryeo-wars-late-sui-uprisings",
+      "name": "三征高句丽与隋末农民起义、瓦岗军崛起",
+      "kind": "军事",
+      "year": -611,
+      "sourceIds": [
+        "st-source-suishu-03",
+        "st-source-suishu-70",
+        "st-source-jts-53"
+      ]
+    },
+    {
+      "id": "st-event-05-jinyang-uprising-tang-founding",
+      "name": "晋阳起兵、李渊建唐与虎牢之战平定群雄",
+      "kind": "政治",
+      "year": -617,
+      "sourceIds": [
+        "st-source-jts-01",
+        "st-source-jts-02",
+        "st-source-jts-53"
+      ]
+    },
+    {
+      "id": "st-event-06-xuanwumen-zhenguan",
+      "name": "玄武门之变与唐太宗贞观之治",
+      "kind": "政治",
+      "year": -625,
+      "sourceIds": [
+        "st-source-jts-02",
+        "st-source-jts-65",
+        "st-source-jts-71",
+        "st-source-jts-48"
+      ]
+    },
+    {
+      "id": "st-event-07-east-turks-heavenly-qaghan",
+      "name": "李靖灭东突厥、太宗受尊“天可汗”与文成公主入藏",
+      "kind": "军事",
+      "year": -629,
+      "sourceIds": [
+        "st-source-jts-02",
+        "st-source-jts-67",
+        "st-source-jts-196a"
+      ]
+    },
+    {
+      "id": "st-event-08-xuanzang-west-journey",
+      "name": "玄奘西行天竺取经归国与长安译经",
+      "kind": "文化",
+      "year": -644,
+      "sourceIds": [
+        "st-source-jts-191"
+      ]
+    },
+    {
+      "id": "st-event-09-yonghui-code-west-turks-goguryeo",
+      "name": "《唐律疏议》颁行与高宗灭西突厥、百济、高句丽",
+      "kind": "军事",
+      "year": -667,
+      "sourceIds": [
+        "st-source-jts-04",
+        "st-source-jts-65",
+        "st-source-jts-67",
+        "st-source-jts-83"
+      ]
+    },
+    {
+      "id": "st-event-10-wuzhou-dianshi-shenlong",
+      "name": "武则天改唐为周、创设殿试武举与神龙复辟",
+      "kind": "政治",
+      "year": -689,
+      "sourceIds": [
+        "st-source-jts-06",
+        "st-source-jts-89"
+      ]
+    },
+    {
+      "id": "st-event-11-kaiyuan-golden-age",
+      "name": "唐玄宗先天平乱与开元盛世",
+      "kind": "政治",
+      "year": -712,
+      "sourceIds": [
+        "st-source-jts-08",
+        "st-source-jts-96",
+        "st-source-jts-190c",
+        "st-source-jts-191"
+      ]
+    },
+    {
+      "id": "st-event-12-talas-an-shi-rebellion",
+      "name": "安史之乱与唐朝由盛转衰",
+      "kind": "军事",
+      "year": -754,
+      "sourceIds": [
+        "st-source-jts-08",
+        "st-source-jts-10",
+        "st-source-jts-120",
+        "st-source-jts-200a",
+        "st-source-xts-050"
+      ]
+    },
+    {
+      "id": "st-event-13-two-tax-law",
+      "name": "杨炎两税法改革与中国古代赋税转型",
+      "kind": "制度",
+      "year": -779,
+      "sourceIds": [
+        "st-source-jts-12",
+        "st-source-jts-48",
+        "st-source-jts-118"
+      ]
+    },
+    {
+      "id": "st-event-14-yuanhe-restoration",
+      "name": "唐宪宗削藩与李愬雪夜入蔡州（元和中兴）",
+      "kind": "军事",
+      "year": -816,
+      "sourceIds": [
+        "st-source-jts-14",
+        "st-source-jts-170"
+      ]
+    },
+    {
+      "id": "st-event-15-ganlu-huichang-dazhong",
+      "name": "甘露之变、武宗会昌中兴与宣宗归义军收复河湟",
+      "kind": "政治",
+      "year": -844,
+      "sourceIds": [
+        "st-source-jts-16",
+        "st-source-jts-18a",
+        "st-source-jts-18b",
+        "st-source-jts-174"
+      ]
+    },
+    {
+      "id": "st-event-16-huangchao-tang-fall",
+      "name": "黄巢大起义、白马驿之祸与朱温代唐建后梁",
+      "kind": "政治",
+      "year": -879,
+      "sourceIds": [
+        "st-source-jts-19",
+        "st-source-jts-20",
+        "st-source-jts-200b"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wj-source-chenshu-06",
+      "title": "《陈书》卷六 · 后主纪（陈叔宝）",
+      "url": "https://zh.wikisource.org/zh-hans/陳書/卷6"
+    },
+    {
+      "id": "st-source-suishu-01",
+      "title": "《隋书》卷一至卷二 · 高祖纪（隋文帝杨坚）",
+      "url": "https://zh.wikisource.org/zh-hans/隋書/卷01"
+    },
+    {
+      "id": "st-source-suishu-52",
+      "title": "《隋书》卷五十二 · 韩擒虎贺若弼传",
+      "url": "https://zh.wikisource.org/zh-hans/隋書/卷52"
+    },
+    {
+      "id": "st-source-suishu-03",
+      "title": "《隋书》卷三至卷四 · 炀帝纪（杨广）",
+      "url": "https://zh.wikisource.org/zh-hans/隋書/卷03"
+    },
+    {
+      "id": "st-source-suishu-05",
+      "title": "《隋书》卷五 · 恭帝纪（杨侑）",
+      "url": "https://zh.wikisource.org/zh-hans/隋書/卷05"
+    },
+    {
+      "id": "st-source-suishu-24",
+      "title": "《隋书》卷二十四 · 食货志",
+      "url": "https://zh.wikisource.org/zh-hans/隋書/卷24"
+    },
+    {
+      "id": "st-source-suishu-41",
+      "title": "《隋书》卷四十一 · 高颎苏威传",
+      "url": "https://zh.wikisource.org/zh-hans/隋書/卷41"
+    },
+    {
+      "id": "st-source-suishu-68",
+      "title": "《隋书》卷六十八 · 宇文恺传",
+      "url": "https://zh.wikisource.org/zh-hans/隋書/卷68"
+    },
+    {
+      "id": "st-source-suishu-70",
+      "title": "《隋书》卷七十 · 杨玄感李密传",
+      "url": "https://zh.wikisource.org/zh-hans/隋書/卷70"
+    },
+    {
+      "id": "st-source-suishu-85",
+      "title": "《隋书》卷八十五 · 宇文化及王世充传",
+      "url": "https://zh.wikisource.org/zh-hans/隋書/卷85"
+    },
+    {
+      "id": "st-source-jts-01",
+      "title": "《旧唐书》卷一 · 高祖本纪（李渊）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷1"
+    },
+    {
+      "id": "st-source-jts-02",
+      "title": "《旧唐书》卷二至卷三 · 太宗本纪（李世民）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷2"
+    },
+    {
+      "id": "st-source-jts-04",
+      "title": "《旧唐书》卷四至卷五 · 高宗本纪（李治）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷4"
+    },
+    {
+      "id": "st-source-jts-06",
+      "title": "《旧唐书》卷六 · 则天皇后本纪（武则天）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷6"
+    },
+    {
+      "id": "st-source-jts-07",
+      "title": "《旧唐书》卷七 · 中宗本纪、睿宗本纪（李显、李旦）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷7"
+    },
+    {
+      "id": "st-source-jts-08",
+      "title": "《旧唐书》卷八至卷九 · 玄宗本纪（李隆基）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷8"
+    },
+    {
+      "id": "st-source-jts-10",
+      "title": "《旧唐书》卷十 · 肃宗本纪（李亨）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷10"
+    },
+    {
+      "id": "st-source-jts-11",
+      "title": "《旧唐书》卷十一 · 代宗本纪（李豫）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷11"
+    },
+    {
+      "id": "st-source-jts-12",
+      "title": "《旧唐书》卷十二至卷十三 · 德宗本纪（李适）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷12"
+    },
+    {
+      "id": "st-source-jts-14",
+      "title": "《旧唐书》卷十四至卷十五 · 顺宗本纪、宪宗本纪（李诵、李纯）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷14"
+    },
+    {
+      "id": "st-source-jts-16",
+      "title": "《旧唐书》卷十六至卷十七下 · 穆宗、敬宗、文宗本纪（李恒、李湛、李昂）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷16"
+    },
+    {
+      "id": "st-source-jts-18a",
+      "title": "《旧唐书》卷十八上 · 武宗本纪（李炎）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷18上"
+    },
+    {
+      "id": "st-source-jts-18b",
+      "title": "《旧唐书》卷十八下 · 宣宗本纪（李忱）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷18下"
+    },
+    {
+      "id": "st-source-jts-19",
+      "title": "《旧唐书》卷十九上、卷十九下 · 懿宗本纪、僖宗本纪（李漼、李儇）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷19上"
+    },
+    {
+      "id": "st-source-jts-20",
+      "title": "《旧唐书》卷二十上、卷二十下 · 昭宗本纪、哀帝本纪（李晔、李柷）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷20上"
+    },
+    {
+      "id": "st-source-jts-48",
+      "title": "《旧唐书》卷四十八 · 食货志上",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷48"
+    },
+    {
+      "id": "st-source-jts-53",
+      "title": "《旧唐书》卷五十三至卷五十四 · 李密、王世充、窦建德传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷53"
+    },
+    {
+      "id": "st-source-jts-65",
+      "title": "《旧唐书》卷六十五至卷六十六 · 长孙无忌、房玄龄、杜如晦传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷65"
+    },
+    {
+      "id": "st-source-jts-67",
+      "title": "《旧唐书》卷六十七 · 李靖李勣传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷67"
+    },
+    {
+      "id": "st-source-jts-71",
+      "title": "《旧唐书》卷七十一 · 魏徵传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷71"
+    },
+    {
+      "id": "st-source-jts-83",
+      "title": "《旧唐书》卷八十三至卷八十四 · 苏定方薛仁贵、刘仁轨裴行俭传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷83"
+    },
+    {
+      "id": "st-source-jts-89",
+      "title": "《旧唐书》卷八十九至卷九十一 · 狄仁杰、张柬之等传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷89"
+    },
+    {
+      "id": "st-source-jts-96",
+      "title": "《旧唐书》卷九十六至卷九十九 · 姚崇、宋璟、张说、张九龄传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷96"
+    },
+    {
+      "id": "st-source-jts-118",
+      "title": "《旧唐书》卷一百一十八 · 杨炎传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷118"
+    },
+    {
+      "id": "st-source-jts-120",
+      "title": "《旧唐书》卷一百二十 · 郭子仪传（附卷一百一十李光弼传）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷120"
+    },
+    {
+      "id": "st-source-jts-170",
+      "title": "《旧唐书》卷一百七十 · 裴度传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷170"
+    },
+    {
+      "id": "st-source-jts-174",
+      "title": "《旧唐书》卷一百七十四 · 李德裕传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷174"
+    },
+    {
+      "id": "st-source-jts-190c",
+      "title": "《旧唐书》卷一百九十下 · 文苑传下（王维、李白、杜甫、李商隐等）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷190下"
+    },
+    {
+      "id": "st-source-jts-191",
+      "title": "《旧唐书》卷一百九十一 · 方伎传（孙思邈、玄奘、一行等）",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷191"
+    },
+    {
+      "id": "st-source-jts-196a",
+      "title": "《旧唐书》卷一百九十六上 · 吐蕃传上",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷196上"
+    },
+    {
+      "id": "st-source-jts-200a",
+      "title": "《旧唐书》卷二百上 · 安禄山史思明传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷200上"
+    },
+    {
+      "id": "st-source-jts-200b",
+      "title": "《旧唐书》卷二百下 · 朱泚黄巢秦宗权传",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷200下"
+    },
+    {
+      "id": "st-source-xts-050",
+      "title": "《新唐书》卷五十 · 兵志（府兵制至彍骑与节度使藩镇兵制）",
+      "url": "https://zh.wikisource.org/zh-hans/新唐書/卷050"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "B01",
+  "title": "武王伐纣",
+  "intro": "沿渭水出关中，在盟津渡河，到牧野会战。各站共用克商约年，行程跨越的月份另见《周本纪》。",
+  "categories": [
+    "战争与事件",
+    "国家兴亡"
+  ],
+  "people": [],
+  "tracks": [
+    "周人东行"
+  ],
+  "steps": [
+    {
+      "volume": "west",
+      "actor": "周武王",
+      "source": 4,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 1046,
+      "site": "fenghao",
+      "heading": "从沣水出发",
+      "story": "渭水以南，沣水分开丰与镐。文王经营丰邑，武王都镐。地图从这里出发，顺着关中平原往东，去看周人如何来到黄河边。"
+    },
+    {
+      "volume": "west",
+      "actor": "武王与诸侯",
+      "source": 4,
+      "kind": "地望有异",
+      "approx": true,
+      "year": 1046,
+      "site": "mengjin",
+      "heading": "会于盟津",
+      "story": "《周本纪》写了两次盟津之会。第一次武王退兵而还，后来再次出发，与诸侯渡过黄河。这里标示第二次渡河，具体渡口随河道变迁而难定。"
+    },
+    {
+      "volume": "west",
+      "event": "e0",
+      "actor": "周武王与商王",
+      "source": "mu",
+      "kind": "学术推定",
+      "approx": true,
+      "year": 1046,
+      "site": "muye",
+      "heading": "甲子日的牧野",
+      "story": "《牧誓》把时间定在甲子日清晨，地点写作“商郊牧野”。诸侯与周人会合，商军败退。甲子是干支日，换算到公元前哪一年仍有不同意见。"
+    },
+    {
+      "volume": "west",
+      "actor": "武王与武庚",
+      "source": 4,
+      "kind": "地望有异",
+      "approx": true,
+      "year": 1046,
+      "site": "shangdu",
+      "heading": "克商之后",
+      "story": "商王帝辛兵败身亡，武王随后进入商都。周人让武庚继续奉祀商王，安排宗室成员参与治理。这一安排在武王去世后很快受到考验。"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        4
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        4,
+        "mu"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "mu",
+        4
+      ]
+    }
+  ]
+}

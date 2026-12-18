@@ -1,0 +1,915 @@
+{
+  "title": "清",
+  "principal": [
+    "q"
+  ],
+  "home": [
+    110,
+    35,
+    7800,
+    6500
+  ],
+  "scale": [
+    1616,
+    1644,
+    1683,
+    1723,
+    1760,
+    1800,
+    1840,
+    1880,
+    1912
+  ],
+  "phases": [
+    [
+      1616,
+      "后金",
+      "赫图阿拉、辽阳和沈阳连起后金向辽河平原的扩张。"
+    ],
+    [
+      1636,
+      "建清",
+      "皇太极改国号为清，松锦之战后，双方在山海关外的力量对比发生变化。"
+    ],
+    [
+      1644,
+      "入关",
+      "清廷迁都北京。南方的战事从江淮逐步延伸到云贵和东南海上。"
+    ],
+    [
+      1673,
+      "三藩",
+      "战事由云南向湖南、四川等地扩展。三藩平定后，清廷转向台湾海峡。"
+    ],
+    [
+      1683,
+      "康熙",
+      "澎湖海战后台湾设府。东北与蒙古高原的边防成为朝廷关注的重点。"
+    ],
+    [
+      1723,
+      "雍正",
+      "西北用兵、驻藏办事和西南改土归流，改变了京城与各地的行政联系。"
+    ],
+    [
+      1736,
+      "乾隆",
+      "天山南北驻军与屯田扩大，广州承担西洋商船贸易，京城编纂大型典籍。"
+    ],
+    [
+      1796,
+      "嘉道",
+      "川楚陕山区战事牵动各省军费，鸦片贸易在东南沿海扩张。"
+    ],
+    [
+      1840,
+      "海防",
+      "英军由沿海深入长江，条约开埠改变了东南沿海的贸易格局。"
+    ],
+    [
+      1851,
+      "兵燹",
+      "太平军由广西北上，在南京建都。长江沿线战事与沿海战争交错。"
+    ],
+    [
+      1865,
+      "洋务",
+      "船厂和机器局沿江海设立，西北军队经河西走廊进军新疆。"
+    ],
+    [
+      1894,
+      "甲午",
+      "甲午海战之后，改革、列强干涉及清末新政相继改变各省与中央的关系。"
+    ],
+    [
+      1911,
+      "辛亥",
+      "武昌起义后，各省陆续响应，部分地区暂停着色。南北议和、南京临时政府成立和清帝退位先后发生。"
+    ]
+  ],
+  "events": [
+    {
+      "key": "qing-1616-rxnh6mtofjih",
+      "year": 1616,
+      "source": "qsg",
+      "site": "赫图阿拉",
+      "polities": [
+        "q",
+        "m"
+      ],
+      "title": "努尔哈赤建立后金",
+      "story": "努尔哈赤在赫图阿拉称汗，国号金，史称后金。旧城位于苏子河谷，向西可通抚顺和辽阳。"
+    },
+    {
+      "key": "qing-1619-q3si6slle",
+      "year": 1619,
+      "source": "qsg",
+      "site": "萨尔浒",
+      "polities": [
+        "q",
+        "m"
+      ],
+      "title": "萨尔浒之战",
+      "story": "后金军利用明军分路进兵的间隙，集中兵力逐路迎击。战后双方攻守之势改变。"
+    },
+    {
+      "key": "qing-1621-se5to3k5q",
+      "year": 1621,
+      "source": "qsg",
+      "site": "辽阳明",
+      "polities": [
+        "q",
+        "m"
+      ],
+      "title": "后金迁往辽阳",
+      "story": "后金先取沈阳，再下辽阳。努尔哈赤把政治中心从山地移到辽河平原。"
+    },
+    {
+      "key": "qing-1625-lfsto3",
+      "year": 1625,
+      "source": "qsg",
+      "site": "沈阳",
+      "polities": [
+        "q"
+      ],
+      "title": "迁都沈阳",
+      "story": "沈阳位于浑河北岸，向西可渡辽河，向北可通蒙古。皇太极后来将这里改称盛京。"
+    },
+    {
+      "key": "qing-event-01-nurhaci-hongtaiji-founding",
+      "year": 1636,
+      "entry": "qing-event-01-nurhaci-hongtaiji-founding",
+      "site": "沈阳",
+      "polities": [
+        "q"
+      ],
+      "title": "皇太极改国号为清",
+      "story": "皇太极在盛京称帝，改国号为大清，建元崇德。此时明朝仍控制北京与山海关。"
+    },
+    {
+      "key": "qing-1642-tgmiji",
+      "year": 1642,
+      "source": "qsg",
+      "site": "锦州",
+      "polities": [
+        "q",
+        "m"
+      ],
+      "title": "松山与锦州失守",
+      "story": "清军夺取松山、锦州，明军在辽西走廊的防线进一步收缩。从锦州沿海岸西行，便是宁远和山海关。"
+    },
+    {
+      "key": "qing-event-02-shanhaiguan-conquest",
+      "year": 1644,
+      "entry": "qing-event-02-shanhaiguan-conquest",
+      "site": "山海关",
+      "polities": [
+        "q",
+        "ds",
+        "m"
+      ],
+      "title": "山海关之战",
+      "story": "多尔衮率清军与吴三桂合兵，击败李自成。清军经山海关进入华北平原，继而占领北京。"
+    },
+    {
+      "key": "qing-1644-gevfjg",
+      "year": 1644,
+      "source": "qsg",
+      "site": "北京",
+      "polities": [
+        "q"
+      ],
+      "title": "清廷迁都北京",
+      "story": "顺治帝从盛京抵达北京，在北京举行登极典礼。盛京保留陪都地位。"
+    },
+    {
+      "key": "qing-1645-jfwijik5q",
+      "year": 1645,
+      "source": "qsg",
+      "site": "扬州明",
+      "polities": [
+        "q",
+        "sm"
+      ],
+      "title": "清军攻下扬州",
+      "story": "多铎率军攻破扬州，史可法遇难。清军随后南渡长江，进取南京。"
+    },
+    {
+      "key": "qing-1645-ggnfjg",
+      "year": 1645,
+      "source": "qsg",
+      "site": "南京",
+      "polities": [
+        "q",
+        "sm"
+      ],
+      "title": "清军进入南京",
+      "story": "弘光政权瓦解，清廷改应天府为江宁府。福建、浙江及两广仍有奉明的力量。"
+    },
+    {
+      "key": "qing-1659-k5ik5q",
+      "year": 1659,
+      "source": "qsg",
+      "site": "昆明",
+      "polities": [
+        "q",
+        "sm"
+      ],
+      "title": "清军进入昆明",
+      "story": "清军从贵州、四川和广西方向进逼云南，永历帝出走缅甸。吴三桂此后长期镇守云南。"
+    },
+    {
+      "key": "qing-1662-i2xinn",
+      "year": 1662,
+      "source": "qsg",
+      "site": "安平",
+      "polities": [
+        "zt"
+      ],
+      "title": "郑成功接收热兰遮城",
+      "story": "荷兰东印度公司守军撤离，郑氏以台湾西南为基地，与清廷隔海相持。"
+    },
+    {
+      "key": "qing-1673-k5ik5q",
+      "year": 1673,
+      "source": "qsg",
+      "site": "昆明",
+      "polities": [
+        "q",
+        "wzq"
+      ],
+      "title": "吴三桂起兵",
+      "story": "清廷决定撤藩，吴三桂在云南起兵。战事从云贵扩展到湖南、四川等地，福建与广东的藩王也先后响应。"
+    },
+    {
+      "key": "qing-1678-qxtiji",
+      "year": 1678,
+      "source": "qsg",
+      "site": "衡州",
+      "polities": [
+        "wzq",
+        "q"
+      ],
+      "title": "吴三桂在衡州称帝",
+      "story": "吴三桂以衡州为都，建国号周。当年他病死，吴世璠继位，吴军逐渐退向云贵。"
+    },
+    {
+      "key": "qing-1681-k5ik5q",
+      "year": 1681,
+      "source": "qsg",
+      "site": "昆明",
+      "polities": [
+        "wzq",
+        "q"
+      ],
+      "title": "昆明城破",
+      "story": "清军围攻昆明，吴世璠自尽。三藩战事结束，清廷得以把更多兵力和船只调往东南沿海。"
+    },
+    {
+      "key": "qing-event-03-kangxi-sanfan-taiwan-nerchinsk",
+      "year": 1683,
+      "entry": "qing-event-03-kangxi-sanfan-taiwan-nerchinsk",
+      "site": "澎湖",
+      "polities": [
+        "q",
+        "zt"
+      ],
+      "title": "澎湖海战",
+      "story": "施琅率水师击败郑军，澎湖失守。郑克塽随后归降，清军接收台湾西南的郑氏辖区。"
+    },
+    {
+      "key": "qing-1684-jgfhm1lqd",
+      "year": 1684,
+      "source": "qsg",
+      "site": "承天清",
+      "polities": [
+        "q"
+      ],
+      "title": "设台湾府",
+      "story": "清廷设台湾府，隶属福建，下辖台湾、凤山、诸罗三县。府治设在今台南，隔海与厦门、泉州相望。"
+    },
+    {
+      "key": "qing-1685-ts5g23q3s",
+      "year": 1685,
+      "source": "qsg",
+      "site": "雅克萨",
+      "polities": [
+        "q"
+      ],
+      "title": "雅克萨之战",
+      "story": "清军沿黑龙江进攻俄军据守的雅克萨。俄军撤出后重返筑城，次年双方再次交战。"
+    },
+    {
+      "key": "qing-1689-i7wikjkt6",
+      "year": 1689,
+      "source": "ner",
+      "site": "尼布楚",
+      "polities": [
+        "q"
+      ],
+      "title": "中俄签订《尼布楚条约》",
+      "story": "清朝与俄国代表在尼布楚议定东段边界和往来办法。雅克萨城被撤，额尔古纳河成为条约所列界河之一。"
+    },
+    {
+      "key": "qing-1690-fgsg34ikjsgq",
+      "year": 1690,
+      "source": "qsg",
+      "site": "乌兰布通",
+      "polities": [
+        "q",
+        "dz"
+      ],
+      "title": "乌兰布通之战",
+      "story": "清军与噶尔丹所部在乌兰布通交战。战场位于长城以北，向南经古北口可到北京。"
+    },
+    {
+      "key": "qing-1691-hlmfmu",
+      "year": 1691,
+      "source": "qsg",
+      "site": "多伦",
+      "polities": [
+        "q"
+      ],
+      "title": "多伦会盟",
+      "story": "康熙帝在多伦诺尔会见喀尔喀蒙古王公。清廷随后在喀尔喀推行盟旗制度。"
+    },
+    {
+      "key": "qing-1696-k6lq0bhlm",
+      "year": 1696,
+      "source": "qsg",
+      "site": "昭莫多",
+      "polities": [
+        "q",
+        "dz"
+      ],
+      "title": "昭莫多之战",
+      "story": "费扬古所率清军在昭莫多击败噶尔丹。噶尔丹次年去世，准噶尔部仍在西北活动。"
+    },
+    {
+      "key": "qing-1720-jihq3s",
+      "year": 1720,
+      "source": "qsg",
+      "site": "拉萨",
+      "polities": [
+        "q",
+        "dz"
+      ],
+      "title": "清军进入拉萨",
+      "story": "准噶尔军进入拉萨三年后，清廷分路出兵，护送七世达赖喇嘛入藏。驻军与地方政务的安排随之改变。"
+    },
+    {
+      "key": "qing-1727-jihq3s",
+      "year": 1727,
+      "source": "qsg",
+      "site": "拉萨",
+      "polities": [
+        "q"
+      ],
+      "title": "设置驻藏大臣",
+      "story": "清廷派大臣驻藏办事。此后驻藏大臣与西藏地方官员共同处理军政、交通和对外往来等事务。"
+    },
+    {
+      "key": "qing-event-04-yongzheng-junjichu-tandingerumu",
+      "year": 1729,
+      "entry": "qing-event-04-yongzheng-junjichu-tandingerumu",
+      "site": "北京",
+      "polities": [
+        "q"
+      ],
+      "title": "西北军务与军机处",
+      "story": "为办理西北军务，雍正帝在宫中设置专门机构，后来定名军机处。来自前线的奏报由此进入一条更短的传递路径。"
+    },
+    {
+      "key": "qing-1755-fm2mm9",
+      "year": 1755,
+      "source": "qsg",
+      "site": "伊犁",
+      "polities": [
+        "q",
+        "dz"
+      ],
+      "title": "清军进入伊犁",
+      "story": "清军分路越过天山北麓，进入伊犁河谷。达瓦齐被擒，随后阿睦尔撒纳起兵，战事延续数年。"
+    },
+    {
+      "key": "qing-1757-inzijik5q",
+      "year": 1757,
+      "source": "qsg",
+      "site": "广州明",
+      "polities": [
+        "q"
+      ],
+      "title": "西洋商船集中广州贸易",
+      "story": "清廷把西洋商船来华贸易集中到广州。商船经澳门、虎门驶入珠江，停泊在黄埔一带。"
+    },
+    {
+      "key": "qing-event-05-qianlong-xinjiang-tibet-siku",
+      "year": 1759,
+      "entry": "qing-event-05-qianlong-xinjiang-tibet-siku",
+      "site": "喀什",
+      "polities": [
+        "q"
+      ],
+      "title": "天山南路战事结束",
+      "story": "清军追击大小和卓，控制喀什噶尔、叶尔羌等绿洲。天山南北各地的军政管理随后逐步调整。"
+    },
+    {
+      "key": "qing-1762-fm2mm9",
+      "year": 1762,
+      "source": "qsg",
+      "site": "伊犁",
+      "polities": [
+        "q"
+      ],
+      "title": "设置伊犁将军",
+      "story": "清廷设伊犁将军，统筹天山南北军政。次年开始营建惠远城，伊犁河谷成为清军驻防和屯田的中心。"
+    },
+    {
+      "key": "qing-1773-gevfjg",
+      "year": 1773,
+      "source": "qsg",
+      "site": "北京",
+      "polities": [
+        "q"
+      ],
+      "title": "开设四库全书馆",
+      "story": "朝廷在北京开馆纂修《四库全书》。各省征集书籍送京，馆臣分门抄录、校勘，也有大批书籍遭到禁毁。"
+    },
+    {
+      "key": "qing-1793-jihq3s",
+      "year": 1793,
+      "source": "qsg",
+      "site": "拉萨",
+      "polities": [
+        "q"
+      ],
+      "title": "整顿西藏地方政务",
+      "story": "廓尔喀战事之后，清廷颁行善后章程，调整边防、贸易、货币和转世认定等制度。"
+    },
+    {
+      "key": "qing-1796-r44to3lqd",
+      "year": 1796,
+      "source": "qsg",
+      "site": "襄阳清",
+      "polities": [
+        "q"
+      ],
+      "title": "川楚陕白莲教起事",
+      "story": "湖北多地先后起事，襄阳一带的队伍沿山地转战川陕。三省交界的山路使清军围堵格外困难。"
+    },
+    {
+      "key": "qing-1839-qj2tm0",
+      "year": 1839,
+      "source": "qsg",
+      "site": "虎门",
+      "polities": [
+        "q"
+      ],
+      "title": "虎门销烟",
+      "story": "林则徐在虎门主持销毁收缴的鸦片。虎门扼守广州外港，也是沿海炮台与来往商船相遇的地方。"
+    },
+    {
+      "key": "qing-event-06-opium-war-nanjing-treaty",
+      "year": 1840,
+      "entry": "qing-event-06-opium-war-nanjing-treaty",
+      "site": "定海",
+      "polities": [
+        "q"
+      ],
+      "title": "鸦片战争与定海失守",
+      "story": "英军沿海北上，攻占舟山定海，继而驶向大沽。清廷面临的战场从珠江口延伸到长江口和渤海。"
+    },
+    {
+      "key": "qing-1842-thjlen",
+      "year": 1842,
+      "source": "qsg",
+      "site": "镇江",
+      "polities": [
+        "q"
+      ],
+      "title": "镇江失守",
+      "story": "英军沿长江西进，占领镇江。这里正是江南运河与长江衔接处，战事直接威胁漕运和南京。"
+    },
+    {
+      "key": "qing-1842-ssxtpxnpdhmc",
+      "year": 1842,
+      "source": "nj",
+      "site": "金陵码头",
+      "polities": [
+        "q"
+      ],
+      "title": "签订《南京条约》",
+      "story": "中英代表在南京下关江面的英舰上签约。清廷割让香港岛，开放广州、厦门、福州、宁波、上海五处通商，并承担赔款。"
+    },
+    {
+      "key": "qing-1843-feylmf",
+      "year": 1843,
+      "source": "qsg",
+      "site": "上海",
+      "polities": [
+        "q"
+      ],
+      "title": "上海开埠",
+      "story": "上海正式开埠，黄浦江边逐渐形成新的贸易与航运中心。长江流域的货物由此与海外港口相连。"
+    },
+    {
+      "key": "qing-event-07-taiping-second-opium-war-xinyou",
+      "year": 1851,
+      "entry": "qing-event-07-taiping-second-opium-war-xinyou",
+      "site": "金田",
+      "polities": [
+        "tp",
+        "q"
+      ],
+      "title": "金田起义",
+      "story": "洪秀全等在广西桂平金田一带发动起义，建号太平天国。军队沿浔江流域转移，随后进入永安州。"
+    },
+    {
+      "key": "qing-1851-ldki2x",
+      "year": 1851,
+      "source": "tpg",
+      "site": "永安",
+      "polities": [
+        "tp",
+        "q"
+      ],
+      "title": "永安建制",
+      "story": "太平军攻取永安州，分封诸王，整顿军政。次年突围北上，尝试从桂林一线进入湖南。"
+    },
+    {
+      "key": "qing-1852-tj3lg9k5q",
+      "year": 1852,
+      "source": "tpg",
+      "site": "长沙明",
+      "polities": [
+        "tp",
+        "q"
+      ],
+      "title": "围攻长沙",
+      "story": "太平军久攻长沙不下，转向湘江下游，经岳州取得船只，水陆并进，目标转向武汉三镇。"
+    },
+    {
+      "key": "qing-1853-l7qk5oios",
+      "year": 1853,
+      "source": "tpg",
+      "site": "武昌府",
+      "polities": [
+        "tp",
+        "q"
+      ],
+      "title": "太平军攻占武昌",
+      "story": "太平军在年初攻下武昌。凭借长江水路，大批船只和人员从武汉出发，经九江、安庆东下。"
+    },
+    {
+      "key": "qing-1853-hm1fjg",
+      "year": 1853,
+      "source": "tpg",
+      "site": "天京",
+      "polities": [
+        "tp",
+        "q"
+      ],
+      "title": "定都天京",
+      "story": "太平军攻下南京，改称天京。清军在城外设营，双方又沿长江争夺安庆、九江等门户。"
+    },
+    {
+      "key": "qing-1856-inzijik5q",
+      "year": 1856,
+      "source": "qsg",
+      "site": "广州明",
+      "polities": [
+        "q"
+      ],
+      "title": "第二次鸦片战争爆发",
+      "story": "英军借亚罗号事件进攻广州，随后与法军联合行动。战事从珠江口向北方沿海扩展。"
+    },
+    {
+      "key": "qing-1858-hm1lk5",
+      "year": 1858,
+      "source": "qsg",
+      "site": "天津",
+      "polities": [
+        "q"
+      ],
+      "title": "签订《天津条约》",
+      "story": "英法联军攻占大沽炮台后抵达天津。清政府分别与俄、美、英、法签约，增开通商口岸，准许外国公使驻京。"
+    },
+    {
+      "key": "qing-1860-hlzlh9",
+      "year": 1860,
+      "source": "qsg",
+      "site": "大沽",
+      "polities": [
+        "q"
+      ],
+      "title": "大沽炮台失守",
+      "story": "英法联军从北塘登陆，从陆侧进攻大沽炮台，再沿河西进天津、通州。京城东面的防线迅速瓦解。"
+    },
+    {
+      "key": "qing-1860-h6uk5qh65",
+      "year": 1860,
+      "source": "qsg",
+      "site": "圆明园",
+      "polities": [
+        "q"
+      ],
+      "title": "圆明园遭劫焚",
+      "story": "英法联军劫掠圆明园，英军随后纵火焚园。咸丰帝已离京前往热河，奕訢留在北京议和。"
+    },
+    {
+      "key": "qing-1861-mb1lgz",
+      "year": 1861,
+      "source": "qsg",
+      "site": "热河",
+      "polities": [
+        "q"
+      ],
+      "title": "咸丰帝病逝热河",
+      "story": "咸丰帝死于避暑山庄，载淳继位。两宫太后与奕訢联手，在返京过程中发动辛酉政变，结束顾命大臣辅政。"
+    },
+    {
+      "key": "qing-1861-i2xio6",
+      "year": 1861,
+      "source": "tpg",
+      "site": "安庆",
+      "polities": [
+        "q",
+        "tp"
+      ],
+      "title": "湘军攻陷安庆",
+      "story": "曾国荃所部围攻安庆，切断外援。安庆失守后，天京失去了长江上游的重要屏障。"
+    },
+    {
+      "key": "qing-1864-hm1fjg",
+      "year": 1864,
+      "source": "tpg",
+      "site": "天京",
+      "polities": [
+        "q",
+        "tp"
+      ],
+      "title": "天京陷落",
+      "story": "湘军从太平门附近破城，太平天国以天京为中心的统治结束。部分太平军仍在其他地区转战。"
+    },
+    {
+      "key": "qing-1865-feylmf",
+      "year": 1865,
+      "source": "qsg",
+      "site": "上海",
+      "polities": [
+        "q"
+      ],
+      "title": "江南制造总局成立",
+      "story": "上海的机器厂和军工设备合并为江南制造总局。除生产枪炮、轮船外，后来还设翻译馆介绍西方技术。"
+    },
+    {
+      "key": "qing-1866-ui4i7y",
+      "year": 1866,
+      "source": "qsg",
+      "site": "马尾",
+      "polities": [
+        "q"
+      ],
+      "title": "创办福州船政",
+      "story": "左宗棠奏请在马尾设厂造船，沈葆桢接办。闽江下游的船厂与学堂同时培养造船和驾驶人才。"
+    },
+    {
+      "key": "qing-event-08-yangwu-recover-xinjiang",
+      "year": 1876,
+      "entry": "qing-event-08-yangwu-recover-xinjiang",
+      "site": "乌鲁木齐",
+      "polities": [
+        "q"
+      ],
+      "title": "清军收复乌鲁木齐",
+      "story": "左宗棠督办新疆军务，刘锦棠等从东面进军，夺回乌鲁木齐。北疆战局稳定后，进军方向转向天山以南。"
+    },
+    {
+      "key": "qing-1877-gw0fk0",
+      "year": 1877,
+      "source": "qsg",
+      "site": "喀什",
+      "polities": [
+        "q"
+      ],
+      "title": "清军进入喀什噶尔",
+      "story": "清军沿天山南路西进，相继收复各绿洲。伊犁仍由俄军占据，交涉转到外交桌上。"
+    },
+    {
+      "key": "qing-1881-fm2mm9",
+      "year": 1881,
+      "source": "qsg",
+      "site": "伊犁",
+      "polities": [
+        "q"
+      ],
+      "title": "中俄议定交还伊犁",
+      "story": "中俄在圣彼得堡签订改订条约，议定俄国交还伊犁大部地区。图上标出交涉涉及的伊犁河谷。"
+    },
+    {
+      "key": "qing-1884-fgsuwxkdkvgw",
+      "year": 1884,
+      "source": "qsg",
+      "site": "乌鲁木齐",
+      "polities": [
+        "q"
+      ],
+      "title": "新疆建省",
+      "story": "清廷在新疆设省，省会设于迪化。伊犁将军仍驻伊犁，职责和辖区随之调整。"
+    },
+    {
+      "key": "qing-1885-gkwgevios",
+      "year": 1885,
+      "source": "qsg",
+      "site": "台北府",
+      "polities": [
+        "q"
+      ],
+      "title": "台湾建省",
+      "story": "清廷决定台湾单独建省，刘铭传任首任巡抚。台北成为铁路、电报和防务建设的重要据点。"
+    },
+    {
+      "key": "qing-1894-vd0lmf",
+      "year": 1894,
+      "source": "qsg",
+      "site": "黄海",
+      "polities": [
+        "q"
+      ],
+      "title": "黄海海战",
+      "story": "北洋舰队护送运兵船后，在鸭绿江口外与日本联合舰队交战。多艘军舰沉没，余舰退回港内。"
+    },
+    {
+      "key": "qing-1895-hs1lmfgh7",
+      "year": 1895,
+      "source": "qsg",
+      "site": "威海卫",
+      "polities": [
+        "q"
+      ],
+      "title": "威海卫陷落",
+      "story": "日军从陆路绕攻威海卫炮台，北洋舰队被困港内。刘公岛失守，北洋舰队覆没。"
+    },
+    {
+      "key": "qing-1895-ui4g37",
+      "year": 1895,
+      "source": "mg",
+      "site": "马关",
+      "polities": [
+        "q"
+      ],
+      "title": "签订《马关条约》",
+      "story": "中日代表在日本马关签约。清廷割让台湾、澎湖列岛和辽东半岛，承担赔款。辽东半岛随后经交涉赎回。"
+    },
+    {
+      "key": "qing-1898-gevfjg",
+      "year": 1898,
+      "source": "qsg",
+      "site": "北京",
+      "polities": [
+        "q"
+      ],
+      "title": "戊戌变法",
+      "story": "光绪帝颁布明定国是诏，推行教育、经济和行政改革。九月政变后，光绪帝被幽禁，多项新政被撤销。"
+    },
+    {
+      "key": "qing-1900-gevfjg",
+      "year": 1900,
+      "source": "qsg",
+      "site": "北京",
+      "polities": [
+        "q"
+      ],
+      "title": "八国联军进入北京",
+      "story": "义和团运动扩展到京津，八国联军从天津向北京推进。北京失守，慈禧太后和光绪帝离京，辗转前往西安。"
+    },
+    {
+      "key": "qing-1901-r5ri2x",
+      "year": 1901,
+      "source": "qsg",
+      "site": "西安",
+      "polities": [
+        "q"
+      ],
+      "title": "清末新政启动",
+      "story": "清廷在西安颁诏征求变法意见。此后新军、学堂和地方行政改革相继展开，筹款压力也落到各省。"
+    },
+    {
+      "key": "qing-1901-gevfjg",
+      "year": 1901,
+      "source": "qsg",
+      "site": "北京",
+      "polities": [
+        "q"
+      ],
+      "title": "签订《辛丑条约》",
+      "story": "清政府与十一国代表在北京签约，承担巨额赔款，划定使馆区，并允许外国军队在北京至山海关沿线若干地点驻扎。"
+    },
+    {
+      "key": "qing-1905-gevfjg",
+      "year": 1905,
+      "source": "qsg",
+      "site": "北京",
+      "polities": [
+        "q"
+      ],
+      "title": "废除科举",
+      "story": "清廷决定从次年起停止乡试、会试，各省岁科考试也一并停止。新式学堂取代科举，成为培养官员的重要途径。"
+    },
+    {
+      "key": "qing-1908-gevfjg",
+      "year": 1908,
+      "source": "xh",
+      "site": "北京",
+      "polities": [
+        "q"
+      ],
+      "title": "溥仪即位",
+      "story": "光绪帝与慈禧太后相继去世，溥仪年幼即位，载沣任摄政王。次年改元宣统。"
+    },
+    {
+      "key": "qing-1911-inzijik5q",
+      "year": 1911,
+      "source": "xh",
+      "site": "广州明",
+      "polities": [
+        "q"
+      ],
+      "title": "广州起义",
+      "story": "4月27日，黄兴等进攻两广总督署，起义失败。部分遇难者合葬于黄花岗，后世称为黄花岗起义。"
+    },
+    {
+      "key": "qing-1911-jdcsn1lqd",
+      "year": 1911,
+      "source": "xh",
+      "site": "成都清",
+      "polities": [
+        "q"
+      ],
+      "title": "四川保路运动",
+      "story": "铁路国有政策引发争议。9月，成都发生流血冲突，清廷从湖北调军入川，武汉防务随之变化。"
+    },
+    {
+      "key": "qing-1911-l7qk5oios",
+      "year": 1911,
+      "source": "xh",
+      "site": "武昌府",
+      "polities": [
+        "q",
+        "rev"
+      ],
+      "title": "武昌起义",
+      "story": "10月10日晚，湖北新军在武昌起义，攻占楚望台军械库，进攻湖广总督署。次日，湖北军政府成立，各省陆续响应。"
+    },
+    {
+      "key": "qing-1911-ggnfjg",
+      "year": 1911,
+      "source": "xh",
+      "site": "南京",
+      "polities": [
+        "q",
+        "rev"
+      ],
+      "title": "革命联军攻克南京",
+      "story": "12月2日，江浙联军攻克南京。各省代表随后在这里筹组临时政府，12月29日选举孙中山为临时大总统。"
+    },
+    {
+      "key": "qing-1911-feylmf",
+      "year": 1911,
+      "source": "xh",
+      "site": "上海",
+      "polities": [
+        "q",
+        "rev"
+      ],
+      "title": "南北议和",
+      "story": "12月18日，唐绍仪与伍廷芳在上海正式开议。前线停战后，谈判的焦点转到国体和清帝退位条件。"
+    },
+    {
+      "key": "qing-1912-ssxtpxios",
+      "year": 1912,
+      "source": "sgz",
+      "site": "南京",
+      "polities": [
+        "rep",
+        "q"
+      ],
+      "title": "中华民国临时政府成立",
+      "story": "1月1日，孙中山在南京原两江总督署宣誓就任临时大总统。此时北京的清廷仍在，南北双方继续谈判。"
+    },
+    {
+      "key": "qing-event-09-jiawu-wuxu-xinhai-abdication",
+      "year": 1912,
+      "entry": "qing-event-09-jiawu-wuxu-xinhai-abdication",
+      "site": "北京",
+      "polities": [
+        "q",
+        "rep"
+      ],
+      "title": "清帝退位",
+      "story": "1912年2月12日，隆裕太后以宣统帝溥仪的名义颁布退位诏书，宣布将统治权公诸全国。清朝的统治至此结束。南京临时政府成立与清帝退位，相隔四十二天。"
+    }
+  ],
+  "general": "qsg",
+  "intro": "从1616年后金立国读到1912年2月12日清帝退位。末段按事件顺序阅读。1911年在部分宣布独立或归属变动的地区停止着色，1912年只标政府驻地。"
+}

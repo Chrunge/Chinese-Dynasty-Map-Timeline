@@ -1,0 +1,144 @@
+{
+  "id": "A09",
+  "title": "吴起辗转三国",
+  "intro": "吴起是卫人，在鲁、魏、楚三国做事。鲁国的争议、魏国的西河和楚国的改革，构成了他的三段经历。",
+  "categories": [
+    "人物生平",
+    "思想文化"
+  ],
+  "people": [
+    "person-051"
+  ],
+  "tracks": [
+    "吴起游历"
+  ],
+  "steps": [
+    {
+      "volume": "war",
+      "actor": "吴起",
+      "source": 65,
+      "kind": "学术推定",
+      "approx": true,
+      "date": "早年",
+      "year": 415,
+      "site": "diqiu",
+      "heading": "卫人的去向",
+      "story": "《史记》写吴起早年离乡求学，后来在鲁国任职。卫都帝丘标示他的故国，离乡的年月不详。",
+      "people": [
+        "person-051"
+      ]
+    },
+    {
+      "volume": "war",
+      "actor": "吴起与鲁君",
+      "source": 65,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 412,
+      "site": "qufu",
+      "heading": "在鲁国任将",
+      "story": "齐国进攻鲁国，鲁君起用吴起。战事结束，围绕他品行和任用的争议却没有消散。吴起听说魏文侯贤明，决定去魏国。",
+      "people": [
+        "person-051"
+      ]
+    },
+    {
+      "volume": "war",
+      "actor": "魏文侯与吴起",
+      "source": 65,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 409,
+      "site": "anyi",
+      "heading": "魏文侯问人",
+      "story": "魏文侯问李克，吴起是个怎样的人。李克直陈他的短处，也肯定他的才干。魏文侯随后任用吴起。地图以当时的魏国中心安邑作参照。",
+      "people": [
+        "person-051"
+      ]
+    },
+    {
+      "volume": "war",
+      "actor": "西河守吴起",
+      "source": 65,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 408,
+      "site": "xihe",
+      "heading": "黄河两岸的魏国",
+      "story": "魏国本在河东，又取得黄河以西的土地。吴起担任西河守，经历文侯、武侯两代。一次同游黄河，武侯称赞山河险固，吴起提醒他，国家能否长久还要看君主怎样施政。",
+      "people": [
+        "person-051"
+      ]
+    },
+    {
+      "volume": "war",
+      "event": "e63",
+      "actor": "吴起与楚悼王",
+      "source": 65,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 383,
+      "site": "ying",
+      "heading": "从西河到郢都",
+      "story": "吴起受到魏国权臣排挤，南往楚国。楚悼王任他为相。他整顿冗官、削减疏远宗室的待遇，触动了楚国贵族的利益。改革起年有异说。",
+      "people": [
+        "person-051"
+      ]
+    },
+    {
+      "volume": "war",
+      "actor": "吴起",
+      "source": 65,
+      "kind": "文献记载",
+      "year": 381,
+      "site": "ying",
+      "heading": "悼王去世以后",
+      "story": "楚悼王去世，宗室大臣趁机袭击吴起，吴起在这场变故中死去。支持他的君主和他本人先后离世，楚国的变法也遭到挫折。",
+      "people": [
+        "person-051"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f6eb">
+<title>战国地图时间线 | 山河纪年</title>
+<link rel="preload" href="relief.webp" as="image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23973c28' rx='4'/%3E%3Cpath d='M7 12V32H33V12M20 6V32' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#203832;--muted:#5c6a5f;--rule:#d9d5c3;--paper:#fbf8ef;--red:#9b361f;--serif:"Noto Serif SC","STSong","Songti SC","SimSun",serif;--shadow:0 3px 16px #31351b18,0 1px 4px #33290f15}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr;overflow:hidden;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+a{text-decoration:none;color:#24665d}a:hover{text-decoration:underline}
+button:hover{color:var(--red)}:focus-visible{outline:3px solid #32789d;outline-offset:2px}svg{display:block}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+header,.wordmark,nav,nav button,.dialogHead,#date,#date>div,.loc,.chapter,.actions{display:flex;align-items:center}
+header{position:relative;z-index:2;min-height:72px;padding:0 32px;gap:23px;border-bottom:1px solid var(--rule);box-shadow:0 2px 10px #493c1410}
+.wordmark{font:700 26px/1 var(--serif);letter-spacing:4px;gap:13px}
+.volume{font:17px var(--serif);border-left:1px solid #c8c1ab;padding-left:23px;letter-spacing:2px}
+nav{margin-left:auto;gap:20px}nav button{gap:7px;min-height:44px;font-size:14px;padding:0 5px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(338px,26vw,410px);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:'map side' 'strip side';min-height:0}
+#map{grid-area:map;position:relative;overflow:hidden;isolation:isolate;user-select:none;touch-action:none;background:#f0ebd6;cursor:grab;outline-offset:-4px}
+#map.panning{cursor:grabbing}#map.panning #labels{pointer-events:none}
+#earth,#labels,#terrain,#relief{position:absolute;left:0;top:0;pointer-events:none}
+#earth{width:4608px;height:4096px;transform-origin:0 0;will-change:transform}
+#terrain,#relief{height:100%;width:100%}
+#labels{inset:0}#labels button{pointer-events:auto;touch-action:none}
+#map::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 44px #49391c16;pointer-events:none}
+#labels>*{position:absolute;white-space:nowrap;line-height:1;transform:translate(-50%,-50%)}
+#labels .land,#labels .river{font:600 14px var(--serif);letter-spacing:.42em;text-indent:.42em;transform:translate(-50%,-50%) rotate(var(--angle));color:#344e41;opacity:.95;text-shadow:0 0 2px #fffde9,1px 1px 2px #fffde9,-1px -1px 2px #fffde9,0 0 6px #fffde9}
+#labels .river{color:#245d73;letter-spacing:.2em;font-size:14px;text-shadow:0 1px 2px #f6fff9,1px 0 3px #ffffff}
+#labels .nation{font:700 var(--size)/1 "STKaiti","KaiTi",var(--serif);padding:3px 4px;letter-spacing:1px;color:var(--tone);text-shadow:0 0 3px #fff5dc,1px 1px 2px #ffffee,0 2px 9px #fff7cd}
+#labels .nation:hover,#labels .nation.chosen{color:var(--red);background:#fff9e9cc;border-radius:50%;box-shadow:0 1px 0 var(--red)}
+#labels .city{height:21px;width:21px;display:grid;place-items:center;overflow:visible;outline-offset:0}
+.capital,.point{display:inline-block;width:9px;height:9px;border:2px solid #343e32;box-shadow:0 0 0 1px #fffcf0;background:#fff9e9}
+.city b{position:absolute;top:50%;left:50%;font-weight:600;font-size:13px;color:#28392c;text-shadow:-1px -1px 2px #fff8ea,1px 1px 2px #fff8ea,0 0 4px white}
+.city.chosen .point,.city:hover .point{background:var(--red);border-color:var(--red);outline:2px solid #a13c21;outline-offset:3px}
+.city:hover b{color:var(--red);background:var(--paper)}
+.region .point{background:transparent;border:1.5px dashed #4b563c;border-radius:50%;width:14px;height:14px}
+#labels .tiny{color:#394331;font-size:12px;text-shadow:1px 1px 2px white}
+#labels .site{width:26px;height:26px;display:grid;place-items:center;z-index:4;border-radius:50%;background:#fff8df8a;border:1px solid #aa3b2466}
+.pinKey,.site i{display:inline-block;width:9px;height:9px;background:var(--red);transform:rotate(45deg);box-shadow:0 0 0 1.5px #fffcf1}
+#labels .site.here{width:34px;height:34px;box-shadow:0 0 0 7px #af321c19,0 0 0 15px #af321c0d;border-color:#a63f29a1;z-index:6}
+.site.here i{width:14px;height:14px;background:#b43016}
+.site b{position:absolute;left:50%;top:50%;padding:5px 7px;font-weight:600;font-size:13px;background:#fcf6e7eb;box-shadow:0 1px 4px #64371426;border-radius:3px;color:#91381e}
+.site.here b,.site:hover b{color:#fff9e3;background:#9c371d;font:700 16px var(--serif);letter-spacing:2px;padding:5px 9px 5px 11px;box-shadow:0 2px 8px #70340b36}
+#tools,#scale,#legend,#compass,#warning{position:absolute;cursor:default;z-index:8}
+#compass{top:18px;left:22px;font:600 14px var(--serif);text-align:center;color:#253d35;text-shadow:0 1px 3px #fff}
+#compass svg{width:32px;margin-top:3px}
+#tools{right:18px;top:20px;background:#fffcf2f2;border-radius:7px;box-shadow:var(--shadow);overflow:hidden}
+#tools button{width:43px;height:44px;display:grid;place-items:center;font-size:22px}#tools button+button{border-top:1px solid var(--rule)}#tools button:hover{background:#f8f1db}
+#tools button:disabled{color:#b6b49e}
+#scale{white-space:nowrap;bottom:18px;right:22px;text-align:center;font-size:11px;border-bottom:2px solid;line-height:22px;text-shadow:0 0 3px white;background:#f8f3e36b}
+#scale::after,#scale::before{content:'';position:absolute;bottom:0;height:6px;border-left:2px solid}#scale::after{right:0}#scale::before{left:0}
+#legend{bottom:16px;left:18px;padding:9px 13px;display:flex;gap:17px;background:#fffdf0ed;box-shadow:var(--shadow);font-size:12px;border-radius:5px}
+#legend span{display:flex;align-items:center;gap:7px}
+.areaKey{width:17px;height:12px;display:inline-block;background:#ca996e8f;box-shadow:0 0 4px #af6f38;border-radius:60% 40%}
+#warning{bottom:60px;left:12px;background:white;color:var(--red)}
+#reader{grid-area:side;min-height:0;border-left:1px solid var(--rule);box-shadow:-3px 0 16px #47380f0b;overflow-y:auto;scrollbar-width:thin;z-index:1;background:var(--paper);padding:0 clamp(24px,2.15vw,38px) 25px}
+#date{justify-content:space-between;padding:27px 0 20px;border-bottom:1px solid var(--rule)}
+#date>div{gap:15px}#date strong{font:700 26px var(--serif);letter-spacing:1px}#date span{font-size:13px;color:var(--muted)}
+#expand{display:none}
+article{padding-top:24px}.rubric{font-weight:600;font-size:13px;letter-spacing:2px;color:var(--red);display:flex;align-items:center;gap:9px}
+.rubric:before{content:'';background:var(--red);width:20px;height:1px}
+h1,h2,h3,blockquote{font-family:var(--serif)}h1{font-size:clamp(30px,2.45vw,41px);letter-spacing:.08em;margin:8px 0;line-height:1.4}
+.loc{gap:6px;min-height:32px;font-size:13px;text-align:left;color:#53685c}.loc svg{flex:none;width:16px}.loc em{font-style:normal;text-decoration:underline;text-underline-offset:4px}
+article p{line-height:1.95;margin:14px 0;font-size:15.5px;text-align:justify}
+blockquote{padding:14px 16px;background:#f2eedf;border-left:2px solid #af7245;color:#584731;font-size:15px;line-height:1.8;margin:20px 0}
+blockquote a{display:block;text-align:right;font:12px/1.6 system-ui;margin-top:8px}
+h3{font-size:16px;margin:22px 0 9px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button,.back{border:1px solid #d6d0bc;border-radius:5px;padding:5px 12px;min-height:36px;font-size:14px}
+.chips button{display:flex;align-items:center;gap:7px}.chips button i,.dot{width:9px;height:9px;border-radius:50%;background:var(--tone);display:inline-block}
+.chips button:hover,.back:hover{background:#f2ecde}.back{margin-bottom:14px}
+details{border-block:1px solid var(--rule);margin:18px 0}summary{cursor:pointer;padding:11px 0;font-size:14px}details p{color:var(--muted);font-size:14px;margin:0 0 16px}
+.actions{justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0;font-size:14px}.actions a{font-weight:600}.actions button{font-size:13px}
+#steps{grid-area:strip;display:grid;grid-template-columns:repeat(4,1fr);padding:0 18px;border-top:1px solid var(--rule)}
+.chapter{padding:17px 9px;text-align:left;justify-content:center;gap:13px;position:relative}
+.chapter+button:before{content:'';height:30%;border-left:1px solid var(--rule);position:absolute;left:0}
+.chapter span{font-size:12px;color:var(--muted);display:block;margin-bottom:2px}.chapter b{font:700 18px/1.5 var(--serif);letter-spacing:.06em}
+.chapter i{font:normal 15px Georgia;border:1px solid #a7a891;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.chapter[aria-current]{color:var(--red);background:linear-gradient(#ae45200e,transparent)}
+.chapter[aria-current]::after{content:'';position:absolute;top:-1px;background:var(--red);width:100%;height:3px}
+.chapter[aria-current] i{background:var(--red);color:white;border-color:var(--red)}
+dialog{color:var(--ink);padding:0;background:var(--paper);width:min(94vw,510px);max-height:80dvh;border:none;border-radius:10px;box-shadow:0 14px 60px #172b2150}
+dialog::backdrop{background:#192c2766}
+.dialogHead{justify-content:space-between;position:sticky;top:0;border-bottom:1px solid var(--rule);padding:10px 18px 10px 24px;background:var(--paper);z-index:1}
+#heading{font-size:22px;margin:0}#close{width:44px;height:44px;font-size:24px}
+#content{padding:18px 24px 24px}#content h3:first-child{margin-top:0}#content p{font-size:14px;line-height:1.9}
+#content label,#results button{display:flex;align-items:center;width:100%;gap:10px;padding:10px 0;min-height:44px;border-bottom:1px solid var(--rule)}
+#results button{text-align:left}#results button:hover{background:#f2eedf}#results button i{flex:none}
+#results small{margin-left:auto;color:var(--muted)}#search{width:100%;padding:10px 14px;border-radius:4px;border:1px solid #a7a891;background:white}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--red)}
+#status:not(:empty){position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;z-index:10;padding:10px 20px;border-radius:6px}
+[hidden]{display:none!important}
+@media(max-width:970px){.chapter i{display:none}.chapter b{font-size:16px}#legend{gap:10px;left:8px}#steps{padding:0 4px}header{gap:15px;padding:0 15px}nav{gap:8px}}
+@media(max-width:780px){
+ header{min-height:56px;gap:9px;padding:0 10px}.wordmark{font-size:19px;gap:7px;letter-spacing:2px}.wordmark svg{width:29px;height:33px}.volume{font-size:13px;padding-left:10px;letter-spacing:1px}
+ nav{gap:0}nav span{display:none}nav button{width:40px;justify-content:center}
+ main{grid-template-columns:1fr;grid-template-areas:'map' 'strip' 'side';grid-template-rows:minmax(0,1fr) auto minmax(160px,31dvh)}
+ main.expanded{grid-template-rows:minmax(0,1fr) auto 63dvh}
+ #steps{padding:0}.chapter{padding:8px 0}.chapter b{font-size:15px;letter-spacing:0}.chapter span{font-size:11px}
+ #reader{padding:0 17px 20px;border-top:1px solid var(--rule);border-left:none}
+ #date{position:sticky;top:0;background:var(--paper);padding:4px 0;z-index:2}#date strong{font-size:20px}#date span{font-size:12px}
+ #expand{display:block;font-size:13px;min-height:37px;padding:3px;color:var(--red)}
+ #legend{left:7px;bottom:7px;font-size:10px;gap:9px;padding:5px 8px}#scale{right:10px;bottom:9px;font-size:10px;line-height:16px}
+ #compass{left:10px;top:10px;font-size:11px}#compass svg{width:22px}
+ #tools{right:8px;top:8px}#tools button{height:39px;width:38px}
+ article{padding-top:12px}.rubric{font-size:12px}h1{font-size:27px;display:inline-block;margin:3px 12px 0 0}.loc{display:inline-flex;vertical-align:4px;font-size:12px}
+ article p{font-size:15px;margin:8px 0}.back{margin-bottom:9px}#labels .city b,#labels .site b{font-size:11px}
+ #labels .land,#labels .river{font-size:11px}
+}
+@media(max-width:365px){.volume{display:none}}
+@media(max-height:510px) and (max-width:780px){main,main.expanded{grid-template-columns:minmax(0,1fr) 42%;grid-template-areas:'map side' 'strip side';grid-template-rows:minmax(0,1fr) auto}#expand,#legend{display:none}#date>div{gap:5px;flex-wrap:wrap}}
+
+#labels .site:not(.here):hover b{font:600 13px system-ui;padding:5px 7px;letter-spacing:0}
+@media(max-width:780px){
+ #tools{display:flex}#tools button+button{border-left:1px solid var(--rule);border-top:0}
+ #labels .site.here b{font-size:14px}
+ #labels .nation{padding:3px}
+}
+
+#base{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#switches,#modes,#national,#pair{display:flex;align-items:center}
+#switches{position:absolute;left:76px;top:20px;gap:12px;z-index:8}
+#modes,#national{background:#fffdf4f7;box-shadow:var(--shadow);border-radius:7px;padding:4px}
+#switches button{font-size:14px;min-height:35px;padding:0 14px;border-radius:5px}
+#switches #national{gap:7px;height:43px;border-radius:7px}
+#switches button[aria-pressed=true]{background:#295649;color:#fffef1}
+#national svg{width:17px}
+#labels .ocean{font:600 16px var(--serif);letter-spacing:5px;color:#285b74;text-shadow:0 1px 3px #e9fcff}
+#labels .province{font:600 13px/1 system-ui;letter-spacing:1px;color:#283f60;text-shadow:0 0 4px white,1px 1px 2px white,-1px -1px 2px white}
+#labels .today{width:14px;height:14px;display:grid;place-items:center}
+.today i,.modernKey{display:inline-block;width:8px;height:8px;border-radius:50%;background:#155794;box-shadow:0 0 0 1.5px #fff}
+.today b{position:absolute;left:50%;top:50%;font:500 12px/20px system-ui;color:#154e84;text-shadow:0 0 3px #fff,1px 1px 2px white,-1px -1px 2px white;padding:0 3px}
+.today.primary b,.today:hover b{background:#175887;color:white;border-radius:3px;text-shadow:none;padding:0 5px}
+.today.primary i{outline:1px solid #175887;outline-offset:4px}
+.borderKey{width:17px;border-top:2px solid #4d6687}
+#pair{color:#214e68;border:1px solid #d4dbd1;background:#eef2ea;padding:9px 11px;width:100%;border-radius:5px;gap:7px;font-size:14px;margin-top:10px}
+#pair span{width:19px;border-top:1px dashed #849989}
+#pair em{font-style:normal;margin-left:auto;font-size:12px}
+#pair:hover{background:#e4ebdf}
+@media(max-width:970px){#switches{left:60px;gap:6px}#switches button{font-size:12px;padding:0 7px}}
+@media(max-width:780px){#switches,#pair{display:none}}
+
+#labels .today:not(.primary) i{width:6px;height:6px}
+#labels .county:not(.primary) i{width:5px;height:5px;background:#fff;border:1.5px solid #185983}
+#labels .county:not(.primary) b{font-size:11px;color:#235777}
+#labels .today.primary{z-index:3}
+#labels .city.chosen{z-index:5}
+#labels .ocean{font-size:15px;letter-spacing:4px}
+#labels .province{font-size:12px}
+
+#labels .islands{font-size:11px;letter-spacing:1px;color:#294f68;text-shadow:0 0 4px white}
+
+#legend{max-width:min(516px,calc(100% - 145px));flex-wrap:wrap;gap:6px 15px}
+#legend i.riverKey,#todayKey i,#edgeKey i{width:17px;border-top:2px solid #167986}
+#legend .marshKey,#gainKey i{width:16px;height:11px;background:repeating-linear-gradient(0deg,#9ac1a7 0 2px,#478575 2px 3px)}
+#edgeKey i{border-top:3px solid #217e77;box-shadow:0 0 4px #86b8ac}
+#gainKey i{background:repeating-linear-gradient(135deg,#f4d698 0 4px,#bd883e 4px 5px)}
+#todayKey i{border-color:#355d9b}#legend[data-mode=compare] #todayKey i{border-top-style:dashed}
+#labels .wetland,#labels .modernRiver{font:600 13px var(--serif);color:#155a51;letter-spacing:1px;text-shadow:0 0 3px white,0 1px 2px #ffffec,1px 0 3px #ffffec}
+#labels .modernRiver{color:#2b5388;font:500 12px system-ui;transform:translate(-50%,-50%) rotate(var(--angle))}
+#labels .river{color:#0e6669}
+#routes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#routes button{display:grid;text-align:left;border-radius:5px;padding:14px 10px;border:1px solid var(--rule);background:#f5f2e6}
+#routes b{font:700 19px var(--serif)}#routes small{font-size:12px;line-height:1.7;color:var(--muted);margin-top:8px}
+#routes button:hover{background:#eee7d5}
+#story .caption{font-size:14px;color:var(--muted);line-height:1.85}
+#story .references a{display:block;font-size:13px;padding:4px 0}
+#landscapes.active{color:#973c28}
+@media(max-width:780px){#landscapes{display:none}#legend span:nth-child(n+6){display:none}}
+@media(min-width:781px) and (max-width:900px){nav button span{display:none}}
+
+#terrain{overflow:visible}
+#legend{gap:6px 12px}
+#labels .river{font-size:13px}
+
+.volume a{color:var(--muted);display:inline-block;padding:7px 12px;letter-spacing:2px;border-bottom:2px solid transparent}
+.volume a[aria-current]{color:var(--red);font-weight:bold;border-color:var(--red)}
+.volume a:hover{text-decoration:none;color:var(--red)}
+@media(max-width:970px){.volume a{padding:6px}}
+@media(max-width:780px){.volume a{padding:5px 3px}}
+
+.volume{white-space:nowrap;overflow-x:auto;min-width:0;scrollbar-width:thin}
+@media(min-width:781px){header .wordmark,header nav{flex-shrink:0}}
+@media(min-width:1071px) and (max-width:1310px){header nav button span{display:none}}
+.west #labels button.landmark{pointer-events:auto;cursor:pointer;white-space:nowrap}
+.west #labels button.landmark:hover,.west #labels button.landmark.selected{color:#fff;background:#864429;text-shadow:none;border-radius:3px;padding:2px 4px}
+@media(max-width:1100px){.volume a{padding:5px 6px}nav{gap:6px}}
+@media(max-width:780px){.volume{display:none}}
+
+@media(min-width:781px) and (max-width:1210px){
+ header{padding:0 14px;gap:14px}.volume{padding-left:10px}.volume a{padding:6px;font-size:15px;letter-spacing:1px}
+ nav{gap:6px}.wordmark{white-space:nowrap}nav button{white-space:nowrap}
+}
+@media(min-width:781px) and (max-width:1070px){nav button span{display:none}}
+
+#volumePicker{display:none;color:#893821;font:600 15px var(--serif);background:#f6f1e4;border:1px solid #d3cbb7;border-radius:5px;height:34px;padding:0 6px;width:142px}
+@media(min-width:1421px) and (max-width:1790px){
+ header{padding:0 15px;gap:14px}header .volume{padding-left:10px;letter-spacing:0}
+ header .volume a{font-size:15px;padding:8px 4px;letter-spacing:0}
+ header nav{gap:6px}header nav button{white-space:nowrap}
+}
+@media(min-width:781px) and (max-width:1420px){
+ #volumePicker{display:inline-block}
+ header .volume a{display:none}
+ header .volume a:nth-last-child(-n+2){display:inline-block;letter-spacing:0;padding:6px;font-size:14px}
+ header nav button span{display:none}
+}
+@media(min-width:781px) and (max-width:955px){
+ header .volume a:nth-last-child(-n+2){display:none}
+ #volumePicker{width:116px}
+}
+#libQuery{width:100%;padding:10px 12px;border:1px solid #bbb5a3;background:#fff;border-radius:5px}
+#libTabs,.peopleLinks{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#libTabs button,.peopleLinks button{padding:5px 9px;border:1px solid var(--rule);border-radius:4px;font-size:14px;color:#24564b}
+#libTabs [aria-pressed=true]{background:#26594e;color:white}
+.openLibrary,.libMore{font-size:14px;color:#8d3d2d;padding:10px 0}
+.libRow{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:10px 1px;color:#234f46;border-bottom:1px solid var(--rule)}
+.libRow:hover,.peopleLinks button:hover,.libMore:hover{background:#f0eadc;text-decoration:none}
+.libRow small{display:block;color:#736653;font-size:12px}
+.libCard{background:#f4efe3;padding:10px 14px;margin-bottom:10px;border-radius:4px;font-size:14px}
+.libCard .libRow{padding:5px 0}
+.libCard b{color:#834025}
+#libProfile details{margin:12px 0}
+#libProfile summary{cursor:pointer;font-weight:600}
+#libProfile small{font-size:12px}
+#quickLibrary:empty{display:none}
+#story .crossRef{font-size:14px;display:block;margin:7px 0}
+#story .basisNote{font-size:13px;line-height:1.7;color:var(--muted)}
+#story .basisNote summary{cursor:pointer}
+.placeBooks{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:6px}
+.profileLink{float:right;font-size:13px;padding:10px}
+#lineKey .trackToggle{pointer-events:auto}
+#lineKey .trackToggle[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.west #steps{display:flex;gap:28px;align-items:center;padding:17px 46px 14px 22px;background:linear-gradient(180deg,#f7f3e7,#fdfaf2)}
+.transport{display:grid;grid-template-columns:32px 41px 32px;place-items:center;gap:5px}
+.transport button{height:38px;width:32px;color:#37564b;font:26px/1 Georgia}
+.transport button:disabled{color:#ccc4ae}
+#play{border-radius:50%;background:#9c3923;color:#fff7df;display:grid;place-items:center;width:40px;height:40px}
+#play:hover{background:#782816}
+#play svg{fill:currentColor;stroke:none}
+#yearReadout{grid-column:1/-1;font:700 16px var(--serif);color:#843321}
+.scrub{flex:1;min-width:0}
+#reigns{display:flex;gap:3px;margin:0 -2px 3px}
+#reigns button{flex:1;font:600 13px/27px var(--serif);white-space:nowrap;overflow:hidden;background:#e4eadf;min-width:0}
+#reigns button:nth-child(2n){background:#dfe6d9}
+#reigns button.current{background:#9c3923;color:#fff}
+#reigns button:hover{background:#315e50;color:white}
+#track,#scaleYears{position:relative}
+#track{height:29px;display:flex;align-items:center}
+#year{width:calc(100% + 16px);margin:0 -8px;appearance:none;position:absolute;background:transparent;height:26px;cursor:ew-resize}
+#track:before{content:"";height:2px;width:100%;background:linear-gradient(90deg,#9c3923 var(--pos),#cec7b3 var(--pos))}
+#year::-webkit-slider-thumb{appearance:none;background:#a23c24;width:16px;height:16px;border:2px solid #fff9ec;box-shadow:0 0 0 1px #943522;border-radius:50%}
+#year::-moz-range-thumb{background:#a23c24;border:2px solid #fff9ec;border-radius:50%}
+#ticks i{position:absolute;transform:translate(-50%,-50%) rotate(45deg);width:6px;height:6px;background:#a77642;top:50%}
+#scaleYears{height:20px}
+#scaleYears button{position:absolute;transform:translateX(-50%);font-size:12px;white-space:nowrap;color:#56655b}
+#scaleYears button:hover{color:var(--red);text-decoration:underline}
+.west #directory{background:#f0ede0;border-radius:5px;padding:0 12px;min-height:36px}
+.west #date>div{gap:9px;flex-wrap:wrap}
+.west #date strong{font-size:24px}
+.west article{padding-top:21px}
+.west .kingNote{font:14px/1.8 var(--serif);background:#f2eedf;border-left:2px solid #ae6b3b;padding:10px 14px;color:#65452c}
+.west .follow{display:block;width:100%;padding:12px 2px;border-top:1px solid var(--rule);text-align:right;color:#8f391f;font-size:14px}
+.west .dual{margin-top:12px}
+.dual button[aria-current]{color:white;background:var(--red);border-color:var(--red)}
+.west #labels .landmark{color:#673f27;font-weight:600;font-size:13px;text-shadow:0 0 4px #fffdf2,0 0 2px white}
+.west .landmark:before{content:'◇';margin-right:4px}
+.west #modal{width:min(94vw,620px)}
+.shelf{display:grid;grid-template-columns:1fr 1.12fr;gap:28px}
+.shelf button{display:flex;gap:5px;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;width:100%;border-bottom:1px solid var(--rule)}
+.shelf small{font-size:12px;color:var(--muted)}
+@media(max-width:1100px){
+ .west #steps{gap:18px;padding-left:8px;padding-right:30px}
+ #reigns button{font-size:11px}
+ #scaleYears button:nth-child(6){display:none}
+ .west .transport{gap:0}
+ .west nav{gap:5px}
+}
+@media(max-width:780px){
+ .west #steps{padding:6px 21px 5px 6px;gap:17px}
+ #reigns button{font-size:0;line-height:10px;height:12px}
+ #scaleYears button{font-size:10px}
+ #scaleYears button:nth-child(even){display:none}
+ #yearReadout{font-size:13px}
+ .west #directory{width:auto;font-size:12px;padding:0 5px}
+ .west .volume{display:none}
+ .shelf{gap:10px}.shelf button{font-size:12px;flex-wrap:wrap}
+}
+.west #labels .nation{font-size:max(17px,var(--size))}
+.west #track{margin-top:3px}
+.west #yearReadout{font-family:var(--serif)}
+.west .references a{overflow-wrap:anywhere}
+.west #legend{max-width:min(560px,calc(100% - 135px))}
+@media(min-width:781px) and (max-width:950px){.west #steps{gap:12px}.west #reigns{gap:1px}.west #reigns button{font-size:10px;letter-spacing:-1px}}
+
+.west .change,.feature{display:block;margin:14px 0;padding:10px 13px;background:#e6ede4;border-left:2px solid #547c6f;color:#315749;font-size:14px;line-height:1.8}
+.west .past{border-style:dashed;color:#84694d}
+.ledger button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;font:16px var(--serif);padding:11px 2px;border-bottom:1px solid var(--rule)}
+.ledger small{font:14px var(--serif);color:var(--muted)}
+.ledger button:hover,.shelf button:hover{color:var(--red);background:#f3efdf}
+#fiefKey{position:absolute;bottom:65px;left:14px;background:#fbf9eee8;font-size:13px;display:flex;flex-wrap:wrap;gap:10px;padding:8px;border-radius:6px;max-width:85%}
+#fiefKey span{display:flex;align-items:center;gap:5px}
+#fiefKey[hidden]{display:none}
+.west #ticks{pointer-events:none}
+.west .shelf small{white-space:nowrap}
+.west .shelf button{text-align:left}
+.west .shelf>div:first-child{align-self:start;position:sticky;top:60px}
+@media(max-width:1120px){.west header{padding:0 12px;gap:12px}.west nav{gap:5px}.west .volume a{padding:5px}.west .volume{padding-left:11px}}
+@media(max-width:990px){.west nav span{display:none}.west #territory{width:auto}}
+
+.west .geography{font-size:15px;color:#50645b;line-height:1.8}
+.west .landLink{line-height:2.1;color:#34574e}
+.west .landLink:hover{text-decoration:underline}
+.west .change{margin-bottom:12px}
+@media(min-width:781px) and (max-width:1060px){.west #reigns button{letter-spacing:-1px;font-size:10px}.west #reigns{gap:1px}}
+
+.west #pair em,.west #pair i{flex-shrink:0}
+.west #pair{font-size:13px}
+.west #pair span{min-width:10px;flex:1}
+.west h1{text-wrap:balance;letter-spacing:.04em}
+@media(min-width:781px){.west #story{container-type:inline-size}.west h1{font-size:clamp(26px,10.3cqw,38px)}}
+
+.west .areaDate{display:flex;justify-content:space-between;align-items:center;width:100%}
+
+.west #date span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.55}
+.west #yearReadout{white-space:nowrap}
+@media(min-width:781px) and (max-width:1120px){.west #scaleYears button{font-size:11px}.west .transport{margin-right:5px}}
+</style></head>
+<body class="west">
+<header>
+ <div class="wordmark"><svg viewBox="0 0 40 43" width="38" height="42" aria-hidden="true"><rect x="1" y="1" width="38" height="41" rx="4" fill="#a33821"/><g fill="none" stroke="#fff1d3" stroke-width="1.8"><path d="M8 10V24Q8 26 10 26H32V10M20 6V26M14 13V21 M26 13V21 M7 32Q13 29 20 32T33 32M7 36Q13 33 20 36T33 36"/></g></svg>山河纪年</div>
+ <div class="volume"><select id="volumePicker" aria-label="朝代与专题"><option value="west.html">西周 · 约前1046—前770年</option><option value="spring.html">春秋 · 前770—前476年</option><option value="war.html" selected>战国 · 前475—前221年</option><option value="qin-han.html">秦汉 · 前221—公元220年</option><option value="three-kingdoms.html">三国 · 公元189—公元280年</option><option value="wei-jin-nan-bei.html">魏晋南北朝 · 公元265—公元589年</option><option value="sui-tang.html">隋唐 · 公元581—公元907年</option><option value="five-dynasties.html">五代十国 · 公元902—公元979年</option><option value="liao-jin-song.html">宋辽金 · 公元907—公元1279年</option><option value="yuan.html">元 · 公元1206—公元1368年</option><option value="ming.html">明 · 公元1368—公元1683年</option><option value="qing.html">清 · 公元1616—公元1912年</option><option value="journeys.html#catalog">历史专题</option><option value="index.html">城濮专题</option></select><a href="west.html">西周</a><a href="spring.html">春秋</a><a href="war.html" aria-current="page">战国</a><a href="qin-han.html">秦汉</a><a href="three-kingdoms.html">三国</a><a href="wei-jin-nan-bei.html">魏晋南北朝</a><a href="sui-tang.html">隋唐</a><a href="five-dynasties.html">五代十国</a><a href="liao-jin-song.html">宋辽金</a><a href="yuan.html">元</a><a href="ming.html">明</a><a href="qing.html">清</a><a href="journeys.html#catalog">历史专题</a><a href="index.html">城濮专题</a></div>
+ <nav aria-label="地图工具">
+ <button id="directory">时期与史事 ▾</button>
+ <button id="find" aria-label="查找年份与地名"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>查找年份与地名</span></button>
+ <button id="layers" aria-label="图层"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>图层</span></button>
+ <button id="sources" aria-label="读图与史源"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg><span>读图与史源</span></button>
+ </nav>
+</header>
+<main>
+ <section id="map" tabindex="0" aria-label="战国地图，方向键平移，加减键缩放，Home 恢复全图">
+  <canvas id="base" aria-hidden="true"></canvas>
+  <div hidden>
+   <img id="overview" src="overview.webp" alt="">
+   <img id="central" data-src="central.webp" alt="">
+   <img id="relief" src="relief.webp" width="4608" height="4096" alt="" draggable="false">
+  </div>
+  <div id="earth">
+   <svg id="terrain" viewBox="0 0 4608 4096" aria-hidden="true"><defs><filter id="haze" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+    <g id="areas"></g><g id="streams"></g>
+   </svg>
+  </div>
+  <div id="labels"></div>
+  <div id="switches">
+   <div id="modes" role="group" aria-label="地图显示模式">
+    <button data-mode="ancient" aria-pressed="true">战国列国</button><button data-mode="compare" aria-pressed="false">古今对照</button><button data-mode="modern" aria-pressed="false">现代中国</button>
+   </div>
+   <button id="national" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg><span>全国视野</span></button>
+  </div>
+  <div id="compass" aria-hidden="true">北<svg viewBox="0 0 36 49"><path d="M18 1L5 45l13-10 13 10Z" fill="#fff9e8" stroke="currentColor"/><path d="M18 1 5 45l13-10Z" fill="currentColor"/><circle cx="18" cy="26" r="12" stroke="currentColor" fill="none" stroke-width=".7"/></svg></div>
+  <div id="tools"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="恢复列国全图" title="恢复列国全图"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+  <div id="legend"><span><i class="areaKey"></i>主要势力范围</span><span><i class="capital"></i>都邑</span><span><i class="pinKey"></i>史事</span><span hidden><i class="modernKey"></i>现代城市</span><span hidden><i class="borderKey"></i>省级界线</span><span><i class="riverKey"></i>古河道</span><span><i class="marshKey"></i>古湖泽</span><span id="edgeKey"><i></i>古岸带</span><span id="gainKey"><i></i>海陆变化带</span><span id="todayKey"><i></i>今水系</span></div>
+  <div id="scale" aria-hidden="true"></div>
+  <div id="warning" hidden>地形未完整载入，请将三个 WebP 文件与网页放在同一目录。</div>
+ </section>
+ <section id="steps" aria-label="战国年代">
+  <div class="transport">
+    <button id="previous" aria-label="上一件史事" title="上一件史事">‹</button>
+    <button id="play" aria-label="播放史事" title="播放史事"><svg viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z"/></svg></button>
+    <button id="next" aria-label="下一件史事" title="下一件史事">›</button>
+    <output id="yearReadout" for="year"></output>
+  </div>
+  <div class="scrub">
+    <div id="reigns" aria-label="历史分期"></div>
+    <div id="track">
+      <div id="ticks" aria-hidden="true"></div>
+      <input id="year" aria-label="选择年份" type="range" min="0" max="276" step="1" value="0">
+    </div>
+    <div id="scaleYears"></div>
+  </div>
+</section>
+ <aside id="reader" aria-label="史事与地名详情">
+  <div id="date"><div><strong>前475年</strong><span>周元王</span></div><button id="expand" aria-label="展开阅读" aria-expanded="false">展开 ↑</button></div>
+  <article id="story"></article>
+ </aside>
+</main>
+<dialog id="modal" aria-labelledby="heading"><div class="dialogHead"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<div role="status" id="status"></div>
+<script src="map-data.js"></script>
+<script src="war.data.js"></script>
+<script>
+'use strict';
+// Shared timeline axis. Internally 1 BCE = 1, 1 CE = 0, 2 CE = -1.
+function toAxis(date){
+  if(!date||!['BCE','CE'].includes(date.era)||!Number.isSafeInteger(date.year)||date.year<=0)throw RangeError('纪年必须注明时代与正整数年份');
+  return date.era==='BCE'?date.year:1-date.year;
+}
+function parseYear(value,bare='CE'){
+  const m=/^(约?(?:公元)?前|公元|CE|BCE)?([1-9]\d{0,5})年?$/i.exec(String(value).replaceAll(/\s/g,''));
+  if(!m)return null;
+  return toAxis({era:m[1]?(/前|bce/i.test(m[1])?'BCE':'CE'):bare,year:Number(m[2])});
+}
+function yearLabel(y){return y>0?'前'+y:'公元'+(1-y)}
+function westYear(y){return (y>841?'约':'')+yearLabel(y)+'年'}
+function westRange(r){return (r.start>841?'约':'')+yearLabel(r.start)+'—'+yearLabel(r.end)+'年'}
+function yearParam(y){return y>0?String(y):'CE'+(1-y)}
+function volumeFor(volumes,year,preferred){
+  const matches=volumes.filter(v=>year<=v.start&&year>=v.last);
+  return matches.find(v=>v.volume===preferred)??matches.at(-1);
+}
+function westPeriod(records,year){
+  if(!Number.isInteger(year)||year>records.start||year<records.last)throw RangeError('超出本图纪年范围');
+  const spans=r=>r.start>=year&&year>=r.end;
+  const kings=records.royals.filter(r=>spans(r)&&(r.from==null||year<=r.from));
+  const active=new Map();
+  for(const origin of records.places){
+    const polity=records.states.find(s=>s.id===origin.id);
+    if(year>polity.start||year<=polity.fall||polity.interruptions?.some(spans))continue;
+    const change=records.variants.find(c=>c.state===origin.id&&spans(c));
+    const rules=records.rulers.filter(r=>r.stateId===origin.id&&spans(r));
+    const current={...origin,...change,king:rules.map(r=>r.name).join('、'),lands:[]};
+    for(const {state,start,end,values} of records.overrides||[]){
+      if(state===origin.id&&spans({start,end}))Object.assign(current,values);
+    }
+    active.set(origin.id,current);
+  }
+  const events=records.events.filter(e=>e.year===year);
+  const sites=records.sites.filter(([,x,y,start,end])=>spans({start,end}));
+  const changes=[];
+  for(const region of records.areas||[]){
+    const idx=region.owners.findLastIndex(([date])=>date>=year);
+    if(idx===-1)continue;
+    const [date,id]=region.owners[idx];
+    active.get(id)?.lands.push(region);
+    const prior=region.owners[idx-1]?.[1];
+    if(date===year&&prior&&prior!=='-'&&id!=='-')changes.push({name:region.name,prior,id});
+  }
+  if(records.west){
+    for(const [id,start,end,points] of records.outposts){
+      if(spans({start,end}))active.get(id)?.lands.push({points});
+    }
+  }
+  return {year,kings,active,events,sites,changes,phase:records.phases?.find(spans)};
+}
+
+if(typeof module!=='undefined')module.exports={toAxis,parseYear,yearLabel,yearParam,westYear,westRange,westPeriod,volumeFor};
+
+// Human dates in the search box, stable positive BCE / CE-prefixed years in links.
+function yearOptions(query){
+  if(!query)return '';
+  const years=[...new Set(['CE','BCE'].map(era=>parseYear(query,era)))].filter(Number.isInteger);
+  return years.flatMap(year=>{
+    // Keep every valid volume visible for dates shared by two chapters.
+    const matches=volumes.filter(v=>year<=v.start&&year>=v.last);
+    const first=volumeFor(matches,year,atlas.volume);
+    return matches.sort((a,b)=>Number(b===first)-Number(a===first)).map(book=>
+      '<button data-year="'+year+'" data-volume="'+book.volume+'">'+westYear(year)+'<small>'+book.title+' · 查看地图 →</small></button>');
+  }).join('');
+}
+function jumpYear(btn){
+  const y=Number(btn.dataset.year);
+  if(atlas.volume===btn.dataset.volume)showYear(y,null,null,{home:true});
+  else location.href=btn.dataset.volume+'.html#year='+yearParam(y);
+}
+function historicalPlace(site){
+  const basis=atlas.sources.find(s=>s.id===site.source).title;
+  const events=atlas.events.filter(e=>e.place===site.name&&site.start>=e.year&&site.end<=e.year);
+  const names=site.aliases.length?'相关名称有'+site.aliases.join('、')+'。':'';
+  return {...site,city:site.name,historical:true,basis:basis+'。取传世地名的大致位置，标注时段用于选择底图。',
+    info:site.now+'。'+names+'可在'+westRange(site)+'的地图中查看。',events};
+}
+function crossPlaces(query){
+  if(!query||!atlas.timeline)return '';
+  return placeIndex.filter(p=>p.volume!==atlas.volume&&p.terms.some(t=>t.includes(query)))
+    .slice(0,12).map(p=>'<button data-href="'+p.href+'">'+p.name+'<small>'+p.title+' · '+p.modern+' ↗</small></button>').join('');
+}
+
+const picker=document.getElementById('volumePicker');
+picker.onchange=()=>{location.href=picker.value};
+window.addEventListener('pageshow',()=>{picker.value=picker.querySelector('[selected]').value});
+
+// Web Mercator, 512-pixel tiles at zoom 7. The relief starts at tile (100, 47).
+const WORLD = 65536, WEST = -12288, EAST = 14336, NORTH = -7680, SOUTH = 12800;
+const project = ([lon,lat]) => [
+  (lon+180)*WORLD/360 - 51200,
+  (1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)*WORLD/2 - 24064
+];
+const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
+
+function scaleBar(y,zoom,pixels) {
+  const lat = Math.atan(Math.sinh(Math.PI*(1-2*(y+24064)/WORLD)));
+  const kmPerPixel = 40075.016686*Math.cos(lat)/WORLD/zoom;
+  const km = [1000,500,200,100,50,20,10,5,2,1].find(n=>n<=pixels*kmPerPixel) || 1;
+  return {km,width:km/kmPerPixel};
+}
+
+// Smooth the manually sampled lines without moving the source vertices.
+function curve(points,closed=false) {
+  const p=points.map(project), n=p.length;
+  const at=i=>p[closed ? (i+n)%n : clamp(i,0,n-1)];
+  const handle=(a,b,c)=>b.map((v,k)=>v+(c[k]-a[k])/6);
+  let d='M'+p[0];
+  for(let i=0;i<(closed?n:n-1);i++){
+    const a=at(i-1),b=at(i),c=at(i+1),e=at(i+2);
+    d+=' C'+handle(a,b,c)+' '+handle(e,c,b)+' '+c;
+  }
+  return d+(closed?' Z':'');
+}
+
+function camera(western=false,frame){
+  let preset='home',expanded=false;
+  const [west,north]=project([72,55]),[east,south]=project([137,2]);
+  const limit=(v,lo,hi,span)=>span>hi-lo?(lo+hi)/2:clamp(v,lo+span/2,hi-span/2);
+  let w=1,h=1, min=0, max=1.85, x=0,y=0,z=0;
+  function set(cx,cy,zoom){
+    preset='';
+    z=clamp(zoom,min,max);
+    x=limit(cx,expanded?-19000:WEST,EAST,w/z);
+    y=limit(cy,NORTH,SOUTH,h/z);
+  }
+  function home(){
+    if(frame){
+      const [lon,lat,width,height]=frame;
+      set(...project([lon,lat]),Math.min(w/width,h/height));
+      preset="home";return;
+    }
+    if(western==='war'){
+      set(...project([113.46,35.52]),Math.min(w/3950,h/3220));
+      preset='home';return;
+    }
+    if(western){
+      set(...project([112.98,34.9]),Math.min(w/3050,h/2520));
+      preset='home';return;
+    }
+    const portrait=w/h<1.12;
+    const center=project(portrait?[114.5,34.26]:[113.18,34.02]);
+    set(...center,Math.min(w/(portrait?1790:2450),h/(portrait?1860:1760)));
+    preset='home';
+  }
+  function nationwide(){
+    set((west+east)/2,(north+south)/2,Math.min(w*.91/(east-west),h*.97/(south-north)));
+    preset='national';
+  }
+  function resize(width,height){
+    w=width;h=height;min=Math.min(w*.91/(east-west),h*.97/(south-north));
+    if(expanded)min=Math.min(min,w/23500);
+    max=Math.max(1.85,min);
+    if(preset==='home')home();else if(preset==='national')nationwide();else set(x,y,z);
+  }
+  function move(factor,fromX,fromY,toX=fromX,toY=fromY){
+    const next=clamp(z*factor,min,max);
+    set(x+(fromX-w/2)/z-(toX-w/2)/next,y+(fromY-h/2)/z-(toY-h/2)/next,next);
+  }
+  function expand(enabled){
+    if(enabled===expanded)return;
+    expanded=enabled;resize(w,h);
+  }
+  return {set,home,nationwide,resize,move,expand,get frame(){return {w,h,x,y,z,min,max,preset,left:w/2-x*z,top:h/2-y*z}}};
+}
+
+// The three resolutions share the same Mercator origin. Draw only visible pixels.
+const shapes=Object.fromEntries(['coast','oldCoast','oldEdge','nowEdge','changed','mainRivers','tributaries','lakes','divisions','country','frontier','maritime']
+  .map(key=>[key,new Path2D(geo[key])]));
+const sea=new Path2D(shapes.coast);
+sea.rect(-12288,-7680,26624,20480);
+const oldSea=new Path2D(shapes.oldCoast);
+oldSea.rect(-12288,-7680,26624,20480);
+const wetPaths=landscape.wetlands.map(([name,,,points,type])=>[new Path2D(curve(points,true)),type,name]);
+const pools=landscape.pools.map(pts=>new Path2D(curve(pts,true)));
+const outlets=landscape.modernLinks.map(pts=>new Path2D(curve(pts)));
+const terrainTiles=[
+  ['overview',-12288,-7680,26624,20480],
+  ['relief',0,0,4608,4096],
+  ['central',1536,1280,1792,1280]
+];
+
+let cached=null,continental=null;
+function useContinentalMap(data){
+  continental=data&&Object.fromEntries(Object.entries(data).map(([k,v])=>[k,new Path2D(v)]));
+  cached=null;
+}
+function paintBase(canvas,frame,layers,mode){
+  const {w,h,z,left,top}=frame;
+  const margin=130;
+  const key=[w,h,z,devicePixelRatio,mode,layers.relief,layers.borders,layers.wetlands,layers.coasts,layers.modernWater,
+    ...terrainTiles.map(([key])=>document.getElementById(key).naturalWidth)].join('/');
+  if(cached&&cached.key===key&&Math.abs(left-cached.left)<margin&&Math.abs(top-cached.top)<margin){
+    canvas.style.transform='translate('+(left-cached.left-margin)+'px,'+(top-cached.top-margin)+'px)';
+    return;
+  }
+  cached={key,left,top};
+  canvas.style.transform='translate(-'+margin+'px,-'+margin+'px)';
+  canvas.style.width=(w+margin*2)+'px';canvas.style.height=(h+margin*2)+'px';
+  renderBase(canvas,{w:w+margin*2,h:h+margin*2,z,left:left+margin,top:top+margin},layers,mode);
+}
+function renderBase(canvas,{w,h,z,left,top},layers,mode){
+  const modern=mode!=='ancient', compare=mode==='compare';
+  const paleoshore=mode==='ancient'&&layers.coasts;
+  const coast=paleoshore?shapes.oldCoast:shapes.coast;
+  const dpr=Math.min(devicePixelRatio,2);
+  const width=Math.round(w*dpr),height=Math.round(h*dpr);
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle='#e6e3d6';
+  ctx.fillRect(0,0,w,h);
+  ctx.save();
+  ctx.translate(left,top);ctx.scale(z,z);
+  if(continental){
+    ctx.fillStyle='#97c3cf';ctx.fillRect(-19000,-7680,33336,20480);
+    ctx.fillStyle='#f0e9d4';ctx.fill(continental.land,'evenodd');
+    ctx.strokeStyle='#487884';ctx.lineWidth=1/z;ctx.stroke(continental.land);
+    if(layers.modernWater){
+      ctx.fillStyle='#96c2cb';ctx.fill(continental.lakes,'evenodd');
+      ctx.strokeStyle='#75a5b2';ctx.lineWidth=.85/z;ctx.stroke(continental.rivers);
+    }
+    if(modern&&layers.borders){
+      ctx.strokeStyle='#556c7e';ctx.stroke(shapes.divisions);ctx.stroke(shapes.frontier);
+    }
+    ctx.restore();
+    return;
+  }
+  ctx.beginPath();ctx.rect(-12288,-7680,26624,20480);ctx.clip();
+  ctx.fillStyle='#f5eed8';ctx.fillRect(-12288,-7680,26624,20480);
+  if(layers.relief){
+    for(const [id,x,y,a,b] of terrainTiles){
+      if((id==='central'&&z<.56)||(id==='relief'&&z<.14))continue;
+      const img=document.getElementById(id);
+      if(left+(x+a)*z<0||top+(y+b)*z<0||left+x*z>w||top+y*z>h)continue;
+      if(!img.hasAttribute('src'))img.src=img.dataset.src;
+      if(!img.naturalWidth||!img.complete)continue;
+      ctx.drawImage(img,x,y,a,b);
+    }
+  }
+  function stroke(path,color,pixels){
+    ctx.strokeStyle=color;ctx.lineWidth=pixels/z;ctx.stroke(path);
+  }
+  ctx.lineJoin='round';ctx.lineCap='round';
+  if(modern&&layers.borders){
+    const backdrop=new Path2D(shapes.country);
+    backdrop.rect(-12288,-7680,26624,20480);
+    ctx.fillStyle='rgba(247,244,231,.46)';ctx.fill(backdrop,'evenodd');
+    stroke(shapes.divisions,'#fffcefaa',2.5);
+    stroke(shapes.divisions,'#4d6687',1.05);
+    stroke(shapes.frontier,'#faf5e5',3.4);
+    stroke(shapes.frontier,'#384b65',1.7);
+  }
+  ctx.save();
+  ctx.clip(paleoshore?oldSea:sea,'evenodd');
+  const seaTone=ctx.createLinearGradient(1700,0,7000,5000);
+  seaTone.addColorStop(0,'#a4cdd6');
+  seaTone.addColorStop(1,'#7faebe');
+  ctx.fillStyle=seaTone;ctx.fillRect(-12288,-7680,26624,20480);
+  for(const [width,color] of [[10,'#b1d8dc'],[4,'#d0e8df']]){
+    stroke(coast,color,width);
+  }
+  ctx.restore();
+  stroke(coast,'#2c687a',1.15);
+  // At small scales a marsh is shown as a textured belt, never a solid lake.
+  function hatch(path,color,tilt){
+    const tile=document.createElement('canvas');
+    tile.width=tile.height=12;
+    const brush=tile.getContext('2d');
+    brush.strokeStyle=color;brush.lineWidth=1.1;
+    if(tilt){
+      brush.moveTo(0,12);brush.lineTo(12,0);
+    }else{
+      brush.moveTo(1,4);brush.lineTo(6,4);brush.moveTo(6,10);brush.lineTo(10,10);
+      brush.moveTo(3,4);brush.lineTo(2,1);brush.moveTo(3,4);brush.lineTo(5,2);
+    }
+    brush.stroke();
+    const pattern=ctx.createPattern(tile,'repeat');
+    pattern.setTransform(new DOMMatrix().scale(1/z));
+    ctx.fillStyle=pattern;ctx.fill(path,'evenodd');
+  }
+  if(layers.coasts&&mode!=='modern'){
+    if(compare){
+      ctx.fillStyle='#f2c771a1';ctx.fill(shapes.changed,'evenodd');
+      hatch(shapes.changed,'#9b601354',true);
+    }
+    stroke(shapes.oldEdge,'#77b4ac80',9);
+    stroke(shapes.oldEdge,'#146b6a',1.75);
+    if(compare){
+      ctx.setLineDash([5/z,3/z]);stroke(shapes.nowEdge,'#fdf5d6',1.6);ctx.setLineDash([]);
+    }
+  }
+  if((modern||layers.modernBase)&&layers.modernWater){
+    ctx.fillStyle=compare?'#83abd35c':'#91c5d2';ctx.fill(shapes.lakes,'evenodd');
+    if(compare)ctx.setLineDash([5/z,4/z]);
+    stroke(shapes.lakes,'#477ca5',.85);
+    const tone=compare?'#355d9bd9':'#347c9d';
+    stroke(shapes.tributaries,tone,compare?1.05:1.35);
+    stroke(shapes.mainRivers,tone,compare?1.7:2.2);
+    outlets.forEach((path,i)=>stroke(path,tone,i===0?1.9:1.1));
+    ctx.setLineDash([]);
+  }
+  if(layers.wetlands&&mode!=='modern'){
+    for(const [path,type] of wetPaths){
+      const marsh=type==='marsh';
+      ctx.fillStyle=marsh?'#7ab89b66':'#65b5bdaf';
+      ctx.fill(path);
+      if(marsh)hatch(path,'#24665c99',false);
+      stroke(path,marsh?'#43847799':'#318495bb',.8);
+    }
+    ctx.fillStyle='#62acb887';
+    for(const path of pools)ctx.fill(path);
+  }
+  if(modern&&layers.borders){
+    // The provincial dataset generalises tiny islands and reefs. Use locator dots.
+    ctx.fillStyle='#36677a';ctx.beginPath();
+    for(const [x,y] of geo.reefs){
+      const radius=(z<.1 ? .8 : 1.5)/z;
+      ctx.moveTo(x+radius,y);ctx.arc(x,y,radius,0,2*Math.PI);
+    }
+    ctx.fill();
+    ctx.fillStyle='#364d69';ctx.fill(shapes.maritime);
+    stroke(shapes.maritime,'#364d69',1);
+  }
+  ctx.restore();
+}
+
+const $=id=>document.getElementById(id);
+const places=new Map(atlas.places.map(p=>[p.id,p]));
+const view=camera(atlas.volume,atlas.home), map=$('map');
+let chapter=atlas.events[atlas.timeline?0:1], place=null;
+let scene=null,route=null;
+const layers={coasts:true,wetlands:true,modernWater:true,areas:true,relief:true,streams:true,nations:true,cities:true,sites:true,land:true,borders:true,modernCities:true};
+// Keep the early reconstruction available without projecting it onto later maps.
+function waterDefaults(volume){
+  const modernBase=['yuan','ming','qing'].includes(volume);
+  if(modernBase===layers.modernBase)return;
+  Object.assign(layers,{modernBase,coasts:!modernBase,wetlands:!modernBase,streams:!modernBase,modernWater:true});
+  $('todayKey').lastChild.textContent=modernBase?'现代水系参照':'今水系';
+}
+waterDefaults(atlas.volume);
+let mode='ancient', targetCity=null;
+const cities=geo.cities.map(([name,x,y,province,tier])=>({name,xy:[x,y],province,tier}));
+const reference={taoqiu:'菏泽',chengpu:'菏泽',jiantu:'新乡',wen:'焦作',jin:'临汾',chu:'荆州',qin:'宝鸡',qi:'淄博',zhou:'洛阳',lu:'济宁',song:'商丘',wei:'安阳',cao:'菏泽',zheng:'郑州',chen:'周口',cai:'驻马店',xu:'许昌',ju:'日照',zhu:'济宁',yan:'北京',wu:'无锡',yue:'绍兴'};
+function pairedCity(){
+  const name=atlas.journeys?currentSite().modern:atlas.timeline?(place||chapter)?.modern:reference[place?.id||chapter.key];
+  return name&&cities.find(c=>c.name===name);
+}
+function setMode(next){
+  mode=next;
+  if(mode==='ancient')targetCity=null;
+  if(mode!=='ancient'&&!layers.borders&&!layers.modernCities)layers.borders=layers.modernCities=true;
+  refresh();
+}
+function locateCity(city){
+  targetCity=city;
+  layers.modernCities=true;
+  if(mode==='ancient')setMode('compare');
+  view.set(...project(city.xy),Math.max(view.frame.z,city.tier===3?1.32:.72));
+  refresh();
+}
+function comparePair(){
+  const item=atlas.journeys?currentSite():place||chapter, city=pairedCity();
+  const [x,y]=project(item.xy),[cx,cy]=project(city.xy);
+  const {w,h}=view.frame;
+  targetCity=city;
+  layers.modernCities=true;
+  layers[place?'cities':'sites']=true;
+  setMode('compare');
+  view.set((x+cx)/2,(y+cy)/2,Math.min(1.65,w*.58/Math.max(1,Math.abs(x-cx)),h*.52/Math.max(1,Math.abs(y-cy))));
+  redraw();
+}
+$('national').onclick=()=>{
+  if(view.frame.preset==='national')view.home();
+  else {
+    if(mode==='ancient')setMode('compare');
+    view.nationwide();
+  }
+  targetCity=null;redraw();
+};
+for(const btn of $('modes').children)btn.onclick=()=>setMode(btn.dataset.mode);
+const areaPaths=new Map();
+for(const [id,points] of Object.entries(atlas.zones)){
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  const extra=landscape.outliers.filter(([country])=>country===id).map(([,pts])=>curve(pts,true));
+  path.setAttribute('d',[points.length?curve(points,true):'',...extra].join(' '));
+  path.setAttribute('fill',places.get(id).color);
+  path.setAttribute('filter','url(#haze)');
+  $('areas').append(path);
+  areaPaths.set(id,path);
+}
+$('streams').innerHTML='<path d="'+geo.uplands+'" fill="none" stroke="#287f87" stroke-linejoin="round" style="stroke-width:calc(var(--weight) * 1.95px)"/>'+atlas.rivers.map(([,points,width])=>
+  '<path d="'+curve(points)+'" fill="none" stroke="#167986" opacity=".91" stroke-linecap="round" style="stroke-width:calc(var(--weight) * '+width+'px)"/>'
+).join('');
+for(const [key] of terrainTiles){
+  const img=$(key);
+  img.onerror=()=>$('warning').hidden=false;
+  img.onload=()=>redraw();
+  if(img.hasAttribute('src')&&img.complete&&!img.naturalWidth)img.onerror();
+}
+
+const labels=[], nationLabels=new Map();
+function addLabel(type,xy,text,record,angle=0){
+  const el=document.createElement(record||type==='landmark'&&atlas.register?'button':'span');
+  el.className=type;
+  if(type==='city'||type==='site'){
+    el.innerHTML='<i class="'+(type==='city'?'point':'')+'"></i><b>'+text+'</b>';
+    if(record.kind==='region')el.classList.add('region');
+  }else el.textContent=text;
+  if(record){
+    el.setAttribute('aria-label',type==='site'?record.title:record.name+' · '+record.city);
+    el.onclick=()=>select(record);
+    if(type==='nation')nationLabels.set(record.id,el);
+    if(type==='nation')el.style.setProperty('--tone','color-mix(in srgb,'+record.color+' 68%, #111 32%)');
+  }else if(type!=='landmark')el.style.setProperty('--angle',angle+'deg');
+  $('labels').append(el);
+  labels.push({el,type,record,text,angle,xy:project(xy)});
+}
+for(const e of atlas.events)addLabel('site',e.xy,e.place,e);
+for(const p of places.values())addLabel('nation',p.label,p.name,p);
+for(const p of places.values())addLabel('city',p.xy,p.city,p);
+for(const [name,x,y,angle] of atlas.geo.water)addLabel('river',[x,y],name,null,angle);
+for(const [name,x,y,angle] of atlas.geo.mountains)addLabel('land',[x,y],name,null,angle);
+for(const [name,x,y] of atlas.geo.minor)addLabel('tiny',[x,y],name);
+
+for(const [name,x,y] of landscape.wetlands)addLabel('wetland',[x,y],name);
+for(const [name,x,y,angle] of landscape.modernNames)addLabel('modernRiver',[x,y],name,null,angle);
+for(const [name,x,y] of geo.provinces)addLabel('province',[x,y],name);
+for(const [name,x,y] of [['渤海',119.6,38.6],['黄海',123.6,35],['东海',125,28],['南海',114.3,13.4]])addLabel('ocean',[x,y],name);
+for(const [name,x,y] of [['西沙群岛',111.8,16.5],['南沙群岛',114.4,9.6],['中沙群岛',114.4,15.7],['东沙群岛',116.8,20.7]])addLabel('islands',[x,y],name);
+for(const city of cities){
+  const el=document.createElement('button');
+  el.className=city.tier===3?'today county':'today';
+  el.innerHTML='<i></i><b>'+city.name+'</b>';
+  el.setAttribute('aria-label','现代城市 · '+city.name);
+  el.onclick=()=>locateCity(city);
+  el.hidden=true;
+  $('labels').append(el);
+  labels.push({el,type:'today',record:city,text:city.name,xy:project(city.xy)});
+}
+function layoutLabels({w,h,left,top,z}){
+  const narrow=w<580, compact=matchMedia('(max-width:780px)').matches;
+  // Reserve the tools and occupied text rectangles in screen pixels.
+  const used=[[0,0,narrow?43:62,narrow?68:88],compact?[w-127,0,w,55]:[w-69,0,w,158],
+    [0,h-(narrow?66:96),Math.min(w-90,550),h],[w-125,h-48,w,h]];
+  if(!compact)used.push([68,0,480,72]);
+  function fits(x,y,a,b){
+    return x>=2&&y>=2&&x+a<=w-2&&y+b<=h-2&&
+      !used.some(([l,t,r,d])=>x<r&&x+a>l&&y<d&&y+b>t);
+  }
+  function occupy(x,y,a,b,pad=2){used.push([x-pad,y-pad,x+a+pad,y+b+pad])}
+  if(atlas.journeys)layoutStops({w,h,left,top,z},fits,occupy);
+  const ref=targetCity||pairedCity();
+  const rank=l=>{
+    if(place&&l.siteId===place.id)return -3;
+    if(place&&l.record===place)return l.type==='city'?-2:-1;
+    if(chapter&&l.record===chapter)return 0;
+    if(l.record===ref&&!scene&&z>.12)return 1;
+    if(l.type==='province'&&z<.145)return 2;
+    if(l.type==='today'&&l.record.tier===1)return 4;
+    if(l.type==='today')return l.record.tier===3?8:6;
+    if(l.type==='wetland')return 3.5;
+    if(l.type==='river'||l.type==='modernRiver')return 5.5;
+    if(l.type==='nation'||l.type==='site')return 3;
+    if(l.type==='city')return 5;
+    if(l.type==='landmark')return l.major?5.1:5.2;
+    return 7;
+  };
+  for(const l of labels.slice().sort((a,b)=>rank(a)-rank(b))){
+    const {el,type,record:p,text,angle,xy}=l;
+    if(atlas.timeline&&(l.inactive||(type==='site'&&p!==chapter))){el.hidden=true;continue}
+    const active=!!chapter&&p===chapter, chosen=!!place&&p===place;
+    let x=left+xy[0]*z, y=top+xy[1]*z;
+    if(type==='landmark'){
+      const primary=place&&place.id===l.siteId;
+      el.classList.toggle('selected',!!primary);
+      const a=text.length*14+21;
+      el.hidden=mode==='modern'||!layers.cities||(!primary&&z<(l.major ? .09 : .17))||!fits(x-a/2,y-10,a,20);
+      if(!el.hidden){el.style.left=x+'px';el.style.top=y+'px';occupy(x-a/2,y-10,a,20)}
+      continue;
+    }
+    if(type==='today'){
+      const primary=p===targetCity||(p===ref&&!scene&&mode==='compare');
+      if(mode==='ancient'||!layers.modernCities||x<6||x>w-6||y<6||y>h-6||
+          (!primary&&z<(p.tier===1 ? .115 : p.tier===3 ? .70 : .255))||(primary&&!targetCity&&z<.13)){
+        el.hidden=true;continue;
+      }
+      const a=text.length*13+10,b=21;
+      const free=fits(x-5,y-5,10,10);
+      if(!free&&!primary){el.hidden=true;continue}
+      const gap=free?7:23;
+      const candidates=[[gap,-10],[-a-gap,-10],[-a/2,gap],[-a/2,-b-gap],[gap,gap],[-a-gap,-b-gap]];
+      const pos=candidates.find(([dx,dy])=>fits(x+dx,y+dy,a,b));
+      if(!pos){el.hidden=true;continue}
+      el.hidden=false;
+      el.classList.toggle('primary',primary);
+      el.style.left=x+'px';el.style.top=y+'px';
+      el.lastElementChild.style.transform='translate('+pos[0]+'px,'+pos[1]+'px)';
+      el.firstElementChild.hidden=false;
+      if(free)occupy(x-5,y-5,10,10);
+      occupy(x+pos[0],y+pos[1],a,b);
+      continue;
+    }
+    if(type==='wetland'||type==='modernRiver'){
+      const now=type==='modernRiver';
+      const a=text.length*15+7,b=19;
+      if((now?((mode==='ancient'&&!layers.modernBase)||!layers.modernWater):(mode==='modern'||!layers.wetlands))||
+        z<(now ? .19 : .225)||!fits(x-a/2,y-b/2,a,b)){
+        el.hidden=true;continue;
+      }
+      el.hidden=false;el.style.left=x+'px';el.style.top=y+'px';
+      occupy(x-a/2,y-b/2,a,b);continue;
+    }
+    if(type==='islands'){
+      el.hidden=mode==='ancient'||!layers.borders||z<.10||!fits(x-25,y-17,50,14);
+      if(!el.hidden){el.style.left=x+'px';el.style.top=(y-10)+'px';occupy(x-25,y-17,50,14)}
+      continue;
+    }
+    if(type==='province'||type==='ocean'){
+      const ocean=type==='ocean';
+      const a=text.length*(ocean?22:14)+2,b=ocean?20:16;
+      if(!ocean&&z<.14&&!fits(x-a/2,y-b/2,a,b)){
+        const shifts=[[0,6],[0,-6],[6,0],[-6,0],[8,6],[-8,-6],[-8,6],[8,-6]];
+        const offset=shifts.find(([dx,dy])=>fits(x+dx-a/2,y+dy-b/2,a,b));
+        if(offset){x+=offset[0];y+=offset[1]}
+      }
+      if((!ocean&&(mode==='ancient'||!layers.borders||z>.49))||!fits(x-a/2,y-b/2,a,b)){
+        el.hidden=true;continue;
+      }
+      el.hidden=false;el.style.left=x+'px';el.style.top=y+'px';
+      occupy(x-a/2,y-b/2,a,b);continue;
+    }
+    const layer={nation:'nations',city:'cities',site:'sites',river:'streams'}[type]||'land';
+    if(mode==='modern'||(z<(atlas.home||atlas.journeys ? .075 : .11)&&!active&&!chosen)||!layers[layer]||x<0||x>w||y<0||y>h||
+       (type==='site'&&!active&&z<.61)||(type==='tiny'&&z<.68)){
+      el.hidden=true;continue;
+    }
+    el.classList.toggle('chosen',chosen);
+    el.classList.toggle('here',active);
+    el.style.left=x+'px';el.style.top=y+'px';
+    if(type==='site'||type==='city'){
+      const site=type==='site';
+      const r=active?(z>=1.2?13:17):site?13:chosen?10:p.kind==='region'?8:6;
+      if(!fits(x-r,y-r,r*2,r*2)){el.hidden=true;continue}
+      el.hidden=false;
+      const a=text.length*(active?18:14)+(site?22:2),b=site?30:18, gap=r+5;
+      const offsets=[[gap,-b/2],[-gap-a,-b/2],[-a/2,-gap-b],[-a/2,gap]];
+      if(active)offsets.unshift(offsets.splice(2,1)[0]);
+      const duplicate=!site&&p.city===p.name&&(chosen?layers.nations:!nationLabels.get(p.id).hidden);
+      const pos=!duplicate&&offsets.find(([dx,dy])=>fits(x+dx,y+dy,a,b));
+      const name=el.lastElementChild;
+      name.hidden=!pos;
+      if(pos){
+        name.style.transform='translate('+pos[0]+'px,'+pos[1]+'px)';
+        occupy(x+pos[0],y+pos[1],a,b);
+      }
+      occupy(x-r,y-r,2*r,2*r);
+    }else{
+      const nation=type==='nation';
+      const large=nation&&(atlas.timeline?(atlas.west?p.id==='zhou':p.lands.length>=3):['qin','jin','qi','chu'].includes(p.id));
+      const size=clamp(Math.round(z*78),narrow?23:28,44)*(large?1:nation&&['xu','zhu','ju','cao'].includes(p.id) ? .61 : .75);
+      const rad=angle*Math.PI/180;
+      const a=nation?size*text.length+1:Math.abs(Math.cos(rad))*text.length*19+16;
+      const b=nation?size+1:Math.abs(Math.sin(rad))*text.length*19+18;
+      if(nation&&!fits(x-a/2,y-b/2,a,b)){
+        const shifts=[[0,6],[0,-6],[-7,0],[7,0],[7,7],[-7,7],[7,-7],[-7,-7]];
+        const shift=shifts.find(([dx,dy])=>fits(x+dx-a/2,y+dy-b/2,a,b));
+        if(shift){x+=shift[0];y+=shift[1];el.style.left=x+'px';el.style.top=y+'px'}
+      }
+      if(!fits(x-a/2,y-b/2,a,b)){el.hidden=true;continue}
+      if(nation)el.style.setProperty('--size',size+'px');
+      el.hidden=false;
+      occupy(x-a/2,y-b/2,a,b);
+    }
+  }
+}
+function draw(){
+  const f=view.frame;
+  paintBase($('base'),f,layers,mode);
+  $('national').setAttribute('aria-pressed',f.preset==='national');
+  $('national').lastElementChild.textContent=f.preset==='national'?(atlas.journeys?'返回全程':'返回中原'):'全国视野';
+  $('earth').style.opacity=f.z<.14 ? .68 : 1;
+  $('streams').style.setProperty('--weight',clamp(2.7,.52/f.z,2.2/f.z));
+  $('earth').style.transform='translate('+f.left+'px,'+f.top+'px) scale('+f.z+')';
+  const bar=scaleBar(f.y,f.z,f.w<580?70:95);
+  $('scale').textContent=bar.km+' 公里';
+  $('scale').style.width=bar.width+'px';
+  $('minus').disabled=f.z<=f.min;
+  $('plus').disabled=f.z>=f.max;
+  layoutLabels(f);
+}
+let frame=0;
+function redraw(){
+  if(atlas.journeys&&!route)return;
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
+}
+function refresh(){
+  if(atlas.journeys&&!route)return;
+  if(atlas.west)colorFiefs();
+  for(const [id,path] of areaPaths)path.style.opacity=place?.id===id ? .62 : .36;
+  for(const btn of $('modes').children)btn.setAttribute('aria-pressed',btn.dataset.mode===mode);
+  if(atlas.west)$('westPins').style.display=mode!=='modern'&&layers.sites?'':'none';
+  for(const key of ['areas','streams'])$(key).style.display=layers[key]&&mode!=='modern'?'':'none';
+  ['areas','cities','sites','modernCities','borders'].forEach((key,i)=>{
+    $('legend').children[i].hidden=!layers[key]||(i<3?mode==='modern'&&!(atlas.journeys&&i===2):mode==='ancient');
+  });
+  const keys=[layers.streams&&mode!=='modern',layers.wetlands&&mode!=='modern',
+    layers.coasts&&mode!=='modern',layers.coasts&&mode==='compare',layers.modernWater&&(mode!=='ancient'||layers.modernBase)];
+  keys.forEach((on,i)=>$('legend').children[5+i].hidden=!on);
+  $('legend').dataset.mode=mode;
+  $('legend').hidden=Array.from($('legend').children).every(item=>item.hidden);
+  redraw();
+}
+function resize(){view.resize(map.clientWidth,map.clientHeight);redraw()}
+new ResizeObserver(resize).observe(map);
+resize();
+function zoomBy(factor){
+  const {w,h}=view.frame;
+  view.move(factor,w/2,h/2);redraw();
+}
+function focusOn(record,close=false){
+  const {z}=view.frame;
+  view.set(...project(record.xy),Math.max(z,close ? .82 : .29));
+  redraw();
+}
+$('plus').onclick=()=>zoomBy(1.42);
+$('minus').onclick=()=>zoomBy(1/1.42);
+$('home').onclick=()=>{view.home();redraw()};
+map.onkeydown=e=>{
+  const offsets={ArrowLeft:[65,0],ArrowRight:[-65,0],ArrowDown:[0,-65],ArrowUp:[0,65]};
+  if(offsets[e.key])view.move(1,0,0,...offsets[e.key]);
+  else if(['+','='].includes(e.key))zoomBy(1.42);
+  else if(e.key==='-')zoomBy(1/1.42);
+  else if(e.key==='Home')view.home();
+  else return;
+  e.preventDefault();redraw();
+};
+map.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const box=map.getBoundingClientRect();
+  const delta=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?box.height:1);
+  view.move(Math.exp(-clamp(delta,-250,250)*.0022),e.clientX-box.left,e.clientY-box.top);
+  redraw();
+},{passive:false});
+
+const pointers=new Map();
+let dragged=false, start;
+function gesture(){
+  const [a,b=a]=pointers.values();
+  return [(a.x+b.x)/2,(a.y+b.y)/2,Math.hypot(a.x-b.x,a.y-b.y)||1];
+}
+function pointer(e){
+  const box=map.getBoundingClientRect();
+  return {x:e.clientX-box.left,y:e.clientY-box.top};
+}
+map.onpointerdown=e=>{
+  if(e.button!==0||e.target.closest('#tools,#switches')||pointers.size>=2)return;
+  if(!pointers.size){dragged=false;start=pointer(e)}
+  pointers.set(e.pointerId,pointer(e));
+  e.target.setPointerCapture(e.pointerId);
+};
+map.onpointermove=e=>{
+  if(!pointers.has(e.pointerId))return;
+  const pos=pointer(e);
+  if(!dragged&&pointers.size===1&&Math.hypot(pos.x-start.x,pos.y-start.y)<4)return;
+  dragged=true;map.classList.add('panning');
+  const [x,y,d]=gesture();
+  pointers.set(e.pointerId,pos);
+  const [u,v,next]=gesture();
+  view.move(next/d,x,y,u,v);redraw();
+};
+map.onpointerup=map.onpointercancel=map.onlostpointercapture=e=>{
+  pointers.delete(e.pointerId);
+  if(!pointers.size)map.classList.remove('panning');
+};
+map.addEventListener('click',e=>{
+  if(dragged&&e.detail&&!e.target.closest('#tools,#switches'))e.stopPropagation();
+},true);
+
+function applyPeriod(period,originById,records=atlas){
+  for(const [id,original] of originById){
+    const region=period.active.get(id),p=region||original;
+    places.set(id,p);
+    const path=areaPaths.get(id);
+    if(path){
+      path.style.display=region?'':'none';
+      const shape=region&&records.west&&(p.zone||records.zones[id]);
+      let outline=shape?curve(shape,true):'';
+      path.setAttribute('fill',p.color);
+      for(const land of region?.lands||[])outline+=' '+curve(land.points,true);
+      path.setAttribute('d',outline);
+    }
+  }
+  for(const label of labels){
+    if(label.type!=='nation'&&label.type!=='city')continue;
+    const p=places.get(label.record.id),nation=label.type==='nation';
+    label.inactive=!period.active.has(p.id);
+    label.record=p;
+    label.xy=project(nation?p.label:p.xy);
+    label.text=nation?p.name:p.city;
+    const el=label.el;
+    el.onclick=()=>select(p);
+    el.setAttribute('aria-label',p.name+' · '+p.city);
+    if(nation){
+      el.textContent=label.text;
+      el.style.setProperty('--tone','color-mix(in srgb,'+p.color+' 68%, #111 32%)');
+    }
+    else{
+      el.classList.toggle('region',p.kind==='region');
+      el.lastElementChild.textContent=p.city;
+    }
+  }
+}
+
+// Classic scripts work under both file:// and HTTP. Only names from compiled indices are used.
+const packs=new Map(),requests=new Map();
+function registerPack(id,value){packs.set(id,value)}
+function loadPack(id){
+  if(!/^[a-zA-Z0-9-]+$/.test(id))return Promise.reject(Error('无效资料编号'));
+  if(packs.has(id))return Promise.resolve(packs.get(id));
+  if(requests.has(id))return requests.get(id);
+  const request=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='packs/'+id+'.js';
+    script.onload=script.onerror=()=>{
+      script.remove();
+      if(packs.has(id))resolve(packs.get(id));
+      else reject(Error('没有读到 packs/'+id+'.js，请检查离线包是否完整。'));
+    };
+    document.head.append(script);
+  }).finally(()=>requests.delete(id));
+  requests.set(id,request);
+  return request;
+}
+function safe(value){
+  return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+}
+function personChips(ids){
+  return ids?.length?'<div class="peopleLinks">'+ids.map(id=>'<button data-person="'+id+'">'+safe(atlas.personNames[id])+' ↗</button>').join('')+'</div>':'';
+}
+const topicHref=(id,step=1)=>'journeys.html#route='+id+'&step='+step;
+function bookLink(entry){
+  return '<a class="libRow" href="'+entry.url+'">'+safe(entry.title)+'<small>'+safe(entry.place)+' · '+volumes.find(v=>v.volume===entry.volume).title+' ↗</small></a>';
+}
+function libraryEntry(){
+  return '<button class="openLibrary" data-library>查全库 · 人物、史事、专题与历代地名 →</button><div id="quickLibrary"></div>';
+}
+async function quickLookup(input){
+  const dest=$('quickLibrary'),q=input.value.trim();
+  if(!dest)return;
+  dest.innerHTML='';
+  if(!q||parseYear(q)!=null)return;
+  try{
+    const db=await loadPack('library');
+    if(!dest.isConnected||q!==input.value.trim())return;
+    const people=db.names.filter(p=>[p.name,...p.aliases].includes(q));
+    dest.innerHTML=people.map(personButton).join('')+Object.values(db.events).flatMap(e=>e.entries)
+      .filter(e=>e.title===q&&e.volume!==atlas.volume).slice(0,4).map(bookLink).join('');
+  }catch(err){dest.textContent=err.message}
+}
+function personButton(p){
+  return '<button class="libRow" data-person="'+p.id+'">'+safe(p.name)+'<small>'+safe([...p.eras,p.role].join(' · '))+' ↗</small></button>';
+}
+function eventCard(record){
+  return '<section class="libCard"><b>'+westYear(record.year)+'</b>'+record.entries.map(bookLink).join('')+
+    record.topics.map(t=>'<a href="'+t.url+'">'+safe(t.title)+' →</a>').join('　')+'</section>';
+}
+const libState={q:'',tab:'全部',limit:30};
+function placeCards(items,year){
+  const cards=new Map();
+  for(const p of items){
+    if(!cards.has(p.id))cards.set(p.id,[]);
+    cards.get(p.id).push(p);
+  }
+  return [...cards.values()].map(list=>{
+    const p=list[0],line=placeGroups.find(g=>g.id===p.lineage);
+    const start=Math.max(...list.map(p=>p.start)),end=Math.min(...list.map(p=>p.end));
+    const links=list.map(r=>{
+      const href=year!=null&&year<=r.start&&year>=r.end?r.href.replace(/year=[^&]+/,'year='+yearParam(year)):r.href;
+      return '<a href="'+href+'">'+safe(r.title)+' ↗</a>';
+    });
+    return '<section class="libCard"><b>'+safe(p.name)+' · 今'+safe(p.modern)+'</b>　'+(p.volume==='journeys'?'专题站点':westRange({start,end}))+
+      '<br><small>'+safe([line?.label,...p.terms.slice(2)].filter(Boolean).join(' · '))+'</small><div class="placeBooks">'+links.join(' ')+'</div></section>';
+  });
+}
+function libraryResults(db){
+  const q=libState.q.trim().toLowerCase(),year=q?parseYear(q):null,match=s=>String(s||'').toLowerCase().includes(q);
+  const persons=db.names.filter(p=>[p.name,...p.aliases,p.role].some(match));
+  const related=new Set(persons.flatMap(p=>p.topics));
+  const eventIds=new Set(persons.flatMap(p=>p.events));
+  const sections={
+    人物:persons.map(personButton),
+    史事:Object.values(db.events).filter(e=>eventIds.has(e.id)||e.year===year||e.entries.some(r=>match(r.title)||match(r.place))).map(eventCard),
+    专题:db.topics.filter(t=>related.has(t.id)||t.years.includes(year)||[t.title,t.id,t.tag,...t.categories,...t.terms].some(match))
+      .map(t=>'<a class="libRow" href="'+topicHref(t.id)+'">'+safe(t.title)+'<small>'+safe(t.categories[0])+' →</small></a>'),
+    地名:[]
+  };
+  const direct=placeIndex.filter(p=>p.terms.some(match)||p.start>=year&&year>=p.end&&year!==null);
+  const relatedNames=new Set(direct.map(p=>p.lineage).filter(Boolean));
+  for(const g of placeGroups)if(match(g.label))relatedNames.add(g.id);
+  const locations=[...direct,...placeIndex.filter(p=>relatedNames.has(p.lineage)&&!direct.includes(p))];
+  sections.地名=placeCards(locations,year);
+  const all=libState.tab==='全部';
+  $('libTabs').innerHTML=['全部',...Object.keys(sections)].map(k=>'<button data-tab="'+k+'" aria-pressed="'+(k===libState.tab)+'">'+k+(all||!sections[k]?'':' '+sections[k].length)+'</button>').join('');
+  $('libList').innerHTML=Object.entries(sections).filter(([k,rows])=>(all||k===libState.tab)&&rows.length)
+    .map(([k,rows])=>'<h3>'+k+' · '+rows.length+'</h3>'+rows.slice(0,all?4:libState.limit).join('')+
+      (rows.length>(all?4:libState.limit)?'<button class="libMore" data-more="'+k+'">查看更多'+k+' →</button>':'')).join('')||'<p>没有匹配的资料。可以换一个名称或年份。</p>';
+}
+let libraryView=0;
+async function openLibrary(query=libState.q,tab='全部'){
+  const view=++libraryView;
+  Object.assign(libState,{q:query,tab,limit:30});
+  dialog('历史资料库','<input id="libQuery" type="search" placeholder="试试孔明、赤壁之战、武昌或1912年" aria-label="查询历史资料"><div id="libTabs"></div><div id="libList">正在读取索引…</div>');
+  const input=$('libQuery');
+  input.value=query;input.focus();
+  try{
+    const db=await loadPack('library');
+    if(view!==libraryView||!input.isConnected)return;
+    const update=()=>{libState.q=input.value;libraryResults(db);modal.scrollTop=0};
+    input.oninput=()=>{libState.limit=30;update()};
+    $('libTabs').onclick=e=>{if(e.target.dataset.tab){libState.tab=e.target.dataset.tab;libState.limit=30;update()}};
+    $('libList').onclick=e=>{
+      const k=e.target.dataset.more;
+      if(k){libState.limit=libState.tab===k?libState.limit+30:30;libState.tab=k;libraryResults(db)}
+    };
+    update();
+  }catch(err){if(input.isConnected)$('libList').textContent=err.message}
+}
+async function showPerson(id){
+  const view=++libraryView;
+  dialog('人物资料','<div id="libProfile">正在读取人物资料…</div>');
+  const el=$('libProfile');
+  try{
+    const db=await loadPack('library'),item=db.names.find(p=>p.id===id);
+    if(!item)throw Error('人物编号未收录');
+    const pack=await loadPack('people-'+item.book);
+    if(view!==libraryView||!el.isConnected)return;
+    const p=pack.people[id];
+    $('heading').textContent=p.name;
+    const refs=r=>r.sources.map(k=>{
+      const s=pack.sources[k];return '<a href="'+safe(s.url)+'" target="_blank" rel="noopener">'+safe(s.title)+' ↗</a>';
+    }).join('　');
+    const section=(heading,rows)=>rows.length?'<h3>'+heading+'</h3>'+rows.join(''):'';
+    el.innerHTML='<button data-lib-back class="libMore">← 返回资料库</button><a class="profileLink" href="west.html#person='+id+'">人物链接 ↗</a>'+
+      (p.aliases.length?'<p>'+safe(p.aliases.join(' · '))+'</p>':'')+
+      p.records.map((r,i)=>'<details '+(i?'':'open')+'><summary>'+db.titles[r.book]+' · '+safe(r.role)+'</summary><p>'+safe(r.summary.replace(/^[^。]*人物ID（[^）]+）。/,'').replaceAll('；','。'))+'</p><small>'+refs(r)+'</small></details>').join('')+
+      section('相关专题',p.topics.map(t=>'<a class="libRow" href="'+topicHref(t.id,t.step)+'">'+safe(t.title)+'<small>第 '+t.step+' 站 →</small></a>'))+
+      section('相关史事',p.events.map(id=>eventCard(db.events[id])))+
+      section('履历与年表线索',p.activities.map(a=>'<section class="libCard"><b>'+(a.year==null?'':(a.approx?'约':'')+westYear(a.year)+' · ')+safe(a.label)+'</b><p>'+safe(a.text)+'</p>'+
+        (a.reference?'<small>年表 · '+westYear(a.reference.year)+' · '+safe(a.reference.title)+'</small><br>':'')+
+        (a.eventId?db.events[a.eventId].entries.map(bookLink).join(''):'')+'<small>'+refs(a)+'</small></section>'));
+  }catch(err){if(el.isConnected)el.textContent=err.message}
+}
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if(!button){
+    const link=e.target.closest('#libList a,#libProfile a,#quickLibrary a');
+    if(link&&!link.target&&!e.ctrlKey&&!e.metaKey){
+      if(link.matches('.profileLink')&&link.href===location.href)e.preventDefault();
+      else modal.close();
+    }
+    return;
+  }
+  if(button.hasAttribute('data-library'))openLibrary($('search')?.value||$('query')?.value||'');
+  if(button.hasAttribute('data-lib-back'))openLibrary(libState.q,libState.tab);
+  if(button.dataset.person){
+    if($('search')||$('query'))Object.assign(libState,{q:$('search')?.value||$('query')?.value||'',tab:'全部'});
+    showPerson(button.dataset.person);
+  }
+});
+
+const modal=$('modal');
+function dialog(title,html){
+  $('heading').textContent=title;$('content').innerHTML=html;
+  modal.showModal();modal.scrollTop=0;
+}
+$('close').onclick=()=>modal.close();
+modal.onclick=e=>{
+  if(e.target!==modal)return;
+  const r=modal.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+};
+$('find').onclick=()=>{
+  dialog(atlas.timeline?'查找年份与地名':'查找地名','<input type="search" id="search" aria-label="搜索地名、君主或史事" placeholder="古今地名、君主或史事">'+libraryEntry()+'<div id="results"></div>');
+  if(atlas.journeys)return searchJourneys();
+  if(atlas.timeline)$('search').placeholder='输入前121年、公元25年、古今地名或史事';
+  const waters=landscape.wetlands.map(([name,x,y])=>({name,water:[x,y]}));
+  const register=(atlas.register||[]).slice().sort((a,b)=>Number(b.start>=period.year&&period.year>=b.end)-Number(a.start>=period.year&&period.year>=a.end));
+  const items=[...register,...atlas.events,...places.values(),...waters,...cities];
+  function results(){
+    const query=$('search').value.trim();
+    quickLookup($('search'));
+    const jump=yearOptions(query);
+    $('results').innerHTML=jump+items.map((p,i)=>{
+      if(p.aliases){
+        if(!query||![p.name,...p.aliases,p.modern,p.now].some(t=>t.includes(query)))return '';
+        return '<button data-i="'+i+'">◇ '+p.name+'<small>'+p.modern+' · '+westRange(p)+'</small></button>';
+      }
+      if(p.water)return query&&p.name.includes(query)?'<button data-i="'+i+'">'+p.name+'<small>古湖泽</small></button>':'';
+      if(p.tier){
+        if(!query||!(p.tier===3?p.name:p.name+'市').includes(query)&&!p.province.includes(query))return '';
+        return '<button data-i="'+i+'"><i class="modernKey"></i>'+p.name+'<small>现代 · '+p.province+'</small></button>';
+      }
+      const name=p.key?p.title:p.name===p.city?p.name+'国':p.name+' · '+p.city;
+      const terms=p.key?[p.title,p.short,p.place,p.now,...(atlas.timeline?[westYear(p.year)]:[])]:[p.name+'国',p.city,p.king,p.now];
+      if(atlas.timeline&&!p.key)terms.push(...westSearchTerms(p.id));
+      if(!atlas.timeline&&p.id==='jin')terms.push('重耳');
+      if(!terms.some(t=>t?.includes(query)))return '';
+      return '<button data-i="'+i+'">'+(p.key?'<i class="pinKey"></i>':dot(p))+name+'<small>'+(p.key?(atlas.timeline?westYear(p.year)+' · ':'')+p.place:p.now)+'</small></button>';
+    }).join('')+crossPlaces(query)||'<p>暂未收录。年份范围为约前1046年至'+westYear(volumes.at(-1).last)+'。</p>';
+  }
+  $('search').oninput=results;
+  $('search').onkeydown=e=>{
+    if(e.key==='Enter'&&!e.isComposing)$('results').querySelector('button')?.click();
+  };
+  $('results').onclick=e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    if(b.dataset.year){modal.close();jumpYear(b);return}
+    if(b.dataset.href){location.href=b.dataset.href;return}
+    const chosen=items[b.dataset.i];
+    if(chosen.aliases){
+      modal.close();
+      showYear(clamp(period.year,chosen.end,chosen.start),null,chosen.id,{focus:true});
+    }else if(chosen.water){
+      modal.close();layers.wetlands=true;
+      if(mode==='modern')setMode('compare');
+      view.set(...project(chosen.water),1.1);redraw();
+    }else if(chosen.tier){modal.close();locateCity(chosen)}else if(atlas.timeline)westFound(chosen,$('search').value.trim());else select(chosen);
+  };
+  results();$('search').focus();
+};
+$('layers').onclick=()=>{
+  const names={coasts:'古岸带与海陆变化',wetlands:'古湖泊与沼泽',modernWater:'现代主要河流与湖泊',borders:'现代省级区划',modernCities:'现代城市和县区',areas:'诸侯活动中心',nations:'国名',cities:'都邑与区域标记',sites:'史事地点',streams:'古水系示意',land:'山名与其他地名',relief:'地形晕渲'};
+  if(atlas.timeline){names.areas=atlas.west?'封国与王畿':'主要势力范围';names.coasts='古岸带参照';names.wetlands='古湖泽参照'}
+  if(atlas.journeys)names.sites='专题站点与连线';
+  if(layers.modernBase)Object.assign(names,{streams:'先秦河道参照',coasts:'先秦岸带参照',wetlands:'先秦湖泽参照'});
+  const modernKey=key=>['borders','modernCities'].includes(key)||(key==='modernWater'&&!layers.modernBase);
+  const shared=key=>key==='relief'||(key==='modernWater'&&layers.modernBase);
+  const visible=key=>layers[key]&&(atlas.journeys&&key==='sites'||(modernKey(key)?mode!=='ancient':shared(key)||mode!=='modern'));
+  dialog('图层',Object.entries(names).map(([key,title])=>
+    '<label><input type="checkbox" value="'+key+'" '+(visible(key)?'checked':'')+'>'+title+'</label>'
+  ).join('')+'<p>放大可见更多地名，中原部分地区标到县区。选择史事时会自动显示对应地点。</p>');
+  for(const el of $('content').querySelectorAll('input'))el.onchange=()=>{
+    layers[el.value]=el.checked;
+    if(el.checked&&modernKey(el.value)&&mode==='ancient'){
+      for(const key of Object.keys(names))if(modernKey(key))layers[key]=key===el.value;
+      mode='compare';
+    }
+    if(el.checked&&!(atlas.journeys&&el.value==='sites')&&!modernKey(el.value)&&!shared(el.value)&&mode==='modern'){
+      mode='compare';
+      for(const input of $('content').querySelectorAll('input'))input.checked=visible(input.value);
+    }
+    refresh();
+  };
+};
+
+// Each entry opens the corresponding view without moving away from this time volume.
+const relations={王畿:'#ad3822',同姓:'#326c80',异姓:'#a37324',先代之后:'#6b5289',附庸:'#71782f',区域参照:'#76736a'};
+function fiefAt(id){
+  if(id==='qin'&&period.year===770)return ['异姓','嬴姓 · 秦襄公','护送平王东迁后，秦由附庸列为诸侯。'];
+  return atlas.fiefs[id];
+}
+function colorFiefs(){
+  if(!atlas.west)return;
+  for(const [id,p] of places){
+    const tone=layers.fiefs?relations[fiefAt(id)[0]]:p.color;
+    areaPaths.get(id)?.setAttribute('fill',tone);
+    nationLabels.get(id).style.setProperty('--tone','color-mix(in srgb,'+tone+' 74%, #111 26%)');
+  }
+  $('fiefKey').hidden=!layers.fiefs||mode==='modern';
+}
+function distribution(){
+  const rows=Object.keys(relations).map(type=>{
+    const items=[...period.active.values()].filter(p=>fiefAt(p.id)[0]===type);
+    return items.length?'<h3 style="color:'+relations[type]+'">'+type+'</h3>'+items.map(p=>
+      '<button data-state="'+p.id+'"><b>'+p.name+' · '+p.city+'</b><small>'+fiefAt(p.id)[1]+'</small></button>').join(''):'';
+  });
+  return '<p>按本年已经出现的封国分组。点选可查看受封者与地望。</p><label><input id="groupColors" type="checkbox" '+(layers.fiefs?'checked':'')+'>在地图上按分封关系着色</label>'+rows.join('');
+}
+function transfers(){
+  const entries=[];
+  for(const area of atlas.areas)area.owners.forEach(([year,id],i)=>{
+    const from=area.owners[i-1]?.[1];
+    if(!from||year>atlas.start||year<atlas.last||id==='-'||from==='-')return;
+    entries.push([year,area.name+'　'+polityName(from,year+1)+' → '+polityName(id,year),area.name]);
+  });
+  for(const v of atlas.variants){
+    const before=atlas.variants.find(p=>p.state===v.state&&p.end===v.start+1)||originById.get(v.state);
+    if(!before||before.city===v.city||v.start>=atlas.start||!westPeriod(atlas,v.start+1).active.has(v.state))continue;
+    entries.push([v.start,polityName(v.state,v.start)+'　中心移至'+v.city,'',v.state]);
+  }
+  return '<p>查看主要都邑与势力范围的变化。部分年份是分期示意，色块仅表示这一带的主要势力。点击一行定位。</p>'+
+    entries.sort(([a],[b])=>b-a).map(([year,title,land,seat])=>'<button data-date="'+year+'" data-land="'+land+'" data-seat="'+(seat||'')+'"><b>'+title+'</b><small>'+westYear(year)+'</small></button>').join('');
+}
+$('directory').insertAdjacentHTML('beforebegin','<button id="territory">'+(atlas.west?'分封关系':'版图变迁')+'</button>');
+if(atlas.west){
+  $('map').insertAdjacentHTML('beforeend','<div id="fiefKey" hidden>'+Object.entries(relations).map(([name,color])=>'<span><i class="dot" style="--tone:'+color+'"></i>'+name+'</span>').join('')+'</div>');
+}
+$('territory').onclick=()=>{
+  dialog(atlas.west?westYear(period.year)+' · 分封关系':'版图变迁','<div class="ledger">'+(atlas.west?distribution():transfers())+'</div>');
+  if(atlas.west)$('groupColors').onchange=e=>{
+    layers.fiefs=e.target.checked;
+    if(layers.fiefs){layers.areas=layers.nations=true;if(mode==='modern')mode='compare'}
+    refresh();renderWest();
+  };
+  $('content').querySelector('.ledger').onclick=e=>{
+    const btn=e.target.closest('button');
+    if(!btn)return;
+    modal.close();
+    if(btn.dataset.state)select(period.active.get(btn.dataset.state));
+    else {
+      const {date,land,seat}=btn.dataset;
+      showYear(+date,null,seat,{home:true,focus:!!seat});
+      if(land)locateLand(land);
+    }
+  };
+};
+
+function locateLand(name){
+  const area=atlas.areas.find(r=>r.name===name);
+  if(!area)return;
+  const center=[0,1].map(i=>area.points.reduce((sum,p)=>sum+p[i],0)/area.points.length);
+  layers.areas=true;
+  if(mode==='modern')mode='compare';
+  view.set(...project(center),.68);
+  $('landFocus').setAttribute('d',curve(area.points,true));
+  $('status').textContent=name+' · '+westYear(period.year);
+  clearTimeout(locateLand.timer);
+  locateLand.timer=setTimeout(()=>$('status').textContent='',2000);
+  refresh();
+}
+$('areas').insertAdjacentHTML('beforeend','<path id="landFocus" fill="#ffdb7f" fill-opacity=".28" stroke="#9b4923" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="5 5"/>');
+
+function landList(lands,year){
+  if(!atlas.dataset)return '<div class="change">图中据点　'+lands.map(a=>a.name).join('、')+'</div>';
+  return '<details class="change"><summary>图中活动区域 · '+lands.length+' 处</summary>'+
+    '<p class="geography">右侧年份是本图开始采用这一归属的时间，部分为分期取年。</p>'+
+    lands.map(a=>{
+      const [from]=a.owners.findLast(([y])=>y>=year);
+      return '<button class="landLink areaDate" data-land="'+a.name+'">'+a.name+' ↗<small>'+westYear(from)+'起</small></button>';
+    }).join('')+'</details>';
+}
+
+const main=document.querySelector('main');
+const dot=p=>'<i class="dot" style="--tone:'+(layers.fiefs?relations[fiefAt(p.id)[0]]:p.color)+'"></i>';
+const link=(url,label)=>'<a href="'+url+'" target="_blank" rel="noopener">'+label+' ↗</a>';
+const indexOfYear=y=>atlas.start-y;
+const span=atlas.start-atlas.last;
+const sections=atlas.phases||atlas.royals;
+const directoryLabel=atlas.west?'王世':'时期';
+const polityName=(id,year=period.year)=>atlas.variants.find(v=>v.state===id&&v.start>=year&&v.end<=year)?.name||originById.get(id)?.name||id;
+function viableYear(id,year){
+  const s=atlas.states.find(p=>p.id===id);
+  const initial=Math.min(atlas.start,s.start);
+  const y=Math.max(atlas.last,(s.fall??atlas.last-1)+1,Math.min(initial,year));
+  const gap=s.interruptions?.find(g=>g.start>=y&&g.end<=y);
+  return gap?gap.start+1:y;
+}
+const percent=y=>100*indexOfYear(y)/span+'%';
+let period,clock=null;
+const originById=new Map(atlas.places.map(p=>[p.id,p]));
+const marks=atlas.sites.map(site=>{
+  addLabel('landmark',site.slice(1,3),site[0]);
+  const label=labels.at(-1);
+  if(site[5]){
+    label.major=site[6];
+    label.siteId=site[5];
+    label.el.onclick=()=>showYear(period.year,chapter?.key,label.siteId,{focus:true});
+  }
+  return {site,label};
+});
+
+function updateMap(){
+  $('landFocus').removeAttribute('d');
+  applyPeriod(period,originById);
+  for(const {site,label} of marks)label.inactive=!period.sites.includes(site);
+  // The highlight is an association between places, not a reconstructed route.
+  const capital=places.get('zhou');
+  const pins=!atlas.west?[]:chapter?.key==='e9'?[[108.76,34.18],chapter.xy]:[capital.xy,chapter?.xy];
+  const arc=$('association');
+  if(pins[1]&&Math.hypot(pins[0][0]-pins[1][0],pins[0][1]-pins[1][1])>1.2&&!place){
+    const [a,b]=pins.map(project);
+    arc.setAttribute('d','M'+a+' Q'+[(a[0]+b[0])/2,(a[1]+b[1])/2-125]+' '+b);
+  }else arc.setAttribute('d','');
+}
+$('streams').insertAdjacentHTML('beforebegin','<g id="westPins"><path id="association" stroke="#995138" stroke-dasharray="7 6" stroke-width="2.6" fill="none" vector-effect="non-scaling-stroke"/></g>');
+
+function nearby(direction){
+  const i=atlas.events.indexOf(chapter);
+  if(i>=0)return atlas.events[i+direction];
+  return direction>0?atlas.events.find(e=>e.year<period.year):atlas.events.findLast(e=>e.year>period.year);
+}
+function stop(){
+  clearInterval(clock);clock=null;
+  $('play').setAttribute('aria-label','播放史事');$('play').title='播放史事';
+  $('play').querySelector('path').setAttribute('d','M7 4L20 12L7 20Z');
+}
+function showYear(year,key,id,options={}){
+  if(!options.play)stop();
+  if(period?.year!==year)$('status').textContent='';
+  period=westPeriod(atlas,year);
+  chapter=period.events.find(e=>e.key===key)||period.events[0]||null;
+  const historic=atlas.register?.find(g=>g.id===id&&year<=g.start&&year>=g.end);
+  place=period.active.get(id)||(historic?historicalPlace(historic):null);
+  targetCity=null;
+  updateMap();
+  if(historic)layers.cities=true;
+  if(place&&!layers.nations&&!layers.cities)layers.nations=true;
+  if(chapter&&options.home)layers.sites=true;
+  if(mode==='modern'&&(place||options.home||options.play))mode='compare';
+  if(place&&(options.focus||options.replace))focusOn(place);
+  else if(options.home)view.home();
+  else if(chapter&&view.frame.preset!=='national'){
+    const {w,h,z,left,top}=view.frame;
+    const [cx,cy]=project(chapter.xy);
+    if(cx*z+left<60||cx*z+left>w-70||cy*z+top<86||cy*z+top>h-88)view.home();
+  }
+  if(chapter&&!place&&view.frame.preset==='home'){
+    const f=view.frame,[cx,cy]=project(chapter.xy);
+    const x=cx*f.z+f.left,y=cy*f.z+f.top;
+    if(x<58||x>f.w-90||y<105||y>f.h-118)view.set(cx,cy,f.z);
+  }
+  const kings=period.kings.map(r=>r.name).join('、');
+  $('year').value=indexOfYear(year);
+  $('year').setAttribute('aria-valuetext',westYear(year)+' '+kings);
+  $('track').style.setProperty('--pos',percent(year));
+  $('yearReadout').textContent=westYear(year);
+  $('date').querySelector('strong').textContent=(chapter?.original?.approx&&year<=841?'约':'')+westYear(year);
+  $('date').querySelector('span').textContent=kings;
+  $('date').querySelector('span').title=kings;
+  $('previous').disabled=!nearby(-1);$('next').disabled=!nearby(1);
+  for(const btn of $('reigns').children){
+    const section=sections[+btn.dataset.index];
+    const active=year<=section.start&&year>=section.end;
+    btn.classList.toggle('current',active);
+    btn.setAttribute('aria-current',String(active));
+  }
+  renderWest();refresh();
+  const hash='#year='+yearParam(year)+(chapter?'&event='+chapter.key:'')+(place?'&place='+place.id:'');
+  if(!options.fromHash&&hash!==location.hash)history[options.replace?'replaceState':'pushState'](null,'',hash);
+}
+function select(item){
+  modal.close();
+  if(item.key)showYear(item.year,item.key,null,{home:true});
+  else showYear(period.year,chapter?.key,item.id,{focus:true});
+}
+function readWest(){
+  const q=new URLSearchParams(location.hash.slice(1));
+  const y=parseYear(q.get('year'),'BCE');
+  const year=Number.isInteger(y)&&y<=atlas.start&&y>=atlas.last?y:atlas.start;
+  showYear(year,q.get('event'),q.get('place'),{fromHash:true,focus:true,home:true});
+  if(q.has('person'))showPerson(q.get('person'));
+  else if(q.has('library'))openLibrary(q.get('library'));
+  else if(modal.open)modal.close();
+}
+window.addEventListener('hashchange',readWest);
+function westSearchTerms(id){
+  const p=originById.get(id);
+  return [p.name,p.city,...(atlas.fiefs?.[id]||[]),id==='jin'?'晋国':null,...atlas.variants.filter(c=>c.state===id).flatMap(c=>[c.city,c.name]),
+    ...atlas.rulers.filter(r=>r.stateId===id).map(r=>r.name)];
+}
+function westFound(item,query){
+  modal.close();
+  if(item.key)return select(item);
+  const ruler=query&&atlas.rulers.find(r=>r.stateId===item.id&&r.name===query);
+  const variant=query&&atlas.variants.find(r=>r.state===item.id&&(r.city===query||r.name===query));
+  const start=atlas.states.find(s=>s.id===item.id).start;
+  const target=ruler?.start??(item.name===query&&period.active.has(item.id)?period.year:variant?.start)??((query===originById.get(item.id).city&&query!==item.city)?start:Math.min(period.year,start));
+  const year=viableYear(item.id,target);
+  showYear(year,year===period.year?chapter?.key:null,item.id,{focus:true});
+}
+function yearLinks(items){
+  return items.map(e=>'<button data-key="'+e.key+'"'+(e===chapter&&!place?' aria-current="true"':'')+'>'+e.title+'</button>').join('');
+}
+function renderWest(){
+  const {year,kings,events,active}=period;
+  const item=place||chapter;
+  const label=place?.historical?place.name:place?place.name+(place.name===place.city?'地':' · '+place.city):chapter?.title||period.phase?.name||kings.map(k=>k.name).join('、');
+  const phase=period.phase?atlas.title+(item?' · '+period.phase.name:''):year===770?'东周开端':year>=977?'西周早期':year>=878?'西周中期':'西周晚期';
+  const caption=place?.historical?'历史地名':place?(place.king||'地望'):chapter?.tag||(period.phase?'列国形势':'王世');
+  const terms=kings.map(k=>k.name+'　'+westRange(k)).join('<br>');
+  const compare=item?'<button class="loc" id="locate">'+item.now+'　<em>定位</em></button>'+
+    '<button id="pair"><i class="'+(place?'point':'pinKey')+'"></i>'+(place?.city||chapter.place)+'<span></span><i class="modernKey"></i>'+pairedCity().name+'<em>对照位置 ↗</em></button>':'';
+  const body=place?[place.info]:chapter?chapter.paragraphs:period.phase?[period.phase.note]:kings.map(k=>atlas.notes[atlas.royals.findIndex(r=>r.id===k.id)]);
+  const chips=(chapter&&!place?chapter.ids:[...active.keys()]).map(id=>{
+    const p=active.get(id);
+    if(!p)return '<button class="past" data-place="'+id+'">'+polityName(id,viableYear(id,year))+' · 旧地</button>';
+    return '<button data-place="'+id+'">'+dot(p)+p.name+'</button>';
+  }).join('');
+  const sourceIds = place?.source?[place.source]:chapter?.sourceIds||chapter?.original?.sourceIds||[];
+  const areaSources=(place?.lands||[]).flatMap(a=>a.sources||[]);
+  const evidence=atlas.sources.filter(s=>sourceIds.includes(s.id)||areaSources.includes(s.id));
+
+  const citation=place?place.basis:atlas.dataset?(chapter?chapter.how:'君主纪年据《中国朝代时间线》，同年交替者并列。'):chapter?.original&&!atlas.west?(chapter.original.approx?'原时间线将该史事标为约年。':'')+'据《中国朝代时间线》所列文献，点下方链接可对读。':chapter?(chapter.original?'':'地图补入。')+chapter.how:'王世起讫沿用《中国朝代时间线》。本页展示在位期间的概况。';
+  const more=place&&!place.source?'':evidence.filter(s=>s.url?.startsWith('https://')).map(s=>link(s.url,s.title)).join('');
+  const anchor=place&&(place.historical||atlas.dataset&&!atlas.rulers.some(r=>r.stateId===place.id))?'':place?(['xing','ying','shen','ba','shu','zhongshan'].includes(place.id)?'':'country:'+place.id):chapter?.original?'event:'+chapter.key:'';
+  const base='https://chrunge.github.io/Chinese-Dynasty-Timeline/';
+  const url=base+(atlas.dataset?atlas.dataset+'.html#v=2&time=bce-axis&dataset='+atlas.dataset+'&year=':'#v=1&year=')+year+(anchor?'&item='+encodeURIComponent(anchor):'');
+  const next=nearby(1);
+  const successor=volumes[volumes.findIndex(v=>v.volume===atlas.volume)+1];
+  const onward=successor&&Math.min(successor.start,year-1);
+  const after=successor?'<a class="follow" href="'+successor.volume+'.html#year='+yearParam(onward)+'">接着看'+successor.title+' · '+westYear(onward)+' →</a>':'<button class="follow" data-start="'+atlas.start+'">回到'+atlas.title+'之初 ↺</button>';
+  const fief=place&&atlas.west&&fiefAt(place.id);
+  const transfer=period.changes.map(c=>'<button class="landLink" data-land="'+c.name+'">'+c.name+'　'+polityName(c.prior,year+1)+' → '+polityName(c.id)+'　↗</button>');
+  const detail=fief?'<div class="change"><b>'+fief[0]+' · '+fief[1]+'</b><br>'+fief[2]+'</div>':
+    place&&place.lands?.length&&!atlas.west?landList(place.lands,year):
+    !place&&transfer.length?'<div class="change"><b>本年图示变化</b><br>'+transfer.join('<br>')+'</div>':'';
+  $('story').innerHTML=(place?'<button data-return class="back">← 回到'+(chapter?.title||'本年')+'</button>':'')+
+    '<div class="rubric">'+phase+' · '+caption+(!place&&chapter?.date?' · '+chapter.date.label:'')+'</div><h1>'+label+'</h1>'+compare+
+    (events.length>1&&!place?'<div class="chips dual">'+yearLinks(events)+'</div>':'')+
+    body.map(t=>'<p>'+t+'</p>').join('')+
+    (!place&&chapter?personChips(chapter.people)+(chapter.parallels||[]).map(r=>'<a class="crossRef" href="'+r.url+'">对读'+volumes.find(v=>v.volume===r.volume).title+'卷 · '+safe(r.title)+' →</a>').join(''):'')+
+    (place?.events?.length?'<div class="chips">'+place.events.map(e=>'<button data-key="'+e.key+'">'+westYear(e.year)+' · '+e.title+'</button>').join('')+'</div>':'')+
+    (!atlas.west&&!atlas.dataset&&!place&&chapter?.original?'<p class="geography">'+chapter.how+'</p>':'')+detail+
+    (!place&&chapter?(atlas.routeLinks?.[chapter.key]||[]).map(r=>'<a class="feature" href="'+r.url+'">历史专题 · '+r.title+' →</a>').join(''):'')+
+    (!place&&chapter?.key==='e25'?'<a class="feature" href="index.html">展开城濮四幕与山河变迁 →</a>':'')+
+    '<div class="kingNote">'+terms+(year===922?'<br>两段纪年在这一年相接。':year===441?'<br>同年相继在位。':year<256&&!atlas.dataset?'<br>周王室已结束，此处列秦君纪年。':'')+'</div>'+
+    '<h3>'+(atlas.dataset?(chapter&&!place?'相关政权与势力':'本年政权与区域'):chapter&&!place?'相关列国':'本年列国与区域')+'</h3><div class="chips">'+chips+'</div>'+
+    '<details><summary>纪年与地望</summary><p>'+citation+'</p><div class="references">'+more+'</div></details>'+
+    '<div class="actions">'+link(url,'中国朝代时间线')+'<button id="copy">复制此页链接</button></div>'+
+    (next?'<button class="follow" data-key="'+next.key+'">'+(next.year===year?'同年':westYear(next.year))+'　'+next.title+' →</button>':after);
+  $('reader').scrollTop=0;
+  document.title=label+' · '+westYear(year)+' | 山河纪年';
+}
+
+function openEvent(key){select(atlas.events.find(e=>e.key===key))}
+$('story').onclick=async e=>{
+  const btn=e.target.closest('button');if(!btn)return;stop();
+  if(btn.hasAttribute('data-return'))showYear(period.year,chapter?.key,null,{home:true});
+  if(btn.dataset.key)openEvent(btn.dataset.key);
+  if(btn.dataset.land)locateLand(btn.dataset.land);
+  if(btn.dataset.start)showYear(+btn.dataset.start,null,null,{home:true});
+  if(btn.dataset.place){
+    const id=btn.dataset.place;
+    if(period.active.has(id))select(places.get(id));
+    else showYear(viableYear(id,period.year),null,id,{focus:true});
+  }
+  if(btn.id==='pair')comparePair();
+  if(btn.id==='locate'){if(mode==='modern')setMode('compare');focusOn(place||chapter,true)}
+  if(btn.id==='copy'){
+    try{
+      await navigator.clipboard.writeText(location.href);
+      $('status').textContent=location.protocol==='file:'?'已复制本机链接':'已复制链接';
+      setTimeout(()=>$('status').textContent='',2300);
+    }catch{window.prompt('复制此页链接',location.href)}
+  }
+};
+$('year').max=span;
+$('year').oninput=()=>showYear(atlas.start-Number($('year').value),null,place?.id,{replace:true});
+for(const year of atlas.scale){
+  const b=document.createElement('button');
+  b.textContent=yearLabel(year);b.style.left=percent(year);
+  b.onclick=()=>showYear(year);
+  $('scaleYears').append(b);
+}
+for(const year of new Set(atlas.events.map(e=>e.year))){
+  const tick=document.createElement('i');tick.style.left=percent(year);tick.title=westYear(year);$('ticks').append(tick);
+}
+for(const [i,r] of sections.entries()){
+  const btn=document.createElement('button');
+  btn.textContent=r.name.replace(/^周/,'').replace('行政','');
+  btn.dataset.index=i;
+  btn.title=r.name+' · '+westRange(r);
+  btn.setAttribute('aria-label',btn.title);
+  btn.onclick=()=>showYear(r.start);
+  $('reigns').append(btn);
+}
+$('previous').onclick=()=>select(nearby(-1));
+$('next').onclick=()=>select(nearby(1));
+$('play').onclick=()=>{
+  if(clock)return stop();
+  if(!nearby(1))showYear(atlas.start,null,null,{home:true});
+  else if(place||view.frame.preset!=='home')showYear(period.year,chapter?.key,null,{home:true});
+  if(mode==='modern')setMode('compare');
+  $('play').setAttribute('aria-label','暂停播放');$('play').title='暂停播放';
+  $('play').querySelector('path').setAttribute('d','M6 4h4v16H6zM14 4h4v16h-4z');
+  clock=setInterval(()=>{
+    const e=nearby(1);
+    if(!e)return stop();
+    showYear(e.year,e.key,null,{play:true,replace:true,home:true});
+    if(!nearby(1))stop();
+  },4600);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+for(const el of [map,document.querySelector('header'),$('reader')]){
+  el.addEventListener('pointerdown',stop);
+  el.addEventListener('keydown',stop);
+}
+map.addEventListener('wheel',stop);
+$('directory').onclick=()=>{
+  dialog(directoryLabel+'与史事','<div class="shelf">'+
+    '<div><h3>'+directoryLabel+'</h3>'+sections.map(r=>'<button data-start="'+r.start+'">'+r.name+'<small>'+westYear(r.start)+'</small></button>').join('')+
+    '</div><div><h3>史事</h3>'+atlas.events.map(e=>'<button data-key="'+e.key+'">'+e.title+'<small>'+westYear(e.year)+'</small></button>').join('')+'</div></div>');
+  $('content').querySelector('.shelf').onclick=e=>{
+    const btn=e.target.closest('button');if(!btn)return;
+    modal.close();if(btn.dataset.key)openEvent(btn.dataset.key);else showYear(+btn.dataset.start,null,null,{home:true});
+  };
+};
+$('sources').onclick=()=>dialog('读图与史源',
+  (atlas.reading?atlas.reading:atlas.west?'<h3>西周 · 约前1046年至前771年</h3><p>拖动下方时间线逐年查看，选中滑块后按左右键逐年移动。两侧箭头切换史事，播放键依次展示18个节点。西周止于前771年，末尾附前770年平王东迁，接入东周。</p>'+
+  '<h3>纪年与取舍</h3><p>王世、列国起点与10项史事来自'+link('https://chrunge.github.io/Chinese-Dynasty-Timeline/#v=1&year=1046','中国朝代时间线')+'。前841年以前沿用断代工程一系的约年。前922年同时列出穆王与共王，前841年至前828年为共和行政。伯禽就鲁、营洛、熊绎封楚、昭王南征、齐都临淄等为地图补入的节点。邢、应以成康之际为起点，南申取宣王时，均示意时期。崤函、汾水下游和西垂等色块按阶段表示经营方向。</p>'+
+  '<p>封国出现时间随原轨道起点。吴、越是区域参照。唐与晋在图上按早期世系和晋靖侯纪年分段。图上保留西周旧郑地，东周后续迁徙另述。</p>':
+  '<h3>'+atlas.title+' · 前'+atlas.start+'年至前'+atlas.last+'年</h3><p>可以逐年拖动，点上排分期跳至一段历史的开头。播放键按顺序展示'+atlas.events.length+'项史事。「版图变迁」可查主要都邑迁移和地区易手。</p>'+
+  '<h3>怎样读版图</h3><p>按当年变化后的格局着色，点击“旧地”可回看此前的国都。色块只画较有把握的活动区，留白处也可能有人居住或受诸侯控制。大致分期的年份包括郑人东迁、晋据汾水上游、齐在莒地和燕在辽东的发展。</p>'+
+  '<p>君主与史事沿用《中国朝代时间线》。春秋参照《春秋》《左传》，战国参照《史记·六国年表》及各国世家。晋从前453年起与三家并列，前376年后不再单绘。前256年周王室结束，此后以秦君纪年作参照，卫君在秦统一后仍存。</p>')+
+  '<h3>地理图例</h3><p>方框为都邑，虚线圆圈为区域，菱形标史事。'+(atlas.west?'赭色虚线连接王室中心与史事地点。':'')+'色块示意活动中心。'+(layers.modernBase?'默认以现代岸线与水系参照方位。图层中的先秦推绘可单独开启。':'海岸带、河流、湖泽共用春秋版的古地理推绘，只作方位参照，未随黄河历次改道逐年调整。')+'现代区划、海岸及地形据 DataV、Natural Earth 和 AWS Terrain Tiles / Mapzen 整理。</p>'+
+  '<p>'+(atlas.dataset?'':link('https://zh.wikisource.org/zh-hans/史記/卷004','《史记·周本纪》')+'　'+link('https://zh.wikisource.org/zh-hans/史記/卷014','《史记·十二诸侯年表》'))+'　'+link('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','地形数据署名')+'</p>'+
+  '<small>GMTED2010 and SRTM courtesy of the U.S. Geological Survey. ETOPO1 courtesy of NOAA.</small>');
+$('expand').onclick=()=>{
+  const open=main.classList.toggle('expanded');
+  $('expand').textContent=open?'收起 ↓':'展开 ↑';
+  $('expand').setAttribute('aria-expanded',open);
+};
+readWest();
+
+</script></body></html>

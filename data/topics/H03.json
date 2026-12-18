@@ -1,0 +1,110 @@
+{
+  "id": "H03",
+  "title": "汉献帝的三座都城",
+  "intro": "从洛阳向西到长安，再向东回到洛阳和许。献帝几度迁徙，汉廷与掌权者的驻地渐渐分开。",
+  "categories": [
+    "人物生平",
+    "国家兴亡",
+    "民族与迁徙"
+  ],
+  "people": [
+    "qh-person-liu-xie",
+    "qh-person-dong-zhuo",
+    "tk-person-cao-cao"
+  ],
+  "tracks": [
+    "汉廷迁徙"
+  ],
+  "steps": [
+    {
+      "volume": "qin-han",
+      "actor": "汉献帝",
+      "source": "dong",
+      "kind": "文献记载",
+      "year": -188,
+      "site": "qh-004",
+      "heading": "洛阳即位",
+      "story": "董卓入京后废少帝，立陈留王刘协。新帝年幼，洛阳城里的权力已经转到董卓手中。"
+    },
+    {
+      "volume": "qin-han",
+      "event": "dong-qh-100-ce190",
+      "actor": "董卓与献帝",
+      "source": "dong",
+      "kind": "文献记载",
+      "year": -189,
+      "site": "qh-100",
+      "heading": "西迁长安",
+      "story": "关东诸州郡反对董卓，董卓把天子和洛阳居民迁往长安。洛阳的宫室在大火中毁坏。",
+      "people": [
+        "qh-person-dong-zhuo"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "actor": "汉献帝",
+      "source": "dong",
+      "kind": "文献记载",
+      "year": -195,
+      "site": "qh-004",
+      "heading": "重返洛阳",
+      "story": "献帝于前一年离开长安。辗转河东，回到洛阳时，宫室残破，百官连饮食都难以维持。"
+    },
+    {
+      "volume": "qin-han",
+      "event": "dong-qh-033-ce196",
+      "actor": "汉献帝与曹操",
+      "source": "dong",
+      "kind": "文献记载",
+      "year": -195,
+      "site": "qh-033",
+      "heading": "朝廷迁许",
+      "story": "曹操迎天子到许。许地在颍川，向北可以通往黄河沿岸的官渡。",
+      "people": [
+        "tk-person-cao-cao"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "actor": "汉献帝",
+      "source": "wei",
+      "kind": "文献记载",
+      "year": -219,
+      "site": "qh-033",
+      "heading": "汉廷的最后一年",
+      "story": "许是汉廷最后的长期驻地。曹丕在繁阳受禅，以洛阳为都。刘协被封为山阳公。"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "dong"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "dong"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "dong"
+      ]
+    }
+  ]
+}

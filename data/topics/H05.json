@@ -1,0 +1,308 @@
+{
+  "id": "H05",
+  "title": "卫青、霍去病北击匈奴",
+  "intro": "从河套到河西，再到漠北。三处战场的距离，决定了汉军如何筹粮、换马和选择出塞口。",
+  "tag": "军事行动",
+  "categories": [
+    "战争与事件",
+    "人物生平"
+  ],
+  "people": [
+    "qh-person-wei-qing",
+    "qh-person-huo-qubing"
+  ],
+  "tracks": [
+    "卫青",
+    "霍去病"
+  ],
+  "steps": [
+    {
+      "volume": "qin-han",
+      "year": 129,
+      "site": "qh-026",
+      "actor": "卫青",
+      "heading": "第一次从上谷出塞",
+      "story": "汉廷派四将各领万骑，从不同边郡出发。卫青自上谷出塞。上谷在今天北京西北，和后来河套、河西两处出兵地相距很远。",
+      "source": "weiqing",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "qh-person-wei-qing"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "year": 129,
+      "site": "hq-lc",
+      "actor": "卫青",
+      "heading": "史书中的龙城",
+      "story": "卫青一路有斩获。《史记》《汉书》涉及的龙城、茏城等名称和地望历来有争论。这里只示意一次越塞作战的大方向。",
+      "source": "weiqing",
+      "kind": "地望有异",
+      "evidence": {
+        "time": "年",
+        "place": "示意草原方向，坐标不能用作遗址定位",
+        "presence": "推定"
+      },
+      "people": [
+        "qh-person-wei-qing"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "year": 127,
+      "site": "qh-018",
+      "actor": "卫青",
+      "heading": "改从云中向西",
+      "story": "卫青率军从云中出塞，向西攻楼烦、白羊王，夺取黄河大弯以南的河南地。这里的河南，指今天的河套以南。",
+      "source": "weiqing",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "qh-person-wei-qing"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "year": 127,
+      "site": "qh-019",
+      "actor": "汉廷",
+      "heading": "沿河筑城设郡",
+      "story": "汉廷设朔方、五原，调集人力筑城，并迁民充实边地。骑兵打下来的地方，需要渡口、城塞和粮运才能守住。",
+      "source": "weiqing",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "五原为设郡参照点",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "qh-person-wei-qing"
+      ],
+      "event": "xiongnu-qh-019-bce127"
+    },
+    {
+      "volume": "qin-han",
+      "year": 121,
+      "date": "前121年春",
+      "site": "hq-long",
+      "actor": "霍去病",
+      "heading": "从陇西切入河西",
+      "story": "霍去病以骠骑将军领骑兵出陇西。谷地夹在祁连山和北部山地之间，沿山水草与绿洲成为行军条件。",
+      "source": "weiqing",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "前121年春",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "qh-person-huo-qubing"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "year": 121,
+      "date": "前121年春",
+      "site": "qh-086",
+      "actor": "霍去病",
+      "heading": "深入走廊",
+      "story": "春季一役，汉军越过焉支山一带。史书用行军日数和里数写进军之快，图中取走廊中段，战斗沿途分布。",
+      "source": "weiqing",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "前121年春",
+        "place": "河西走廊示意",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "qh-person-huo-qubing"
+      ],
+      "event": "hexi-qh-086-bce121"
+    },
+    {
+      "volume": "qin-han",
+      "year": 121,
+      "date": "前121年夏",
+      "site": "hq-jy",
+      "actor": "霍去病",
+      "heading": "第二次远出居延",
+      "story": "夏季另一次出兵，霍去病由北绕行，经过居延一带，再折向祁连山。春夏两役出发地和行进方向各不相同。",
+      "source": "weiqing",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "前121年夏",
+        "place": "居延泽地区示意",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "qh-person-huo-qubing"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "year": 121,
+      "date": "前121年夏",
+      "site": "qh-086",
+      "actor": "霍去病",
+      "heading": "从北面绕回祁连山",
+      "story": "这一回汉军从北面转向山前。至秋，浑邪王降汉，河西形势改变。汉朝随后逐步设郡，通向西域的道路也随之展开。",
+      "source": "weiqing",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "前121年夏",
+        "place": "祁连山北麓区域",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "qh-person-huo-qubing"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "year": 119,
+      "site": "hq-dx",
+      "actor": "卫青",
+      "heading": "漠北大战的西路",
+      "story": "卫青从定襄出发，霍去病从代郡出发。两支大军都要穿过大漠，出塞前就得把粮秣和备用马匹集中到边郡。",
+      "source": "weiqing",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "qh-person-wei-qing"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "year": 119,
+      "site": "hq-mo",
+      "actor": "卫青",
+      "heading": "用武刚车环列为营",
+      "story": "卫青遇到单于主力，以武刚车环列，放骑兵出战。风沙蔽日，单于乘夜突围。汉军继续追击，后来回师。",
+      "source": "weiqing",
+      "kind": "地望有异",
+      "evidence": {
+        "time": "年",
+        "place": "图示大漠以北，交战处无确切坐标",
+        "presence": "推定"
+      },
+      "people": [
+        "qh-person-wei-qing"
+      ]
+    },
+    {
+      "volume": "qin-han",
+      "year": 119,
+      "site": "qh-020",
+      "actor": "霍去病",
+      "heading": "回到东路的出发点",
+      "story": "霍去病所部从代郡北上，遇到匈奴左方兵。两路并列观看，能看清汉廷为何分别从定襄和代郡组织补给。",
+      "source": "weiqing",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "代郡取治所附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "qh-person-huo-qubing"
+      ],
+      "event": "qh-event-20-mobei"
+    },
+    {
+      "volume": "qin-han",
+      "year": 119,
+      "site": "hq-lx",
+      "actor": "霍去病",
+      "heading": "封狼居胥",
+      "story": "《史记》记载霍去病封狼居胥山、禅于姑衍。山名可以从文献中读到，具体山峰却难以确定。这场大战之后，汉军马匹也损失极重。",
+      "source": "weiqing",
+      "kind": "地望有异",
+      "evidence": {
+        "time": "年",
+        "place": "取肯特山方向一说，仅示意远征范围",
+        "presence": "推定"
+      },
+      "people": [
+        "qh-person-huo-qubing"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "weiqing"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "weiqing"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "weiqing"
+      ]
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "weiqing"
+      ]
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "weiqing"
+      ]
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "weiqing"
+      ]
+    }
+  ],
+  "related": [
+    "H02"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "M02",
+  "title": "从郑和出海到月港开海",
+  "intro": "刘家港集结、长乐候风，后来月港成为民间海贸的出口。图中只标沿海节点。",
+  "categories": [
+    "山河变迁"
+  ],
+  "people": [],
+  "tracks": [
+    "东南海港"
+  ],
+  "steps": [
+    {
+      "volume": "ming",
+      "event": "ming-event-03-zheng-he-seven-voyages",
+      "actor": "东南海港",
+      "source": "ymq-source-mingshi-5",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "ming",
+      "event": "ming-1431-tj3fgw",
+      "actor": "东南海港",
+      "source": "msz",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "ming",
+      "event": "ming-1561-gkwiji",
+      "actor": "东南海港",
+      "source": "ms",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "ming",
+      "event": "ming-event-06-wokou-longqing-altan",
+      "actor": "东南海港",
+      "source": "ymq-source-mingshi-17",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ymq-source-mingshi-5",
+        "msz"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "msz",
+        "ms"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ms",
+        "ymq-source-mingshi-17"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "title": "元",
+  "principal": [
+    "my"
+  ],
+  "home": [
+    109,
+    36,
+    7500,
+    6350
+  ],
+  "scale": [
+    1206,
+    1234,
+    1260,
+    1279,
+    1300,
+    1328,
+    1351,
+    1368
+  ],
+  "phases": [
+    [
+      1206,
+      "草原",
+      "蒙古诸部在斡难河源会盟，随后向西夏和金朝用兵。"
+    ],
+    [
+      1234,
+      "汗廷",
+      "蔡州城破后，蒙古与南宋在河南和四川交锋。漠北和林成为汗廷中心。"
+    ],
+    [
+      1260,
+      "开平",
+      "忽必烈在开平即位，漠北与燕京之间的城市和道路联系日益紧密。"
+    ],
+    [
+      1271,
+      "建元",
+      "大元国号确立。襄阳和临安相继失守，宋廷退到东南沿海。"
+    ],
+    [
+      1279,
+      "一统",
+      "江南财赋怎样运抵大都，成为元廷面临的新问题。海船与运河承担不同路段的粮运。"
+    ],
+    [
+      1294,
+      "守成",
+      "大都与上都之间的巡幸、驿传与粮运维持着两都的日常运转。"
+    ],
+    [
+      1311,
+      "延祐",
+      "仁宗即位，朝廷恢复科举，地方士人有了新的入仕途径。"
+    ],
+    [
+      1328,
+      "两都",
+      "皇位之争从上都和大都展开，漠北、辽东的军队也参与其中。"
+    ],
+    [
+      1351,
+      "红巾",
+      "黄河决口和治河徭役加深社会矛盾，颍州、蕲水等地相继起兵。"
+    ],
+    [
+      1360,
+      "群雄",
+      "朱元璋以应天为中心，向西对阵陈友谅，向东争夺张士诚控制的太湖流域。"
+    ]
+  ],
+  "events": [
+    {
+      "key": "yuan-event-01-temujin-kurultai-yassa",
+      "year": 1206,
+      "entry": "yuan-event-01-temujin-kurultai-yassa",
+      "site": "斡难河",
+      "polities": [
+        "my"
+      ],
+      "title": "铁木真被推为成吉思汗",
+      "story": "斡难河源大会上，铁木真被推为成吉思汗。蒙古诸部重编为千户，草原上的征发与统属关系随之改变。"
+    },
+    {
+      "key": "yuan-1227-g38io6ios",
+      "year": 1227,
+      "source": "ys",
+      "site": "兴庆府",
+      "polities": [
+        "my",
+        "xs"
+      ],
+      "title": "西夏末主出降",
+      "story": "蒙古军围攻中兴府。成吉思汗在西夏战事期间去世，末主不久出降。河西走廊与宁夏平原相继落入蒙古军手中。"
+    },
+    {
+      "key": "yuan-event-02-ogedei-chucai-conquer-jin",
+      "year": 1234,
+      "entry": "yuan-event-02-ogedei-chucai-conquer-jin",
+      "site": "蔡州",
+      "polities": [
+        "my",
+        "ns",
+        "jl"
+      ],
+      "title": "蒙古与南宋合兵灭金",
+      "story": "金哀宗退守蔡州，蒙古军从北面围攻，宋军自南面进逼。城破后金亡，河南诸城很快又成为宋蒙争夺的目标。"
+    },
+    {
+      "key": "yuan-1235-gp8kgn",
+      "year": 1235,
+      "source": "ys",
+      "site": "和林",
+      "polities": [
+        "my"
+      ],
+      "title": "扩建和林",
+      "story": "窝阔台在鄂尔浑河谷筑城建宫。来自各地的使者和工匠汇集于此，和林成为蒙古汗廷的重要驻地。"
+    },
+    {
+      "key": "yuan-1247-g5lijik5q",
+      "year": 1247,
+      "source": "ys",
+      "site": "凉州明",
+      "polities": [
+        "my"
+      ],
+      "title": "凉州会谈",
+      "story": "萨迦班智达与蒙古宗王阔端在凉州会谈。河西走廊由此成为蒙古与吐蕃地方势力交往的重要通道。"
+    },
+    {
+      "key": "yuan-1253-hlzmx2k5q",
+      "year": 1253,
+      "source": "ys",
+      "site": "大理明",
+      "polities": [
+        "my",
+        "dl"
+      ],
+      "title": "忽必烈进入大理",
+      "story": "忽必烈率军分道南下，渡金沙江，取大理。蒙古军从西南逼近南宋的四川和广西。"
+    },
+    {
+      "key": "yuan-event-03-liangzhou-dali-diaoyucheng",
+      "year": 1259,
+      "entry": "yuan-event-03-liangzhou-dali-diaoyucheng",
+      "site": "钓鱼城",
+      "polities": [
+        "my",
+        "ns"
+      ],
+      "title": "蒙哥在合州战事中去世",
+      "story": "蒙哥进攻合州钓鱼城，在围城期间去世。各路蒙古军相继调整部署，汗位之争随即展开。"
+    },
+    {
+      "key": "yuan-1260-feysn1",
+      "year": 1260,
+      "source": "ys",
+      "site": "上都",
+      "polities": [
+        "my"
+      ],
+      "title": "忽必烈在开平即位",
+      "story": "忽必烈在开平即汗位，建元中统。阿里不哥也在漠北称汗，双方的争夺持续至1264年。"
+    },
+    {
+      "key": "yuan-1267-mhhfjgg1v",
+      "year": 1267,
+      "source": "ys",
+      "site": "燕京元",
+      "polities": [
+        "my"
+      ],
+      "title": "营建新都",
+      "story": "金中都旧城东北，新的宫城与街坊开始营建。积水潭一带的水源和漕路，关系到新都日后的粮食供应。"
+    },
+    {
+      "key": "yuan-event-04-kublai-found-yuan-unification",
+      "year": 1271,
+      "entry": "yuan-event-04-kublai-found-yuan-unification",
+      "site": "燕京元",
+      "polities": [
+        "my",
+        "ns"
+      ],
+      "title": "定国号为大元",
+      "story": "忽必烈颁诏，取《易经》“大哉乾元”之义，定国号为大元。次年，燕京改称大都。"
+    },
+    {
+      "key": "yuan-1272-hlzsn1",
+      "year": 1272,
+      "source": "ys",
+      "site": "大都",
+      "polities": [
+        "my"
+      ],
+      "title": "燕京改称大都",
+      "story": "大都与上都相连。皇帝常在春夏北上，秋季南返，两座都城分别承担朝会和政务。"
+    },
+    {
+      "key": "yuan-1273-r44to3",
+      "year": 1273,
+      "source": "ys",
+      "site": "襄阳",
+      "polities": [
+        "my",
+        "ns"
+      ],
+      "title": "襄阳降元",
+      "story": "樊城先被攻破，襄阳守将吕文焕随后出降。元军沿汉水南下，水师得以进入长江。"
+    },
+    {
+      "key": "yuan-1276-fg4i2x",
+      "year": 1276,
+      "source": "ys",
+      "site": "临安",
+      "polities": [
+        "my",
+        "ns"
+      ],
+      "title": "元军进入临安",
+      "story": "谢太后和宋恭帝出降，元军接管临安。宋廷余部在福州拥立赵昰，沿海抗战继续。"
+    },
+    {
+      "key": "yuan-1279-idyi9d",
+      "year": 1279,
+      "source": "end",
+      "site": "崖山",
+      "polities": [
+        "my",
+        "ns"
+      ],
+      "title": "崖山海战",
+      "story": "张弘范所部在崖山击败宋军。陆秀夫负赵昺投海，南宋行朝结束。元朝接下来要解决的是怎样把江南财赋运到北方。"
+    },
+    {
+      "key": "yuan-event-05-province-xuanzhengyuan-shoushili",
+      "year": 1280,
+      "entry": "yuan-event-05-province-xuanzhengyuan-shoushili",
+      "site": "大都",
+      "polities": [
+        "my"
+      ],
+      "title": "《授时历》编成",
+      "story": "郭守敬、王恂等人综合各地测验结果编成新历。次年颁行的《授时历》，把分散在各处的观测汇集成全国通用的历法。"
+    },
+    {
+      "key": "yuan-1282-g7si46lrj",
+      "year": 1282,
+      "source": "ysc",
+      "site": "刘家港",
+      "polities": [
+        "my"
+      ],
+      "title": "江南粮食试走海路",
+      "story": "朱清、张瑄等从江南运粮北上，绕过山东半岛，驶往直沽。刘家港后来成为江南漕粮出海的重要港口。"
+    },
+    {
+      "key": "yuan-1283-llai2p",
+      "year": 1283,
+      "source": "ysr",
+      "site": "济宁",
+      "polities": [
+        "my"
+      ],
+      "title": "济州河通航",
+      "story": "济州河接通济宁和安山一带的水道。江南漕船向北进入山东，转运线路开始离开旧运河绕道河南的走向。"
+    },
+    {
+      "key": "yuan-1288-hlzsn1",
+      "year": 1288,
+      "source": "ys",
+      "site": "大都",
+      "polities": [
+        "my"
+      ],
+      "title": "总制院改为宣政院",
+      "story": "朝廷将总制院改称宣政院，统领佛教事务并处理吐蕃地区军政。机构设在大都，地方事务还要通过当地官员与寺院办理。"
+    },
+    {
+      "key": "yuan-1289-llai2p",
+      "year": 1289,
+      "source": "ysr",
+      "site": "济宁",
+      "polities": [
+        "my"
+      ],
+      "title": "会通河开通",
+      "story": "从安山到临清的新河接通南北水路，山东西部成为江淮漕船北上的要道。沿线水量不足时，海运仍不可少。"
+    },
+    {
+      "key": "yuan-1293-o33ldgm0d",
+      "year": 1293,
+      "source": "ysr",
+      "site": "积水潭",
+      "polities": [
+        "my"
+      ],
+      "title": "通惠河通航",
+      "story": "郭守敬引白浮泉等水源，经积水潭通向通州。过去要在通州卸粮转车，如今漕船可以直达大都城内。"
+    },
+    {
+      "key": "yuan-1307-feysn1",
+      "year": 1307,
+      "source": "ys",
+      "site": "上都",
+      "polities": [
+        "my"
+      ],
+      "title": "海山在上都即位",
+      "story": "成宗去世后，海山从北方南下，在上都即位，是为元武宗。皇位交接牵动着漠北驻军与大都朝臣。"
+    },
+    {
+      "key": "yuan-1308-ffxsn1g1v",
+      "year": 1308,
+      "source": "ys",
+      "site": "中都元",
+      "polities": [
+        "my"
+      ],
+      "title": "营建元中都",
+      "story": "武宗在旺兀察都兴建中都。新城位于大都与草原之间，工程在仁宗即位后停罢。"
+    },
+    {
+      "key": "yuan-event-06-yanyou-keju-zhizhi-tianli",
+      "year": 1315,
+      "entry": "yuan-event-06-yanyou-keju-zhizhi-tianli",
+      "site": "大都",
+      "polities": [
+        "my"
+      ],
+      "title": "延祐科举取士",
+      "story": "仁宗恢复科举后，首批考生在大都参加会试、殿试。考试按蒙古、色目、汉人、南人分别取额。"
+    },
+    {
+      "key": "yuan-1328-feysn1",
+      "year": 1328,
+      "source": "ys",
+      "site": "上都",
+      "polities": [
+        "my"
+      ],
+      "title": "两都之争",
+      "story": "泰定帝死于上都，朝臣在上都和大都分别拥立新君。两地之间的驿路与关隘，转眼成了争夺皇位的战场。"
+    },
+    {
+      "key": "yuan-event-07-toqto-zhizheng-three-histories",
+      "year": 1343,
+      "entry": "yuan-event-07-toqto-zhizheng-three-histories",
+      "site": "大都",
+      "polities": [
+        "my"
+      ],
+      "title": "开修辽、金、宋三史",
+      "story": "脱脱主持修史，辽、金、宋各自成书，各用本朝纪年。读同一场战争，也就能在几部史书中找到不同的叙述。"
+    },
+    {
+      "key": "yuan-1351-nelpvphes",
+      "year": 1351,
+      "source": "ys",
+      "site": "白茅堤",
+      "polities": [
+        "my"
+      ],
+      "title": "贾鲁治河",
+      "story": "黄河决口后，贾鲁主持堵口疏河。大批民夫被征往黄河沿岸，沉重的徭役加剧了地方动荡。"
+    },
+    {
+      "key": "yuan-1351-u4tiji",
+      "year": 1351,
+      "source": "ys",
+      "site": "颍州",
+      "polities": [
+        "my"
+      ],
+      "title": "红巾军起于颍州",
+      "story": "韩山童、刘福通等谋划起兵。韩山童被捕后，刘福通率众攻取颍州，起事很快沿淮河两岸蔓延。"
+    },
+    {
+      "key": "yuan-1352-m3kiji",
+      "year": 1352,
+      "source": "ms",
+      "site": "濠州",
+      "polities": [
+        "my"
+      ],
+      "title": "朱元璋投奔郭子兴",
+      "story": "朱元璋加入濠州的郭子兴部。数年后，他带领部众从淮西渡江，转向江南经营。"
+    },
+    {
+      "key": "yuan-1354-ul4sku",
+      "year": 1354,
+      "source": "ys",
+      "site": "高邮",
+      "polities": [
+        "my",
+        "zz"
+      ],
+      "title": "脱脱围高邮",
+      "story": "元军围攻张士诚据守的高邮。脱脱在军中被罢免，各路兵马离散，江淮战局由此改变。"
+    },
+    {
+      "key": "yuan-1355-fjniji",
+      "year": 1355,
+      "source": "ys",
+      "site": "亳州",
+      "polities": [
+        "hs",
+        "my"
+      ],
+      "title": "韩林儿在亳州称帝",
+      "story": "刘福通等拥立韩林儿，国号宋，建元龙凤。朱元璋在江南一度沿用这一年号。"
+    },
+    {
+      "key": "yuan-1356-iokhm1k5q",
+      "year": 1356,
+      "source": "ms",
+      "site": "应天明",
+      "polities": [
+        "m",
+        "my"
+      ],
+      "title": "朱元璋攻取集庆",
+      "story": "朱元璋攻占集庆路，改为应天府。依靠长江水路和江南粮源，他在这里建立了长期据点。"
+    },
+    {
+      "key": "yuan-1360-leniji",
+      "year": 1360,
+      "source": "ms",
+      "site": "江州",
+      "polities": [
+        "chh",
+        "tw"
+      ],
+      "title": "陈友谅建汉",
+      "story": "陈友谅杀徐寿辉后称帝，国号汉。江州是其经营长江中游的重镇，东面就是朱元璋控制的江南地区。"
+    },
+    {
+      "key": "yuan-1363-sohto3lsm",
+      "year": 1363,
+      "source": "ms",
+      "site": "鄱阳湖",
+      "polities": [
+        "m",
+        "chh"
+      ],
+      "title": "鄱阳湖之战",
+      "story": "朱元璋率水师救援洪都，在鄱阳湖与陈友谅交锋。陈友谅突围时中箭身亡，次年陈理在武昌出降。"
+    },
+    {
+      "key": "yuan-1367-innlen",
+      "year": 1367,
+      "source": "ms",
+      "site": "平江",
+      "polities": [
+        "m",
+        "zz"
+      ],
+      "title": "平江陷落",
+      "story": "徐达等攻破平江，张士诚被俘。朱元璋控制了太湖流域，当年又命徐达、常遇春北伐。"
+    },
+    {
+      "key": "yuan-1368-iokhm1k5q",
+      "year": 1368,
+      "source": "ms",
+      "site": "应天明",
+      "polities": [
+        "m",
+        "my"
+      ],
+      "title": "朱元璋在应天建明",
+      "story": "正月，朱元璋在应天府即皇帝位，国号大明，建元洪武。北伐军继续向大都推进。"
+    },
+    {
+      "key": "yuan-event-08-red-turban-ming-conquer-dadu",
+      "year": 1368,
+      "entry": "yuan-event-08-red-turban-ming-conquer-dadu",
+      "site": "大都",
+      "polities": [
+        "m",
+        "my",
+        "ny"
+      ],
+      "title": "明军进入大都",
+      "story": "元顺帝北走上都，徐达率明军进入大都。明朝随后将大都路改为北平府，元廷在塞外延续。"
+    }
+  ],
+  "general": "ys",
+  "intro": "从1206年蒙古诸部会盟读到1368年明军进入大都。前段与宋辽金卷共用地理资料，蒙古诸汗国的境外扩张只取与本图有关的地点。"
+}

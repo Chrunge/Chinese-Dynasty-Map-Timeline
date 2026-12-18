@@ -1,0 +1,93 @@
+{
+  "id": "SL02",
+  "title": "金朝三都与蔡州终局",
+  "intro": "上京在今哈尔滨附近，中都在今北京，南京则是开封。金朝最后的落脚处是蔡州。",
+  "categories": [
+    "国家兴亡"
+  ],
+  "people": [],
+  "tracks": [
+    "金朝"
+  ],
+  "steps": [
+    {
+      "volume": "liao-jin-song",
+      "event": "sl-event-07-jin-rise-conquer-liao",
+      "actor": "金朝",
+      "source": "sl-source-liaoshi-18",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "liao-jin-song-1153-132",
+      "actor": "金朝",
+      "source": "js",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "liao-jin-song-1214-82",
+      "actor": "金朝",
+      "source": "js",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "liao-jin-song-1232-153",
+      "actor": "金朝",
+      "source": "js",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "sl-event-11-mongol-conquer-xia-jin",
+      "actor": "金朝",
+      "source": "sl-source-songshi-041",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "sl-source-liaoshi-18",
+        "js"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "js"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "js"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "js",
+        "sl-source-songshi-041"
+      ]
+    }
+  ]
+}

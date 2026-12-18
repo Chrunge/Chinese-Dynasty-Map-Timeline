@@ -1,0 +1,147 @@
+{
+  "id": "A10",
+  "title": "范蠡的三段人生",
+  "intro": "越国大夫范蠡、齐地的鸱夷子皮、陶地的陶朱公。三个名字对应着一段从朝廷走向市井的人生。",
+  "categories": [
+    "人物生平",
+    "国家兴亡"
+  ],
+  "people": [
+    "person-108"
+  ],
+  "tracks": [
+    "吴越之间",
+    "离越经商"
+  ],
+  "steps": [
+    {
+      "volume": "spring",
+      "event": "e51",
+      "actor": "范蠡与勾践",
+      "source": 41,
+      "kind": "文献记载",
+      "year": 494,
+      "site": "hui",
+      "heading": "会稽之困",
+      "story": "越军在夫椒战败，勾践退守会稽山。范蠡劝他接受眼下的困境，越国随后同吴国议和。",
+      "people": [
+        "person-108"
+      ]
+    },
+    {
+      "volume": "spring",
+      "actor": "范蠡",
+      "source": 41,
+      "kind": "地望有异",
+      "approx": true,
+      "year": 493,
+      "site": "wu",
+      "heading": "在吴国的岁月",
+      "story": "《越王勾践世家》记勾践让范蠡和大夫柘稽到吴国为质。两年后，吴人才让范蠡回越。",
+      "people": [
+        "person-108"
+      ]
+    },
+    {
+      "volume": "spring",
+      "actor": "文种与范蠡",
+      "source": 41,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 491,
+      "site": "hui",
+      "heading": "回到越国",
+      "story": "勾践重整国内事务，文种和范蠡分担政事。吴国的目光渐渐越过长江，投向北方，越国则等来了恢复的时间。",
+      "people": [
+        "person-108"
+      ]
+    },
+    {
+      "volume": "war",
+      "event": "e58",
+      "actor": "范蠡与勾践",
+      "source": 41,
+      "kind": "地望有异",
+      "year": 473,
+      "site": "wu",
+      "heading": "吴亡以后",
+      "story": "越军攻入吴国，夫差求和。二十多年前在会稽山上请求宽赦的还是勾践。范蠡提醒他记住那段往事，吴国最终灭亡。",
+      "people": [
+        "person-108"
+      ]
+    },
+    {
+      "volume": "war",
+      "actor": "鸱夷子皮",
+      "source": 41,
+      "kind": "地望有异",
+      "approx": true,
+      "date": "灭吴以后",
+      "year": 470,
+      "site": "yueqi",
+      "heading": "齐地海边的新名字",
+      "story": "范蠡离越，乘船来到齐地，改称鸱夷子皮。他和儿子在海边耕作经营，渐渐积累财富。史书记下了“海畔”，未记具体登陆地点。",
+      "people": [
+        "person-108"
+      ]
+    },
+    {
+      "volume": "war",
+      "actor": "陶朱公",
+      "source": 129,
+      "kind": "学术推定",
+      "approx": true,
+      "date": "晚年",
+      "year": 460,
+      "site": "taoqiu",
+      "heading": "为什么选择陶",
+      "story": "范蠡辞去齐相，后来居于陶。他看中这里各地货物往来便利，自称陶朱公。《货殖列传》记他数次积聚家财，又散给亲友。定居年份仅取晚年示意。",
+      "people": [
+        "person-108"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        41
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        41
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        41
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 1,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        41,
+        129
+      ]
+    }
+  ]
+}

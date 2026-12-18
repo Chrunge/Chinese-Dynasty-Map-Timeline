@@ -1,0 +1,412 @@
+{
+  "title": "三国",
+  "principal": [
+    "eh",
+    "cw",
+    "sh",
+    "wu",
+    "wj"
+  ],
+  "home": [
+    112,
+    33.8,
+    5450,
+    4410
+  ],
+  "scale": [
+    189,
+    200,
+    212,
+    224,
+    236,
+    248,
+    260,
+    270,
+    280
+  ],
+  "phases": [
+    [
+      189,
+      "汉末",
+      "洛阳、长安与许依次成为献帝驻地。朝廷迁移的同时，州郡长官和各地势力争夺实际控制权。"
+    ],
+    [
+      200,
+      "官渡",
+      "曹操在官渡取胜，随后逐步控制河北。孙权接掌江东，刘备则辗转到荆州。"
+    ],
+    [
+      208,
+      "赤壁",
+      "长江中游成为曹操、孙权、刘备三方交错的地带。沿江上溯可以进入巴蜀。"
+    ],
+    [
+      214,
+      "荆益",
+      "刘备进入成都，又在汉中称王。江陵易手以后，荆州与益州分属两方。"
+    ],
+    [
+      220,
+      "鼎立",
+      "魏、汉先后称帝，孙权建元黄武。长江连接建业、武昌和江陵三座重镇。"
+    ],
+    [
+      228,
+      "北伐",
+      "诸葛亮从汉中出发，北面隔着秦岭，西面可通陇右。"
+    ],
+    [
+      234,
+      "魏吴蜀",
+      "诸葛亮去世后，蜀汉继续以汉中为北部据点。魏国的势力延伸至辽东。"
+    ],
+    [
+      249,
+      "司马氏",
+      "高平陵之变以后，魏国政权日渐由司马氏掌握。洛阳仍是都城。"
+    ],
+    [
+      263,
+      "归晋",
+      "蜀汉先亡，司马炎随后代魏。孙吴据长江中下游，直到280年建业失守。"
+    ]
+  ],
+  "events": [
+    {
+      "key": "three-kingdoms-189-0",
+      "year": 189,
+      "source": "dong",
+      "site": "洛阳",
+      "polities": [
+        "eh"
+      ],
+      "title": "董卓入洛阳",
+      "story": "灵帝去世后，董卓率兵进入洛阳，废少帝，立陈留王刘协。东汉朝廷从此多次迁徙。"
+    },
+    {
+      "key": "tk-event-01-dongzhuo",
+      "year": 190,
+      "entry": "tk-event-01-dongzhuo",
+      "site": "长安",
+      "polities": [
+        "eh"
+      ],
+      "title": "关东起兵与献帝西迁",
+      "story": "关东州郡起兵，董卓迁献帝和洛阳居民到长安。沿崤函之间向西，就是这次迁徙的大致方向。"
+    },
+    {
+      "key": "tk-event-02-xudu-tuntian",
+      "year": 196,
+      "entry": "tk-event-02-xudu-tuntian",
+      "site": "许",
+      "polities": [
+        "eh",
+        "ca"
+      ],
+      "title": "迎帝都许",
+      "story": "献帝历经辗转回到洛阳，随即迁往许。曹操在许下屯田，朝廷与粮食供应都在此落脚。"
+    },
+    {
+      "key": "tk-event-03-sunce-jiangdong",
+      "year": 200,
+      "entry": "tk-event-03-sunce-jiangdong",
+      "site": "吴",
+      "polities": [
+        "sw"
+      ],
+      "title": "孙权接掌江东",
+      "story": "孙策遇刺身亡，孙权接手兄长在江东的基业。此时他的中心还在吴县。"
+    },
+    {
+      "key": "tk-event-04-guandu",
+      "year": 200,
+      "entry": "tk-event-04-guandu",
+      "site": "官渡",
+      "polities": [
+        "ca",
+        "ys"
+      ],
+      "title": "官渡之战",
+      "story": "袁绍从河北南下，与曹操在官渡相持。袁军败退后仍占有河北，邺城在四年后才易手。"
+    },
+    {
+      "key": "three-kingdoms-204-10",
+      "year": 204,
+      "source": "cao",
+      "site": "邺",
+      "polities": [
+        "ca"
+      ],
+      "title": "曹操入邺",
+      "story": "曹操攻取袁氏据守的邺城，此后往往居邺。献帝仍留在许，朝廷和丞相府并不总在同一处。"
+    },
+    {
+      "key": "tk-event-05-longzhong",
+      "year": 207,
+      "entry": "tk-event-05-longzhong",
+      "site": "隆中",
+      "polities": [
+        "lb",
+        "jz"
+      ],
+      "title": "三顾茅庐",
+      "story": "刘备在荆州延请诸葛亮。两人谈到荆、益二州的形势。图取襄阳隆中一说，躬耕地另有异说。"
+    },
+    {
+      "key": "tk-event-06-chibi",
+      "year": 208,
+      "entry": "tk-event-06-chibi",
+      "site": "赤壁",
+      "polities": [
+        "ca",
+        "lb",
+        "sw"
+      ],
+      "title": "赤壁之战",
+      "story": "曹操南下荆州，孙权、刘备联合抵抗，曹军败退。沿江向西是江陵，向东可通柴桑和江东。"
+    },
+    {
+      "key": "three-kingdoms-211-14",
+      "year": 211,
+      "source": "sg",
+      "site": "江陵",
+      "polities": [
+        "lb"
+      ],
+      "title": "刘备西入益州",
+      "story": "刘璋迎刘备入蜀，刘备留下关羽等人守荆州。江陵标出这次转折时留在东面的据点。"
+    },
+    {
+      "key": "tk-event-07-liubei-yizhou",
+      "year": 214,
+      "entry": "tk-event-07-liubei-yizhou",
+      "site": "成都",
+      "polities": [
+        "lb",
+        "yz"
+      ],
+      "title": "刘备入成都",
+      "story": "刘璋出降，刘备控制成都平原。此前曹操已在北方受封魏公。"
+    },
+    {
+      "key": "tk-event-08-hanzhong-jingzhou",
+      "year": 219,
+      "entry": "tk-event-08-hanzhong-jingzhou",
+      "site": "定军山",
+      "polities": [
+        "lb",
+        "ca"
+      ],
+      "title": "汉中易手",
+      "story": "刘备取得汉中，在沔阳称汉中王。汉中以南是蜀地，以北隔秦岭与关中相望。"
+    },
+    {
+      "key": "three-kingdoms-219-14",
+      "year": 219,
+      "source": "sun",
+      "site": "江陵",
+      "polities": [
+        "lb",
+        "sw"
+      ],
+      "title": "吕蒙入江陵",
+      "story": "关羽北攻樊城时，孙权派吕蒙西进。江陵守将投降，刘备一方失去荆州的重要据点。"
+    },
+    {
+      "key": "tk-event-09-jiupin",
+      "year": 220,
+      "entry": "tk-event-09-jiupin",
+      "site": "洛阳",
+      "polities": [
+        "cw"
+      ],
+      "title": "九品官人法",
+      "story": "陈群向曹丕建议由中正品评人才。以魏都洛阳标示制度所归属的朝廷。"
+    },
+    {
+      "key": "tk-event-10-wei-establishment",
+      "year": 220,
+      "entry": "tk-event-10-wei-establishment",
+      "site": "洛阳",
+      "polities": [
+        "cw",
+        "eh"
+      ],
+      "title": "曹丕受禅",
+      "story": "献帝在繁阳禅位。曹丕建魏，定都洛阳，刘备与孙权依旧分别据有益州、江东。"
+    },
+    {
+      "key": "tk-event-11-shu-establishment",
+      "year": 221,
+      "entry": "tk-event-11-shu-establishment",
+      "site": "成都",
+      "polities": [
+        "sh"
+      ],
+      "title": "刘备称帝",
+      "story": "刘备在成都即皇帝位，沿用汉的国号。地图称蜀汉，便于和已经结束的东汉区分。"
+    },
+    {
+      "key": "tk-event-12-yiling",
+      "year": 222,
+      "entry": "tk-event-12-yiling",
+      "site": "夷陵",
+      "polities": [
+        "sh",
+        "wu"
+      ],
+      "title": "夷陵之战",
+      "story": "刘备顺江东下，吴军在夷陵、猇亭一带取胜。刘备退至白帝城，吴蜀之间的边界大致稳定下来。"
+    },
+    {
+      "key": "tk-event-13-wu-jianyuan",
+      "year": 222,
+      "entry": "tk-event-13-wu-jianyuan",
+      "site": "武昌",
+      "polities": [
+        "wu"
+      ],
+      "title": "孙权建元黄武",
+      "story": "孙权在武昌改元黄武。此时他尚未称帝，古武昌在今天的湖北鄂州。"
+    },
+    {
+      "key": "tk-event-14-baidicheng",
+      "year": 223,
+      "entry": "tk-event-14-baidicheng",
+      "site": "白帝",
+      "polities": [
+        "sh"
+      ],
+      "title": "白帝城托孤",
+      "story": "刘备病重，在永安托孤于诸葛亮等人。刘禅继位后，蜀汉与孙吴逐渐恢复往来。"
+    },
+    {
+      "key": "three-kingdoms-225-47",
+      "year": 225,
+      "source": "she",
+      "site": "滇池",
+      "polities": [
+        "sh"
+      ],
+      "title": "诸葛亮南征",
+      "story": "诸葛亮南下平定南中。以滇池流域表示益州南部，途中所经诸地另有不同解释。"
+    },
+    {
+      "key": "three-kingdoms-227-13",
+      "year": 227,
+      "source": "she",
+      "site": "南郑",
+      "polities": [
+        "sh"
+      ],
+      "title": "出师表与进驻汉中",
+      "story": "诸葛亮上表后率军北驻汉中。从成都向北穿过剑阁，才到汉水上游的盆地。"
+    },
+    {
+      "key": "tk-event-15-zhuge-beifa",
+      "year": 228,
+      "entry": "tk-event-15-zhuge-beifa",
+      "site": "街亭",
+      "polities": [
+        "sh",
+        "cw"
+      ],
+      "title": "街亭失守",
+      "story": "诸葛亮出祁山，马谡在街亭失利，蜀军撤回汉中。街亭位置取秦安一说。"
+    },
+    {
+      "key": "tk-event-16-sunquan-emperor",
+      "year": 229,
+      "entry": "tk-event-16-sunquan-emperor",
+      "site": "武昌",
+      "polities": [
+        "wu"
+      ],
+      "title": "孙权称帝",
+      "story": "孙权在武昌称帝，当年又移都建业。沿长江向东，两座都城相隔数百里。"
+    },
+    {
+      "key": "tk-event-17-wuzhangyuan",
+      "year": 234,
+      "entry": "tk-event-17-wuzhangyuan",
+      "site": "五丈原",
+      "polities": [
+        "sh",
+        "cw"
+      ],
+      "title": "诸葛亮卒于五丈原",
+      "story": "诸葛亮与司马懿相持于渭水两岸，病逝于五丈原。这里已在秦岭北麓。"
+    },
+    {
+      "key": "tk-event-18-liaodong",
+      "year": 238,
+      "entry": "tk-event-18-liaodong",
+      "site": "襄平",
+      "polities": [
+        "cw"
+      ],
+      "title": "辽东归魏",
+      "story": "司马懿攻下襄平，公孙氏在辽东的统治结束。辽东重新纳入魏的郡县体系。"
+    },
+    {
+      "key": "tk-event-19-gaopingling",
+      "year": 249,
+      "entry": "tk-event-19-gaopingling",
+      "site": "高平陵",
+      "polities": [
+        "cw"
+      ],
+      "title": "高平陵之变",
+      "story": "曹芳和曹爽出洛阳谒高平陵。司马懿趁机控制京城，此后司马氏逐渐掌握魏国朝政。"
+    },
+    {
+      "key": "tk-event-20-caomao-death",
+      "year": 260,
+      "entry": "tk-event-20-caomao-death",
+      "site": "洛阳",
+      "polities": [
+        "cw"
+      ],
+      "title": "曹髦遇弑",
+      "story": "曹髦试图夺回政权，在洛阳遇害。曹奂随后即位，司马昭继续掌权。"
+    },
+    {
+      "key": "tk-event-21-wei-conquers-shu",
+      "year": 263,
+      "entry": "tk-event-21-wei-conquers-shu",
+      "site": "成都",
+      "polities": [
+        "cw",
+        "sh"
+      ],
+      "title": "蜀汉灭亡",
+      "story": "魏军进入成都平原，刘禅出降。成都和汉中从这一年起一同转入魏的版图。"
+    },
+    {
+      "key": "tk-event-22-jin-establishment",
+      "year": 265,
+      "entry": "tk-event-22-jin-establishment",
+      "site": "洛阳",
+      "polities": [
+        "cw",
+        "wj"
+      ],
+      "title": "司马炎代魏",
+      "story": "司马炎受魏禅，国号晋，仍都洛阳。长江以南的吴国又延续了十五年。"
+    },
+    {
+      "key": "tk-event-23-jin-conquers-wu",
+      "year": 280,
+      "entry": "tk-event-23-jin-conquers-wu",
+      "site": "建业",
+      "polities": [
+        "wj",
+        "wu"
+      ],
+      "title": "晋灭吴",
+      "story": "孙皓在建业出降。西晋统一南北，从城名的建业到建邺，也留下了王朝更替的痕迹。"
+    }
+  ],
+  "general": "sg",
+  "intro": "从汉末群雄到西晋灭吴。189至220年与秦汉卷重叠，沿用汉末的史事背景，重点展开曹、刘、孙三方。"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "Y01",
+  "title": "蒙古汗廷从草原到中原",
+  "intro": "从斡难河到和林、开平和燕京，追随政治中心的南移。",
+  "categories": [
+    "国家兴亡"
+  ],
+  "people": [
+    "ymq-person-temujin",
+    "ymq-person-kublai"
+  ],
+  "tracks": [
+    "蒙古与元"
+  ],
+  "steps": [
+    {
+      "volume": "yuan",
+      "event": "yuan-event-01-temujin-kurultai-yassa",
+      "actor": "蒙古与元",
+      "source": "ymq-source-yuanshi-001",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "yuan",
+      "event": "yuan-1235-gp8kgn",
+      "actor": "蒙古与元",
+      "source": "ys",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "yuan",
+      "event": "yuan-1260-feysn1",
+      "actor": "蒙古与元",
+      "source": "ys",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "yuan",
+      "event": "yuan-1267-mhhfjgg1v",
+      "actor": "蒙古与元",
+      "source": "ys",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "yuan",
+      "event": "yuan-event-04-kublai-found-yuan-unification",
+      "actor": "蒙古与元",
+      "source": "ymq-source-yuanshi-004",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "yuan",
+      "event": "yuan-1272-hlzsn1",
+      "actor": "蒙古与元",
+      "source": "ys",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ymq-source-yuanshi-001",
+        "ys"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ys"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ys"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ymq-source-yuanshi-004",
+        "ys"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "id": "Q09",
+  "title": "湖广填四川，谁从哪里来",
+  "intro": "从麻城的祖籍记忆到重庆的会馆，再到成都平原的客家聚落。几个地点分别讲迁出、入川与落籍。",
+  "tag": "历史变迁",
+  "categories": [
+    "民族与迁徙",
+    "山河变迁"
+  ],
+  "people": [],
+  "tracks": [
+    "迁徙与聚落"
+  ],
+  "steps": [
+    {
+      "volume": "qing",
+      "year": -1659,
+      "date": "清初",
+      "approx": true,
+      "site": "im084",
+      "actor": "战乱后的四川",
+      "heading": "为什么四川需要移民",
+      "story": "明清之际，战乱、饥馑和疫病使四川许多地方的人口锐减。荒地重新开垦需要劳力，原有居民也在陆续返乡。成都平原是恢复耕作的地区之一。",
+      "source": "population",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "清初，底图约取1660年",
+        "place": "取清初恢复阶段",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1669,
+      "date": "康熙年间",
+      "approx": true,
+      "site": "hc-ml",
+      "actor": "湖广移民",
+      "heading": "家谱里常见的麻城",
+      "story": "四川许多家族追述先人来自湖北麻城，甚至都提到孝感乡。地名背后既有真实的迁徙，也有后人整理家世的记忆。一户人家的来路还得细看谱牒。",
+      "source": "chuan",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "康熙年间，底图约取1670年",
+        "place": "以麻城表示部分移民的祖籍",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1679,
+      "date": "康熙年间",
+      "approx": true,
+      "site": "hc-yc",
+      "actor": "峡江水路",
+      "heading": "在夷陵准备进峡",
+      "story": "从长江中游溯江西上，到夷陵便要进入峡江。逆水行船费时费力，一家人携带的种子、农具和行李，都增加了过滩的难度。",
+      "source": "chuan",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "康熙年间，底图约取1680年",
+        "place": "水路节点，按阶段排列",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1689,
+      "date": "康熙年间",
+      "approx": true,
+      "site": "hc-kz",
+      "actor": "峡江水路",
+      "heading": "到夔州，进四川",
+      "story": "从东面进峡，要过西陵峡、巫峡、瞿塘峡。夔州府城扼守瞿塘峡西口。到这里以后，还可沿长江向重庆走，也有人就近在川东落脚。",
+      "source": "chuan",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "康熙年间，底图约取1690年",
+        "place": "夔州府治示意",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1699,
+      "date": "康熙年间",
+      "approx": true,
+      "site": "im020",
+      "actor": "重庆码头",
+      "heading": "两江交汇处分路",
+      "story": "长江与嘉陵江在重庆汇合。向西沿长江上行可以到泸州，转向北则可进入嘉陵江流域。各地商人与移民后来在重庆建起会馆。",
+      "source": "chuan",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "康熙年间，底图约取1700年",
+        "place": "水陆集散地",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1719,
+      "date": "康熙末年",
+      "approx": true,
+      "site": "hc-lz",
+      "actor": "川南聚落",
+      "heading": "还有从南面来的人",
+      "story": "泸州在沱江入长江处，向南通黔北。移民还来自广东、福建、江西、陕西等地，有些家庭中途居住一两代才再迁。湖广只是众多来源之一。",
+      "source": "population",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "康熙末年，底图约取1720年",
+        "place": "取川南交通节点",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1749,
+      "date": "乾隆年间",
+      "approx": true,
+      "site": "hc-lt",
+      "actor": "客家聚落",
+      "heading": "洛带的乡音",
+      "story": "成都平原东缘的洛带及周边聚落，保存着客家方言和会馆。来自粤东等地的移民在这里定居，逐渐形成跨村落的同乡网络。",
+      "source": "chuan",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "乾隆年间，底图约取1750年",
+        "place": "以洛带代表成都东山地区",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1799,
+      "date": "嘉庆年间",
+      "approx": true,
+      "site": "im084",
+      "actor": "移民后代",
+      "heading": "在四川成为本地人",
+      "story": "几代人的垦殖、婚姻和交易，把散居的家庭连接成村镇。再回到成都看，城区里的会馆与周围的场镇，记录了不同层次的同乡关系。",
+      "source": "population",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "嘉庆年间，底图约取1800年",
+        "place": "取清中期社会变化",
+        "presence": "未单独核实"
+      }
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "population",
+        "chuan"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "chuan"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "chuan"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "chuan"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "chuan",
+        "population"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "population",
+        "chuan"
+      ]
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "chuan",
+        "population"
+      ]
+    }
+  ],
+  "related": [
+    "Q10"
+  ]
+}

@@ -1,0 +1,16 @@
+<section id="steps" aria-label="西周年代">
+  <div class="transport">
+    <button id="previous" aria-label="上一件史事" title="上一件史事">‹</button>
+    <button id="play" aria-label="播放史事" title="播放史事"><svg viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z"/></svg></button>
+    <button id="next" aria-label="下一件史事" title="下一件史事">›</button>
+    <output id="yearReadout" for="year"></output>
+  </div>
+  <div class="scrub">
+    <div id="reigns" aria-label="周王纪年"></div>
+    <div id="track">
+      <div id="ticks" aria-hidden="true"></div>
+      <input id="year" aria-label="选择年份" type="range" min="0" max="276" step="1" value="0">
+    </div>
+    <div id="scaleYears"></div>
+  </div>
+</section>

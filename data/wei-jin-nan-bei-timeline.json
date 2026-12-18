@@ -1,0 +1,1556 @@
+{
+  "start": -264,
+  "last": -588,
+  "rulers": [
+    {
+      "id": "tk-tenure-sima-yan",
+      "name": "晋武帝司马炎",
+      "stateId": "western-jin",
+      "start": -264,
+      "end": -289,
+      "sourceIds": [
+        "tk-source-jinshu-003"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-huidi",
+      "name": "晋惠帝司马衷",
+      "stateId": "western-jin",
+      "start": -289,
+      "end": -305,
+      "sourceIds": [
+        "wj-source-jinshu-004",
+        "wj-source-jinshu-059"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-huaidi",
+      "name": "晋怀帝司马炽",
+      "stateId": "western-jin",
+      "start": -305,
+      "end": -310,
+      "sourceIds": [
+        "wj-source-jinshu-005"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-mindi",
+      "name": "晋愍帝司马邺",
+      "stateId": "western-jin",
+      "start": -312,
+      "end": -315,
+      "sourceIds": [
+        "wj-source-jinshu-005"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-yuandi",
+      "name": "晋元帝司马睿",
+      "stateId": "eastern-jin",
+      "start": -316,
+      "end": -321,
+      "sourceIds": [
+        "wj-source-jinshu-006"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-mingdi",
+      "name": "晋明帝司马绍",
+      "stateId": "eastern-jin",
+      "start": -321,
+      "end": -324,
+      "sourceIds": [
+        "wj-source-jinshu-006"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-chengdi",
+      "name": "晋成帝司马衍",
+      "stateId": "eastern-jin",
+      "start": -324,
+      "end": -341,
+      "sourceIds": [
+        "wj-source-jinshu-007"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-kangdi",
+      "name": "晋康帝司马岳",
+      "stateId": "eastern-jin",
+      "start": -341,
+      "end": -343,
+      "sourceIds": [
+        "wj-source-jinshu-007"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-mudi",
+      "name": "晋穆帝司马聃",
+      "stateId": "eastern-jin",
+      "start": -343,
+      "end": -360,
+      "sourceIds": [
+        "wj-source-jinshu-008"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-aidi",
+      "name": "晋哀帝司马丕",
+      "stateId": "eastern-jin",
+      "start": -360,
+      "end": -364,
+      "sourceIds": [
+        "wj-source-jinshu-008"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-haixigong",
+      "name": "晋废帝海西公司马奕",
+      "stateId": "eastern-jin",
+      "start": -364,
+      "end": -370,
+      "sourceIds": [
+        "wj-source-jinshu-008"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-jianwendi",
+      "name": "晋简文帝司马昱",
+      "stateId": "eastern-jin",
+      "start": -370,
+      "end": -371,
+      "sourceIds": [
+        "wj-source-jinshu-009"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-xiaowudi",
+      "name": "晋孝武帝司马曜",
+      "stateId": "eastern-jin",
+      "start": -371,
+      "end": -395,
+      "sourceIds": [
+        "wj-source-jinshu-009"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-andi",
+      "name": "晋安帝司马德宗",
+      "stateId": "eastern-jin",
+      "start": -395,
+      "end": -417,
+      "sourceIds": [
+        "wj-source-jinshu-010"
+      ]
+    },
+    {
+      "id": "wj-tenure-jin-gongdi",
+      "name": "晋恭帝司马德文",
+      "stateId": "eastern-jin",
+      "start": -417,
+      "end": -419,
+      "sourceIds": [
+        "wj-source-jinshu-010"
+      ]
+    },
+    {
+      "id": "wj-tenure-formerliang-zhanggui",
+      "name": "前凉武王张轨",
+      "stateId": "former-liang",
+      "start": -300,
+      "end": -313,
+      "sourceIds": [
+        "wj-source-jinshu-086"
+      ]
+    },
+    {
+      "id": "wj-tenure-formerliang-zhangjun",
+      "name": "前凉文王张骏",
+      "stateId": "former-liang",
+      "start": -323,
+      "end": -345,
+      "sourceIds": [
+        "wj-source-jinshu-086"
+      ]
+    },
+    {
+      "id": "wj-tenure-formerliang-zhangtianxi",
+      "name": "前凉末主张天锡",
+      "stateId": "former-liang",
+      "start": -362,
+      "end": -375,
+      "sourceIds": [
+        "wj-source-jinshu-086"
+      ]
+    },
+    {
+      "id": "wj-tenure-chenghan-lixiong",
+      "name": "成汉武帝李雄",
+      "stateId": "cheng-han",
+      "start": -303,
+      "end": -333,
+      "sourceIds": [
+        "wj-source-jinshu-121"
+      ]
+    },
+    {
+      "id": "wj-tenure-chenghan-lishi",
+      "name": "成汉后主李势",
+      "stateId": "cheng-han",
+      "start": -342,
+      "end": -346,
+      "sourceIds": [
+        "wj-source-jinshu-121"
+      ]
+    },
+    {
+      "id": "wj-tenure-hanzhao-liuyuan",
+      "name": "汉赵高祖刘渊",
+      "stateId": "han-zhao",
+      "start": -303,
+      "end": -309,
+      "sourceIds": [
+        "wj-source-jinshu-101"
+      ]
+    },
+    {
+      "id": "wj-tenure-hanzhao-liucong",
+      "name": "汉赵昭武帝刘聪",
+      "stateId": "han-zhao",
+      "start": -309,
+      "end": -317,
+      "sourceIds": [
+        "wj-source-jinshu-101"
+      ]
+    },
+    {
+      "id": "wj-tenure-hanzhao-liuyao",
+      "name": "前赵皇帝刘曜",
+      "stateId": "han-zhao",
+      "start": -317,
+      "end": -328,
+      "sourceIds": [
+        "wj-source-jinshu-101"
+      ]
+    },
+    {
+      "id": "wj-tenure-laterzhao-shile",
+      "name": "后赵明帝石勒",
+      "stateId": "later-zhao",
+      "start": -318,
+      "end": -332,
+      "sourceIds": [
+        "wj-source-jinshu-104"
+      ]
+    },
+    {
+      "id": "wj-tenure-laterzhao-shihu",
+      "name": "后赵武帝石虎",
+      "stateId": "later-zhao",
+      "start": -333,
+      "end": -348,
+      "sourceIds": [
+        "wj-source-jinshu-104"
+      ]
+    },
+    {
+      "id": "wj-tenure-formeryan-muronghuang",
+      "name": "前燕文明帝慕容皝",
+      "stateId": "former-yan",
+      "start": -336,
+      "end": -347,
+      "sourceIds": [
+        "wj-source-jinshu-109"
+      ]
+    },
+    {
+      "id": "wj-tenure-formeryan-murongjun",
+      "name": "前燕景昭帝慕容儁",
+      "stateId": "former-yan",
+      "start": -347,
+      "end": -359,
+      "sourceIds": [
+        "wj-source-jinshu-109"
+      ]
+    },
+    {
+      "id": "wj-tenure-formeryan-murongwei",
+      "name": "前燕幽帝慕容暐",
+      "stateId": "former-yan",
+      "start": -359,
+      "end": -369,
+      "sourceIds": [
+        "wj-source-jinshu-109"
+      ]
+    },
+    {
+      "id": "wj-tenure-formerqin-fujian-founder",
+      "name": "前秦景明帝苻健",
+      "stateId": "former-qin",
+      "start": -350,
+      "end": -354,
+      "sourceIds": [
+        "wj-source-jinshu-113"
+      ]
+    },
+    {
+      "id": "wj-tenure-formerqin-fujian",
+      "name": "前秦宣昭帝苻坚",
+      "stateId": "former-qin",
+      "start": -356,
+      "end": -384,
+      "sourceIds": [
+        "wj-source-jinshu-113"
+      ]
+    },
+    {
+      "id": "wj-tenure-lateryan-murongchui",
+      "name": "后燕成武帝慕容垂",
+      "stateId": "later-yan",
+      "start": -383,
+      "end": -395,
+      "sourceIds": [
+        "wj-source-jinshu-123"
+      ]
+    },
+    {
+      "id": "wj-tenure-lateryan-murongbao",
+      "name": "后燕惠愍帝慕容宝",
+      "stateId": "later-yan",
+      "start": -395,
+      "end": -397,
+      "sourceIds": [
+        "wj-source-jinshu-123"
+      ]
+    },
+    {
+      "id": "wj-tenure-laterqin-yaochang",
+      "name": "后秦武昭帝姚苌",
+      "stateId": "later-qin",
+      "start": -383,
+      "end": -392,
+      "sourceIds": [
+        "wj-source-jinshu-116"
+      ]
+    },
+    {
+      "id": "wj-tenure-laterqin-yaoxing",
+      "name": "后秦文桓帝姚兴",
+      "stateId": "later-qin",
+      "start": -393,
+      "end": -415,
+      "sourceIds": [
+        "wj-source-jinshu-116"
+      ]
+    },
+    {
+      "id": "wj-tenure-laterqin-yaohong",
+      "name": "后秦末主姚泓",
+      "stateId": "later-qin",
+      "start": -415,
+      "end": -416,
+      "sourceIds": [
+        "wj-source-jinshu-116"
+      ]
+    },
+    {
+      "id": "wj-tenure-westernqin-qifuguoren",
+      "name": "西秦宣烈王乞伏国仁",
+      "stateId": "western-qin",
+      "start": -384,
+      "end": -387,
+      "sourceIds": [
+        "wj-source-jinshu-125"
+      ]
+    },
+    {
+      "id": "wj-tenure-westernqin-qifuchipan",
+      "name": "西秦文昭王乞伏炽磐",
+      "stateId": "western-qin",
+      "start": -411,
+      "end": -427,
+      "sourceIds": [
+        "wj-source-jinshu-125"
+      ]
+    },
+    {
+      "id": "wj-tenure-laterliang-lvguang",
+      "name": "后凉懿武帝吕光",
+      "stateId": "later-liang",
+      "start": -385,
+      "end": -398,
+      "sourceIds": [
+        "wj-source-jinshu-122"
+      ]
+    },
+    {
+      "id": "wj-tenure-southernliang-tufawugu",
+      "name": "南凉武王秃发乌孤",
+      "stateId": "southern-liang",
+      "start": -396,
+      "end": -398,
+      "sourceIds": [
+        "wj-source-jinshu-126"
+      ]
+    },
+    {
+      "id": "wj-tenure-northernliang-juqumengxun",
+      "name": "北凉武宣王沮渠蒙逊",
+      "stateId": "northern-liang",
+      "start": -400,
+      "end": -432,
+      "sourceIds": [
+        "wj-source-jinshu-129"
+      ]
+    },
+    {
+      "id": "wj-tenure-northernliang-juqumujian",
+      "name": "北凉哀王沮渠牧犍",
+      "stateId": "northern-liang",
+      "start": -432,
+      "end": -438,
+      "sourceIds": [
+        "wj-source-jinshu-129"
+      ]
+    },
+    {
+      "id": "wj-tenure-southernyan-murongde",
+      "name": "南燕献武帝慕容德",
+      "stateId": "southern-yan",
+      "start": -397,
+      "end": -404,
+      "sourceIds": [
+        "wj-source-jinshu-127"
+      ]
+    },
+    {
+      "id": "wj-tenure-southernyan-murongchao",
+      "name": "南燕末主慕容超",
+      "stateId": "southern-yan",
+      "start": -404,
+      "end": -409,
+      "sourceIds": [
+        "wj-source-jinshu-127"
+      ]
+    },
+    {
+      "id": "wj-tenure-westernliang-ligao",
+      "name": "西凉武昭王李暠",
+      "stateId": "western-liang",
+      "start": -399,
+      "end": -416,
+      "sourceIds": [
+        "wj-source-jinshu-087"
+      ]
+    },
+    {
+      "id": "wj-tenure-huxia-helianbobo",
+      "name": "胡夏武烈帝赫连勃勃",
+      "stateId": "hu-xia",
+      "start": -406,
+      "end": -424,
+      "sourceIds": [
+        "wj-source-jinshu-130"
+      ]
+    },
+    {
+      "id": "wj-tenure-northernyan-fengba",
+      "name": "北燕文成帝冯跋",
+      "stateId": "northern-yan",
+      "start": -408,
+      "end": -429,
+      "sourceIds": [
+        "wj-source-jinshu-125"
+      ]
+    },
+    {
+      "id": "wj-tenure-song-wudi",
+      "name": "宋武帝刘裕",
+      "stateId": "liu-song",
+      "start": -419,
+      "end": -421,
+      "sourceIds": [
+        "wj-source-songshu-01"
+      ]
+    },
+    {
+      "id": "wj-tenure-song-shaodi",
+      "name": "宋少帝刘义符",
+      "stateId": "liu-song",
+      "start": -421,
+      "end": -423,
+      "sourceIds": [
+        "wj-source-songshu-04"
+      ]
+    },
+    {
+      "id": "wj-tenure-song-wendi",
+      "name": "宋文帝刘义隆",
+      "stateId": "liu-song",
+      "start": -423,
+      "end": -452,
+      "sourceIds": [
+        "wj-source-songshu-05"
+      ]
+    },
+    {
+      "id": "wj-tenure-song-xiaowudi",
+      "name": "宋孝武帝刘骏",
+      "stateId": "liu-song",
+      "start": -452,
+      "end": -463,
+      "sourceIds": [
+        "wj-source-songshu-06"
+      ]
+    },
+    {
+      "id": "wj-tenure-song-qianfeidi",
+      "name": "宋前废帝刘子业",
+      "stateId": "liu-song",
+      "start": -463,
+      "end": -464,
+      "sourceIds": [
+        "wj-source-songshu-06"
+      ]
+    },
+    {
+      "id": "wj-tenure-song-mingdi",
+      "name": "宋明帝刘彧",
+      "stateId": "liu-song",
+      "start": -464,
+      "end": -471,
+      "sourceIds": [
+        "wj-source-songshu-06"
+      ]
+    },
+    {
+      "id": "wj-tenure-song-houfeidi",
+      "name": "宋后废帝刘昱",
+      "stateId": "liu-song",
+      "start": -471,
+      "end": -476,
+      "sourceIds": [
+        "wj-source-songshu-06"
+      ]
+    },
+    {
+      "id": "wj-tenure-song-shundi",
+      "name": "宋顺帝刘准",
+      "stateId": "liu-song",
+      "start": -476,
+      "end": -478,
+      "sourceIds": [
+        "wj-source-songshu-06"
+      ]
+    },
+    {
+      "id": "wj-tenure-qi-gaodi",
+      "name": "齐高帝萧道成",
+      "stateId": "southern-qi",
+      "start": -478,
+      "end": -481,
+      "sourceIds": [
+        "wj-source-nanqishu-01"
+      ]
+    },
+    {
+      "id": "wj-tenure-qi-wudi",
+      "name": "齐武帝萧赜",
+      "stateId": "southern-qi",
+      "start": -481,
+      "end": -492,
+      "sourceIds": [
+        "wj-source-nanqishu-03"
+      ]
+    },
+    {
+      "id": "wj-tenure-qi-yulinwang",
+      "name": "齐郁林王萧昭业",
+      "stateId": "southern-qi",
+      "start": -492,
+      "end": -493,
+      "sourceIds": [
+        "wj-source-nanqishu-06"
+      ]
+    },
+    {
+      "id": "wj-tenure-qi-hailingwang",
+      "name": "齐海陵王萧昭文",
+      "stateId": "southern-qi",
+      "start": -493,
+      "end": -493,
+      "sourceIds": [
+        "wj-source-nanqishu-06"
+      ]
+    },
+    {
+      "id": "wj-tenure-qi-mingdi",
+      "name": "齐明帝萧鸾",
+      "stateId": "southern-qi",
+      "start": -493,
+      "end": -497,
+      "sourceIds": [
+        "wj-source-nanqishu-06"
+      ]
+    },
+    {
+      "id": "wj-tenure-qi-donghunhou",
+      "name": "齐东昏侯萧宝卷",
+      "stateId": "southern-qi",
+      "start": -497,
+      "end": -500,
+      "sourceIds": [
+        "wj-source-nanqishu-06"
+      ]
+    },
+    {
+      "id": "wj-tenure-qi-hedi",
+      "name": "齐和帝萧宝融",
+      "stateId": "southern-qi",
+      "start": -500,
+      "end": -501,
+      "sourceIds": [
+        "wj-source-nanqishu-06"
+      ]
+    },
+    {
+      "id": "wj-tenure-liang-wudi",
+      "name": "梁武帝萧衍",
+      "stateId": "southern-liang-dynasty",
+      "start": -501,
+      "end": -548,
+      "sourceIds": [
+        "wj-source-liangshu-01"
+      ]
+    },
+    {
+      "id": "wj-tenure-liang-jianwendi",
+      "name": "梁简文帝萧纲",
+      "stateId": "southern-liang-dynasty",
+      "start": -548,
+      "end": -550,
+      "sourceIds": [
+        "wj-source-liangshu-04"
+      ]
+    },
+    {
+      "id": "wj-tenure-liang-yuandi",
+      "name": "梁元帝萧绎",
+      "stateId": "southern-liang-dynasty",
+      "start": -551,
+      "end": -553,
+      "sourceIds": [
+        "wj-source-liangshu-04"
+      ]
+    },
+    {
+      "id": "wj-tenure-liang-jingdi",
+      "name": "梁敬帝萧方智",
+      "stateId": "southern-liang-dynasty",
+      "start": -554,
+      "end": -556,
+      "sourceIds": [
+        "wj-source-liangshu-04"
+      ]
+    },
+    {
+      "id": "wj-tenure-chen-wudi",
+      "name": "陈武帝陈霸先",
+      "stateId": "southern-chen",
+      "start": -556,
+      "end": -558,
+      "sourceIds": [
+        "wj-source-chenshu-01"
+      ]
+    },
+    {
+      "id": "wj-tenure-chen-wendi",
+      "name": "陈文帝陈蒨",
+      "stateId": "southern-chen",
+      "start": -558,
+      "end": -565,
+      "sourceIds": [
+        "wj-source-chenshu-03"
+      ]
+    },
+    {
+      "id": "wj-tenure-chen-feidi",
+      "name": "陈废帝陈伯宗",
+      "stateId": "southern-chen",
+      "start": -565,
+      "end": -567,
+      "sourceIds": [
+        "wj-source-chenshu-03"
+      ]
+    },
+    {
+      "id": "wj-tenure-chen-xuandi",
+      "name": "陈宣帝陈顼",
+      "stateId": "southern-chen",
+      "start": -568,
+      "end": -581,
+      "sourceIds": [
+        "wj-source-chenshu-03"
+      ]
+    },
+    {
+      "id": "wj-tenure-chen-houzhu",
+      "name": "陈后主陈叔宝",
+      "stateId": "southern-chen",
+      "start": -581,
+      "end": -588,
+      "sourceIds": [
+        "wj-source-chenshu-06"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-daowudi",
+      "name": "北魏道武帝拓跋珪",
+      "stateId": "northern-wei",
+      "start": -385,
+      "end": -408,
+      "sourceIds": [
+        "wj-source-weishu-02"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-mingyuandi",
+      "name": "北魏明元帝拓跋嗣",
+      "stateId": "northern-wei",
+      "start": -408,
+      "end": -422,
+      "sourceIds": [
+        "wj-source-weishu-03"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-taiwudi",
+      "name": "北魏太武帝拓跋焘",
+      "stateId": "northern-wei",
+      "start": -422,
+      "end": -451,
+      "sourceIds": [
+        "wj-source-weishu-04"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-wenchengdi",
+      "name": "北魏文成帝拓跋濬",
+      "stateId": "northern-wei",
+      "start": -451,
+      "end": -464,
+      "sourceIds": [
+        "wj-source-weishu-05"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-xianwendi",
+      "name": "北魏献文帝拓跋弘",
+      "stateId": "northern-wei",
+      "start": -464,
+      "end": -470,
+      "sourceIds": [
+        "wj-source-weishu-05"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-fengtaihou",
+      "name": "北魏文明太后冯氏（临朝称制）",
+      "stateId": "northern-wei",
+      "start": -475,
+      "end": -489,
+      "sourceIds": [
+        "wj-source-weishu-13",
+        "wj-source-weishu-07"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-xiaowendi",
+      "name": "北魏孝文帝元宏（拓跋宏）",
+      "stateId": "northern-wei",
+      "start": -470,
+      "end": -498,
+      "sourceIds": [
+        "wj-source-weishu-07"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-xuanwudi",
+      "name": "北魏宣武帝元恪",
+      "stateId": "northern-wei",
+      "start": -498,
+      "end": -514,
+      "sourceIds": [
+        "wj-source-weishu-08"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-xiaomingdi",
+      "name": "北魏孝明帝元诩",
+      "stateId": "northern-wei",
+      "start": -514,
+      "end": -527,
+      "sourceIds": [
+        "wj-source-weishu-08"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-xiaozhuangdi",
+      "name": "北魏孝庄帝元子攸",
+      "stateId": "northern-wei",
+      "start": -527,
+      "end": -529,
+      "sourceIds": [
+        "wj-source-weishu-10"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-jiemindi",
+      "name": "北魏节闵帝元恭",
+      "stateId": "northern-wei",
+      "start": -530,
+      "end": -531,
+      "sourceIds": [
+        "wj-source-weishu-10"
+      ]
+    },
+    {
+      "id": "wj-tenure-wei-xiaowudi",
+      "name": "北魏孝武帝元修",
+      "stateId": "northern-wei",
+      "start": -531,
+      "end": -533,
+      "sourceIds": [
+        "wj-source-weishu-10"
+      ]
+    },
+    {
+      "id": "wj-tenure-ewei-xiaojingdi",
+      "name": "东魏孝静帝元善见",
+      "stateId": "eastern-wei",
+      "start": -533,
+      "end": -549,
+      "sourceIds": [
+        "wj-source-weishu-12"
+      ]
+    },
+    {
+      "id": "wj-tenure-ewei-gaohuan",
+      "name": "高欢（东魏大丞相·晋阳霸府执政）",
+      "stateId": "eastern-wei",
+      "start": -533,
+      "end": -546,
+      "sourceIds": [
+        "wj-source-beiqishu-01"
+      ]
+    },
+    {
+      "id": "wj-tenure-wwei-wendi",
+      "name": "西魏文帝元宝炬",
+      "stateId": "western-wei",
+      "start": -534,
+      "end": -550,
+      "sourceIds": [
+        "wj-source-zhoushu-01"
+      ]
+    },
+    {
+      "id": "wj-tenure-wwei-feidi",
+      "name": "西魏废帝元钦",
+      "stateId": "western-wei",
+      "start": -550,
+      "end": -553,
+      "sourceIds": [
+        "wj-source-zhoushu-01"
+      ]
+    },
+    {
+      "id": "wj-tenure-wwei-gongdi",
+      "name": "西魏恭帝拓跋廓",
+      "stateId": "western-wei",
+      "start": -553,
+      "end": -555,
+      "sourceIds": [
+        "wj-source-zhoushu-03"
+      ]
+    },
+    {
+      "id": "wj-tenure-wwei-yuwentai",
+      "name": "宇文泰（西魏太师·大冢宰执政）",
+      "stateId": "western-wei",
+      "start": -534,
+      "end": -555,
+      "sourceIds": [
+        "wj-source-zhoushu-01"
+      ]
+    },
+    {
+      "id": "wj-tenure-nqi-wenxuandi",
+      "name": "北齐文宣帝高洋",
+      "stateId": "northern-qi",
+      "start": -549,
+      "end": -558,
+      "sourceIds": [
+        "wj-source-beiqishu-04"
+      ]
+    },
+    {
+      "id": "wj-tenure-nqi-feidi",
+      "name": "北齐废帝高殷",
+      "stateId": "northern-qi",
+      "start": -558,
+      "end": -559,
+      "sourceIds": [
+        "wj-source-beiqishu-04"
+      ]
+    },
+    {
+      "id": "wj-tenure-nqi-xiaozhaodi",
+      "name": "北齐孝昭帝高演",
+      "stateId": "northern-qi",
+      "start": -559,
+      "end": -560,
+      "sourceIds": [
+        "wj-source-beiqishu-04"
+      ]
+    },
+    {
+      "id": "wj-tenure-nqi-wuchengdi",
+      "name": "北齐武成帝高湛",
+      "stateId": "northern-qi",
+      "start": -560,
+      "end": -564,
+      "sourceIds": [
+        "wj-source-beiqishu-04"
+      ]
+    },
+    {
+      "id": "wj-tenure-nqi-houzhu",
+      "name": "北齐后主高纬",
+      "stateId": "northern-qi",
+      "start": -564,
+      "end": -576,
+      "sourceIds": [
+        "wj-source-beiqishu-04"
+      ]
+    },
+    {
+      "id": "wj-tenure-nzhou-xiaomindi",
+      "name": "北周孝闵帝宇文觉",
+      "stateId": "northern-zhou",
+      "start": -556,
+      "end": -556,
+      "sourceIds": [
+        "wj-source-zhoushu-03"
+      ]
+    },
+    {
+      "id": "wj-tenure-nzhou-mingdi",
+      "name": "北周明帝宇文毓",
+      "stateId": "northern-zhou",
+      "start": -556,
+      "end": -559,
+      "sourceIds": [
+        "wj-source-zhoushu-03"
+      ]
+    },
+    {
+      "id": "wj-tenure-nzhou-wudi",
+      "name": "北周武帝宇文邕",
+      "stateId": "northern-zhou",
+      "start": -559,
+      "end": -577,
+      "sourceIds": [
+        "wj-source-zhoushu-05"
+      ]
+    },
+    {
+      "id": "wj-tenure-nzhou-xuandi",
+      "name": "北周宣帝宇文赟",
+      "stateId": "northern-zhou",
+      "start": -577,
+      "end": -578,
+      "sourceIds": [
+        "wj-source-zhoushu-05"
+      ]
+    },
+    {
+      "id": "wj-tenure-nzhou-jingdi",
+      "name": "北周静帝宇文阐",
+      "stateId": "northern-zhou",
+      "start": -578,
+      "end": -580,
+      "sourceIds": [
+        "wj-source-zhoushu-05"
+      ]
+    },
+    {
+      "id": "st-tenure-sui-wendi",
+      "name": "隋文帝杨坚",
+      "stateId": "sui",
+      "start": -580,
+      "end": -603,
+      "sourceIds": [
+        "st-source-suishu-01"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "wj-event-01-westernjin-founding",
+      "name": "司马炎代魏建晋与泰始律令颁行",
+      "kind": "政治",
+      "year": -264,
+      "sourceIds": [
+        "tk-source-jinshu-003",
+        "wj-source-jinshu-040"
+      ]
+    },
+    {
+      "id": "wj-event-02-conquest-of-wu",
+      "name": "西晋灭吴之战与太康统一",
+      "kind": "军事",
+      "year": -279,
+      "sourceIds": [
+        "tk-source-jinshu-003",
+        "tk-source-jinshu-034",
+        "wj-source-jinshu-042"
+      ]
+    },
+    {
+      "id": "wj-event-03-war-of-eight-princes",
+      "name": "八王之乱爆发与西晋宗室内战",
+      "kind": "政治",
+      "year": -290,
+      "sourceIds": [
+        "wj-source-jinshu-004",
+        "wj-source-jinshu-031",
+        "wj-source-jinshu-059"
+      ]
+    },
+    {
+      "id": "wj-event-04-liuyuan-chenghan-304",
+      "name": "刘渊建汉与李雄建元（五胡十六国开端）",
+      "kind": "政治",
+      "year": -303,
+      "sourceIds": [
+        "wj-source-jinshu-101",
+        "wj-source-jinshu-121"
+      ]
+    },
+    {
+      "id": "wj-event-05-yongjia-disaster",
+      "name": "永嘉之乱与衣冠南渡",
+      "kind": "军事",
+      "year": -310,
+      "sourceIds": [
+        "wj-source-jinshu-005",
+        "wj-source-jinshu-101",
+        "wj-source-jinshu-104"
+      ]
+    },
+    {
+      "id": "wj-event-06-eastern-jin-founding",
+      "name": "司马睿建康称制与“王与马，共天下”",
+      "kind": "政治",
+      "year": -316,
+      "sourceIds": [
+        "wj-source-jinshu-006",
+        "wj-source-jinshu-065"
+      ]
+    },
+    {
+      "id": "wj-event-07-zuti-northern-expedition",
+      "name": "祖逖中流击楫北伐与王敦之乱",
+      "kind": "军事",
+      "year": -319,
+      "sourceIds": [
+        "wj-source-jinshu-062",
+        "wj-source-jinshu-098"
+      ]
+    },
+    {
+      "id": "wj-event-08-huanwen-campaigns",
+      "name": "桓温平灭成汉与三次北伐",
+      "kind": "军事",
+      "year": -346,
+      "sourceIds": [
+        "wj-source-jinshu-008",
+        "wj-source-jinshu-098",
+        "wj-source-jinshu-121"
+      ]
+    },
+    {
+      "id": "wj-event-09-fujian-wangmeng-unify-north",
+      "name": "苻坚任用王猛整顿前秦与统一北方",
+      "kind": "政治",
+      "year": -369,
+      "sourceIds": [
+        "wj-source-jinshu-113",
+        "wj-source-jinshu-109",
+        "wj-source-jinshu-086"
+      ]
+    },
+    {
+      "id": "wj-event-10-battle-of-feishui",
+      "name": "淝水之战与前秦北方瓦解",
+      "kind": "军事",
+      "year": -382,
+      "sourceIds": [
+        "wj-source-jinshu-009",
+        "wj-source-jinshu-079",
+        "wj-source-jinshu-113"
+      ]
+    },
+    {
+      "id": "wj-event-11-canhepi-northern-wei-rise",
+      "name": "拓跋珪复国建魏与参合陂之战",
+      "kind": "军事",
+      "year": -394,
+      "sourceIds": [
+        "wj-source-weishu-02",
+        "wj-source-jinshu-123"
+      ]
+    },
+    {
+      "id": "wj-event-12-liuyu-northern-expeditions",
+      "name": "刘裕灭南燕、灭后秦与收复洛阳长安",
+      "kind": "军事",
+      "year": -416,
+      "sourceIds": [
+        "wj-source-songshu-01",
+        "wj-source-jinshu-116",
+        "wj-source-jinshu-127"
+      ]
+    },
+    {
+      "id": "wj-event-13-liusong-founding-yuanjia",
+      "name": "刘裕代晋建宋与宋文帝元嘉之治",
+      "kind": "政治",
+      "year": -419,
+      "sourceIds": [
+        "wj-source-songshu-01",
+        "wj-source-songshu-05"
+      ]
+    },
+    {
+      "id": "wj-event-14-taiwudi-unify-north",
+      "name": "北魏太武帝灭夏、北燕、北凉统一北方",
+      "kind": "军事",
+      "year": -438,
+      "sourceIds": [
+        "wj-source-weishu-04",
+        "wj-source-weishu-35",
+        "wj-source-jinshu-129"
+      ]
+    },
+    {
+      "id": "wj-event-15-taihe-reforms-luoyang",
+      "name": "冯太后与北魏孝文帝太和改制及迁都洛阳",
+      "kind": "制度",
+      "year": -493,
+      "sourceIds": [
+        "wj-source-weishu-07",
+        "wj-source-weishu-13"
+      ]
+    },
+    {
+      "id": "wj-event-16-zhongli-battle",
+      "name": "萧衍建梁与钟离大捷",
+      "kind": "军事",
+      "year": -506,
+      "sourceIds": [
+        "wj-source-liangshu-01",
+        "wj-source-liangshu-12"
+      ]
+    },
+    {
+      "id": "wj-event-17-six-garrisons-heyin",
+      "name": "六镇起义、河阴之变与北魏分裂为东西魏",
+      "kind": "政治",
+      "year": -527,
+      "sourceIds": [
+        "wj-source-weishu-08",
+        "wj-source-weishu-10",
+        "wj-source-weishu-74"
+      ]
+    },
+    {
+      "id": "wj-event-18-houjing-rebellion",
+      "name": "侯景之乱与南朝门阀社会衰落",
+      "kind": "军事",
+      "year": -547,
+      "sourceIds": [
+        "wj-source-liangshu-01",
+        "wj-source-liangshu-04",
+        "wj-source-liangshu-56",
+        "wj-source-chenshu-01"
+      ]
+    },
+    {
+      "id": "wj-event-19-shaoyuan-yubi-fubing",
+      "name": "沙苑、玉壁之战与宇文泰创设西魏府兵制",
+      "kind": "制度",
+      "year": -549,
+      "sourceIds": [
+        "wj-source-zhoushu-01",
+        "wj-source-zhoushu-23",
+        "wj-source-zhoushu-31",
+        "wj-source-beiqishu-04"
+      ]
+    },
+    {
+      "id": "wj-event-20-zhou-wudi-unify-north",
+      "name": "北周武帝诛宇文护、建德灭佛与灭北齐统一北方",
+      "kind": "军事",
+      "year": -576,
+      "sourceIds": [
+        "wj-source-zhoushu-05",
+        "wj-source-beiqishu-04"
+      ]
+    },
+    {
+      "id": "wj-event-21-sui-conquest-of-chen",
+      "name": "杨坚代周建隋与开皇九年渡江平陈统一",
+      "kind": "军事",
+      "year": -588,
+      "sourceIds": [
+        "st-source-suishu-01",
+        "st-source-suishu-52",
+        "wj-source-chenshu-06"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tk-source-jinshu-003",
+      "title": "《晋书》卷三 · 武帝纪（司马炎）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷003"
+    },
+    {
+      "id": "tk-source-jinshu-034",
+      "title": "《晋书》卷三十四 · 羊祜杜预传",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷034"
+    },
+    {
+      "id": "wj-source-jinshu-004",
+      "title": "《晋书》卷四 · 惠帝纪（司马衷）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷004"
+    },
+    {
+      "id": "wj-source-jinshu-005",
+      "title": "《晋书》卷五 · 怀帝纪、愍帝纪（司马炽、司马邺）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷005"
+    },
+    {
+      "id": "wj-source-jinshu-006",
+      "title": "《晋书》卷六 · 元帝纪、明帝纪（司马睿、司马绍）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷006"
+    },
+    {
+      "id": "wj-source-jinshu-007",
+      "title": "《晋书》卷七 · 成帝纪、康帝纪（司马衍、司马岳）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷007"
+    },
+    {
+      "id": "wj-source-jinshu-008",
+      "title": "《晋书》卷八 · 穆帝纪、哀帝纪、废帝海西公纪",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷008"
+    },
+    {
+      "id": "wj-source-jinshu-009",
+      "title": "《晋书》卷九 · 简文帝纪、孝武帝纪（司马昱、司马曜）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷009"
+    },
+    {
+      "id": "wj-source-jinshu-010",
+      "title": "《晋书》卷十 · 安帝纪、恭帝纪（司马德宗、司马德文）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷010"
+    },
+    {
+      "id": "wj-source-jinshu-031",
+      "title": "《晋书》卷三十一 · 后妃传上（惠贾皇后等）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷031"
+    },
+    {
+      "id": "wj-source-jinshu-040",
+      "title": "《晋书》卷四十 · 贾充杨骏传",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷040"
+    },
+    {
+      "id": "wj-source-jinshu-042",
+      "title": "《晋书》卷四十二 · 王浑王濬唐彬传",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷042"
+    },
+    {
+      "id": "wj-source-jinshu-059",
+      "title": "《晋书》卷五十九 · 八王传（汝南王亮、楚王玮、赵王伦、齐王冏、长沙王乂、成都王颖、河间王颙、东海王越）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷059"
+    },
+    {
+      "id": "wj-source-jinshu-062",
+      "title": "《晋书》卷六十二 · 刘琨祖逖传",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷062"
+    },
+    {
+      "id": "wj-source-jinshu-065",
+      "title": "《晋书》卷六十五 · 王导传",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷065"
+    },
+    {
+      "id": "wj-source-jinshu-079",
+      "title": "《晋书》卷七十九 · 谢安传（附谢玄、谢石、谢琰）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷079"
+    },
+    {
+      "id": "wj-source-jinshu-086",
+      "title": "《晋书》卷八十六 · 张轨传（前凉）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷086"
+    },
+    {
+      "id": "wj-source-jinshu-087",
+      "title": "《晋书》卷八十七 · 凉武昭王李暠传（西凉）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷087"
+    },
+    {
+      "id": "wj-source-jinshu-098",
+      "title": "《晋书》卷九十八 · 王敦桓温传",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷098"
+    },
+    {
+      "id": "wj-source-jinshu-101",
+      "title": "《晋书》卷一百〇一至一百〇三 · 载记第一至第三（刘渊、刘聪、刘曜）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷101"
+    },
+    {
+      "id": "wj-source-jinshu-104",
+      "title": "《晋书》卷一百〇四至一百〇七 · 载记第四至第七（石勒、石虎、冉闵）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷104"
+    },
+    {
+      "id": "wj-source-jinshu-109",
+      "title": "《晋书》卷一百〇八至一百一十一 · 载记第八至第十一（慕容廆、慕容皝、慕容儁、慕容暐）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷109"
+    },
+    {
+      "id": "wj-source-jinshu-113",
+      "title": "《晋书》卷一百一十二至一百一十五 · 载记第十二至第十五（苻健、苻坚、王猛）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷113"
+    },
+    {
+      "id": "wj-source-jinshu-116",
+      "title": "《晋书》卷一百一十六至一百一十九 · 载记第十六至第十九（姚苌、姚兴、姚泓）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷116"
+    },
+    {
+      "id": "wj-source-jinshu-121",
+      "title": "《晋书》卷一百二十至一百二十一 · 载记第二十至第二十一（李特、李雄、李势）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷121"
+    },
+    {
+      "id": "wj-source-jinshu-122",
+      "title": "《晋书》卷一百二十二 · 载记第二十二（吕光、吕纂、吕隆）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷122"
+    },
+    {
+      "id": "wj-source-jinshu-123",
+      "title": "《晋书》卷一百二十三至一百二十四 · 载记第二十三至第二十四（慕容垂、慕容宝、慕容盛、慕容熙）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷123"
+    },
+    {
+      "id": "wj-source-jinshu-125",
+      "title": "《晋书》卷一百二十五 · 载记第二十五（乞伏国仁、乞伏乾归、乞伏炽磐、冯跋）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷125"
+    },
+    {
+      "id": "wj-source-jinshu-126",
+      "title": "《晋书》卷一百二十六 · 载记第二十六（秃发乌孤、秃发利鹿孤、秃发傉檀）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷126"
+    },
+    {
+      "id": "wj-source-jinshu-127",
+      "title": "《晋书》卷一百二十七至一百二十八 · 载记第二十七至第二十八（慕容德、慕容超）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷127"
+    },
+    {
+      "id": "wj-source-jinshu-129",
+      "title": "《晋书》卷一百二十九 · 载记第二十九（沮渠蒙逊）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷129"
+    },
+    {
+      "id": "wj-source-jinshu-130",
+      "title": "《晋书》卷一百三十 · 载记第三十（赫连勃勃）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷130"
+    },
+    {
+      "id": "wj-source-songshu-01",
+      "title": "《宋书》卷一至卷三 · 武帝纪（刘裕）",
+      "url": "https://zh.wikisource.org/zh-hans/宋書/卷1"
+    },
+    {
+      "id": "wj-source-songshu-04",
+      "title": "《宋书》卷四 · 少帝纪（刘义符）",
+      "url": "https://zh.wikisource.org/zh-hans/宋書/卷4"
+    },
+    {
+      "id": "wj-source-songshu-05",
+      "title": "《宋书》卷五 · 文帝纪（刘义隆）",
+      "url": "https://zh.wikisource.org/zh-hans/宋書/卷5"
+    },
+    {
+      "id": "wj-source-songshu-06",
+      "title": "《宋书》卷六至卷十 · 孝武帝、前废帝、明帝、后废帝、顺帝纪",
+      "url": "https://zh.wikisource.org/zh-hans/宋書/卷6"
+    },
+    {
+      "id": "wj-source-nanqishu-01",
+      "title": "《南齐书》卷一至卷二 · 高帝纪（萧道成）",
+      "url": "https://zh.wikisource.org/zh-hans/南齊書/卷1"
+    },
+    {
+      "id": "wj-source-nanqishu-03",
+      "title": "《南齐书》卷三 · 武帝纪（萧赜）",
+      "url": "https://zh.wikisource.org/zh-hans/南齊書/卷3"
+    },
+    {
+      "id": "wj-source-nanqishu-06",
+      "title": "《南齐书》卷四至卷八 · 郁林王、海陵王、明帝、东昏侯、和帝纪",
+      "url": "https://zh.wikisource.org/zh-hans/南齊書/卷6"
+    },
+    {
+      "id": "wj-source-liangshu-01",
+      "title": "《梁书》卷一至卷三 · 武帝纪（萧衍）",
+      "url": "https://zh.wikisource.org/zh-hans/梁書/卷01"
+    },
+    {
+      "id": "wj-source-liangshu-04",
+      "title": "《梁书》卷四至卷六 · 简文帝、元帝、敬帝纪",
+      "url": "https://zh.wikisource.org/zh-hans/梁書/卷04"
+    },
+    {
+      "id": "wj-source-liangshu-12",
+      "title": "《梁书》卷十二 · 韦叡传",
+      "url": "https://zh.wikisource.org/zh-hans/梁書/卷12"
+    },
+    {
+      "id": "wj-source-liangshu-56",
+      "title": "《梁书》卷五十六 · 侯景传",
+      "url": "https://zh.wikisource.org/zh-hans/梁書/卷56"
+    },
+    {
+      "id": "wj-source-chenshu-01",
+      "title": "《陈书》卷一至卷二 · 高祖纪（陈霸先）",
+      "url": "https://zh.wikisource.org/zh-hans/陳書/卷1"
+    },
+    {
+      "id": "wj-source-chenshu-03",
+      "title": "《陈书》卷三至卷五 · 世祖文帝、废帝、高宗宣帝纪",
+      "url": "https://zh.wikisource.org/zh-hans/陳書/卷3"
+    },
+    {
+      "id": "wj-source-chenshu-06",
+      "title": "《陈书》卷六 · 后主纪（陈叔宝）",
+      "url": "https://zh.wikisource.org/zh-hans/陳書/卷6"
+    },
+    {
+      "id": "wj-source-weishu-02",
+      "title": "《魏书》卷二 · 太祖道武帝纪（拓跋珪）",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷2"
+    },
+    {
+      "id": "wj-source-weishu-03",
+      "title": "《魏书》卷三 · 太宗明元帝纪（拓跋嗣）",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷3"
+    },
+    {
+      "id": "wj-source-weishu-04",
+      "title": "《魏书》卷四上、卷四下 · 世祖太武帝纪（拓跋焘）",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷4上"
+    },
+    {
+      "id": "wj-source-weishu-05",
+      "title": "《魏书》卷五至卷六 · 高宗文成帝纪、显祖献文帝纪",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷5"
+    },
+    {
+      "id": "wj-source-weishu-07",
+      "title": "《魏书》卷七上、卷七下 · 高祖孝文帝纪（元宏）",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷7上"
+    },
+    {
+      "id": "wj-source-weishu-08",
+      "title": "《魏书》卷八至卷九 · 世宗宣武帝纪、肃宗孝明帝纪",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷8"
+    },
+    {
+      "id": "wj-source-weishu-10",
+      "title": "《魏书》卷十至卷十一 · 孝庄帝纪、前废帝（节闵帝）及出帝（孝武帝）纪",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷10"
+    },
+    {
+      "id": "wj-source-weishu-12",
+      "title": "《魏书》卷十二 · 孝静帝纪（元善见 · 东魏）",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷12"
+    },
+    {
+      "id": "wj-source-weishu-13",
+      "title": "《魏书》卷十三 · 皇后列传（文明太后冯氏、宣武灵皇后胡氏等）",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷13"
+    },
+    {
+      "id": "wj-source-weishu-35",
+      "title": "《魏书》卷三十五 · 崔浩传",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷35"
+    },
+    {
+      "id": "wj-source-weishu-74",
+      "title": "《魏书》卷七十四 · 尔朱荣传",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷74"
+    },
+    {
+      "id": "wj-source-beiqishu-01",
+      "title": "《北齐书》卷一至卷三 · 神武帝纪（高欢）、文襄帝纪（高澄）",
+      "url": "https://zh.wikisource.org/zh-hans/北齊書/卷1"
+    },
+    {
+      "id": "wj-source-beiqishu-04",
+      "title": "《北齐书》卷四至卷八 · 文宣帝、废帝、孝昭帝、武成帝、后主幼主纪",
+      "url": "https://zh.wikisource.org/zh-hans/北齊書/卷4"
+    },
+    {
+      "id": "wj-source-zhoushu-01",
+      "title": "《周书》卷一至卷二 · 文帝纪（宇文泰）",
+      "url": "https://zh.wikisource.org/zh-hans/周書/卷01"
+    },
+    {
+      "id": "wj-source-zhoushu-03",
+      "title": "《周书》卷三至卷四 · 孝闵帝纪、明帝纪（宇文觉、宇文毓）",
+      "url": "https://zh.wikisource.org/zh-hans/周書/卷03"
+    },
+    {
+      "id": "wj-source-zhoushu-05",
+      "title": "《周书》卷五至卷八 · 武帝纪（宇文邕）、宣帝纪、静帝纪",
+      "url": "https://zh.wikisource.org/zh-hans/周書/卷05"
+    },
+    {
+      "id": "wj-source-zhoushu-23",
+      "title": "《周书》卷二十三 · 苏绰传",
+      "url": "https://zh.wikisource.org/zh-hans/周書/卷23"
+    },
+    {
+      "id": "wj-source-zhoushu-31",
+      "title": "《周书》卷三十一 · 韦孝宽传",
+      "url": "https://zh.wikisource.org/zh-hans/周書/卷31"
+    },
+    {
+      "id": "st-source-suishu-01",
+      "title": "《隋书》卷一至卷二 · 高祖纪（隋文帝杨坚）",
+      "url": "https://zh.wikisource.org/zh-hans/隋書/卷01"
+    },
+    {
+      "id": "st-source-suishu-52",
+      "title": "《隋书》卷五十二 · 韩擒虎贺若弼传",
+      "url": "https://zh.wikisource.org/zh-hans/隋書/卷52"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "Q03",
+  "title": "从雅克萨到昭莫多",
+  "intro": "东北的条约、漠南的会盟和草原上的战场，呈现三种边地交涉方式。",
+  "categories": [
+    "外交与会盟"
+  ],
+  "people": [],
+  "tracks": [
+    "康熙时的北部边地"
+  ],
+  "steps": [
+    {
+      "volume": "qing",
+      "event": "qing-1685-ts5g23q3s",
+      "actor": "康熙时的北部边地",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1689-i7wikjkt6",
+      "actor": "康熙时的北部边地",
+      "source": "ner",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1690-fgsg34ikjsgq",
+      "actor": "康熙时的北部边地",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1691-hlmfmu",
+      "actor": "康熙时的北部边地",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1696-k6lq0bhlm",
+      "actor": "康熙时的北部边地",
+      "source": "qsg",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qsg",
+        "ner"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ner",
+        "qsg"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qsg"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qsg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "ST02",
+  "title": "从晋阳起兵到贞观",
+  "intro": "李渊从晋阳进入关中，李世民在虎牢取得胜利，权力交接又回到长安。",
+  "categories": [
+    "国家兴亡"
+  ],
+  "people": [],
+  "tracks": [
+    "李氏父子"
+  ],
+  "steps": [
+    {
+      "volume": "sui-tang",
+      "event": "sui-tang-617-33",
+      "actor": "李氏父子",
+      "source": "jt",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "st-event-05-jinyang-uprising-tang-founding",
+      "actor": "李氏父子",
+      "source": "st-source-jts-01",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "sui-tang-621-66",
+      "actor": "李氏父子",
+      "source": "jt",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "st-event-06-xuanwumen-zhenguan",
+      "actor": "李氏父子",
+      "source": "st-source-jts-02",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "st-event-07-east-turks-heavenly-qaghan",
+      "actor": "李氏父子",
+      "source": "st-source-jts-02",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "jt",
+        "st-source-jts-01"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "st-source-jts-01",
+        "jt"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "jt",
+        "st-source-jts-02"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "st-source-jts-02"
+      ]
+    }
+  ]
+}

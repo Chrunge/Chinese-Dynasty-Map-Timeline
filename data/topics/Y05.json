@@ -1,0 +1,361 @@
+{
+  "id": "Y05",
+  "title": "蒙古三次西征",
+  "intro": "第一路越天山攻花剌子模，第二路从伏尔加河向欧洲推进，第三路翻越伊朗高原直抵叙利亚。点图例可单看其中一路。",
+  "tag": "军事行动",
+  "categories": [
+    "战争与事件",
+    "国家兴亡"
+  ],
+  "people": [
+    "ymq-person-temujin",
+    "map-batu",
+    "yuan-person-subutai",
+    "map-hulagu"
+  ],
+  "tracks": [
+    "成吉思汗",
+    "拔都诸军",
+    "旭烈兀诸军"
+  ],
+  "steps": [
+    {
+      "volume": "yuan",
+      "year": -1205,
+      "site": "mg160",
+      "actor": "铁木真",
+      "heading": "从蒙古草原看向西方",
+      "story": "斡难河源大会上，铁木真被推为成吉思汗。十余年间，蒙古军与西夏、金朝交战，势力又向西越过阿尔泰山。三次西征由不同世代的将领率领。",
+      "source": "mongol1",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "ymq-person-temujin"
+      ],
+      "event": "yuan-event-01-temujin-kurultai-yassa"
+    },
+    {
+      "volume": "yuan",
+      "year": -1218,
+      "site": "mo-ot",
+      "actor": "成吉思汗诸军",
+      "heading": "第一役，围讹答剌",
+      "story": "花剌子模边城讹答剌的商队遇害事件引发冲突。蒙古大军来到锡尔河畔，分兵围城。成吉思汗与拖雷另率军穿越沙漠。",
+      "source": "mongol1",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "ymq-person-temujin"
+      ]
+    },
+    {
+      "volume": "yuan",
+      "year": -1219,
+      "site": "mo-bu",
+      "actor": "铁木真",
+      "heading": "绕到不花剌",
+      "story": "越过克孜勒库姆沙漠，蒙古军抵达不花剌。这里就是今天的布哈拉。沿锡尔河设防的城镇仍在抵抗时，纵深处的大城已经受攻。",
+      "source": "ilkhan",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "ymq-person-temujin"
+      ]
+    },
+    {
+      "volume": "yuan",
+      "year": -1219,
+      "site": "mo-sm",
+      "actor": "铁木真",
+      "heading": "攻取寻思干",
+      "story": "各路军队在寻思干会合。花剌子模国王西逃，哲别、速不台等奉命追击。成吉思汗主力则向阿姆河以南推进。",
+      "source": "mongol1",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "ymq-person-temujin",
+        "yuan-person-subutai"
+      ]
+    },
+    {
+      "volume": "yuan",
+      "year": -1220,
+      "site": "mo-in",
+      "actor": "铁木真",
+      "heading": "追到印度河",
+      "story": "花剌子模王子札兰丁在印度河边战败，渡河逃走。蒙古军后来北返。与此同时，另一路追兵经高加索进入黑海以北的草原。",
+      "source": "ilkhan",
+      "kind": "地望有异",
+      "evidence": {
+        "time": "年",
+        "place": "印度河沿岸战场约位",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "ymq-person-temujin"
+      ]
+    },
+    {
+      "volume": "yuan",
+      "year": -1235,
+      "site": "mo-vo",
+      "actor": "拔都诸军",
+      "heading": "第二役，进入伏尔加河流域",
+      "story": "窝阔台时期，诸王子弟率军西进，拔都居主导地位，速不台参与指挥。蒙古军攻取伏尔加保加尔人的城镇，继而转向罗斯诸公国。",
+      "source": "mongol2",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取伏尔加河中游区域",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "map-batu",
+        "yuan-person-subutai"
+      ]
+    },
+    {
+      "volume": "yuan",
+      "year": -1236,
+      "date": "1237年冬",
+      "site": "mo-ry",
+      "actor": "拔都诸军",
+      "heading": "旧梁赞陷落",
+      "story": "蒙古军进入东北罗斯，梁赞遭到毁坏。地图标在旧城遗址，今天的梁赞在它西北方。随后弗拉基米尔等地也遭到进攻。",
+      "source": "mongolbook",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "1237年冬",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "map-batu"
+      ]
+    },
+    {
+      "volume": "yuan",
+      "year": -1239,
+      "site": "mo-ky",
+      "actor": "拔都诸军",
+      "heading": "攻下第聂伯河边的基辅",
+      "story": "经过数年作战，蒙古军转向罗斯南部。基辅陷落后，大军越过喀尔巴阡山，分路进入波兰和匈牙利。",
+      "source": "mongolbook",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "map-batu"
+      ]
+    },
+    {
+      "volume": "yuan",
+      "year": -1240,
+      "site": "mo-mu",
+      "actor": "拔都、速不台",
+      "heading": "绍约河上的渡河战",
+      "story": "蒙古军和匈牙利军隔河相对。桥头争夺之外，另有部队从下游渡河迂回。次年蒙古军撤出中欧，钦察草原成为拔都势力的重心。",
+      "source": "subutai",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "穆希附近战区",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "map-batu",
+        "yuan-person-subutai"
+      ]
+    },
+    {
+      "volume": "yuan",
+      "year": -1255,
+      "site": "mo-al",
+      "actor": "旭烈兀",
+      "heading": "第三役，伊朗山堡",
+      "story": "蒙哥命弟弟旭烈兀西征。军队越过阿姆河，进入伊朗，迫使尼扎里派首领投降。阿拉穆特等山堡相继落入蒙古军手中。",
+      "source": "mongol3",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取山堡群中的阿拉穆特堡",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "map-hulagu"
+      ]
+    },
+    {
+      "volume": "yuan",
+      "year": -1257,
+      "site": "mo-ba",
+      "actor": "旭烈兀",
+      "heading": "报达陷落",
+      "story": "蒙古军从底格里斯河两岸合围报达，也就是巴格达。城破后，阿拔斯王朝在巴格达的统治终结。西征方向随后转向叙利亚。",
+      "source": "ilkhan",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "map-hulagu"
+      ]
+    },
+    {
+      "volume": "yuan",
+      "year": -1259,
+      "site": "mo-da",
+      "actor": "蒙古西征军",
+      "heading": "大马士革易手",
+      "story": "阿勒颇失守后，蒙古军进入大马士革。蒙哥去世的消息传来，旭烈兀率主力撤回，留下怯的不花等部驻守叙利亚。",
+      "source": "ilkhan",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "由蒙古军前锋进入",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "map-hulagu"
+      ]
+    },
+    {
+      "volume": "yuan",
+      "year": -1259,
+      "site": "mo-aj",
+      "actor": "怯的不花所部",
+      "heading": "艾因贾鲁特受挫",
+      "story": "埃及马穆鲁克军北上，在艾因贾鲁特击败怯的不花所部。蒙古军退出大马士革，后来伊利汗国和马穆鲁克长期在叙利亚方向对峙。",
+      "source": "ilkhan",
+      "kind": "地望有异",
+      "evidence": {
+        "time": "年",
+        "place": "以山谷东部为战场参照",
+        "presence": "未单独核实"
+      }
+    }
+  ],
+  "paths": [
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "mongol1",
+        "ilkhan"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "ilkhan",
+        "mongol1"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "mongol1",
+        "ilkhan"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "mongol2",
+        "mongolbook"
+      ]
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "mongolbook"
+      ]
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "mongolbook",
+        "subutai"
+      ]
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "track": 2,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "mongol3",
+        "ilkhan"
+      ]
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "track": 2,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "ilkhan"
+      ]
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "track": 2,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "ilkhan"
+      ]
+    }
+  ],
+  "related": [
+    "Y01"
+  ],
+  "map": "eurasia"
+}

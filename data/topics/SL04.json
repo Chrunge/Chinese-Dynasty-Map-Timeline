@@ -1,0 +1,96 @@
+{
+  "id": "SL04",
+  "title": "南宋行朝的最后三年",
+  "intro": "临安失守之后，赵昰、赵昺先后即位。沿闽粤海岸看福州、碙洲和崖山，直到1279年。",
+  "categories": [
+    "国家兴亡"
+  ],
+  "people": [
+    "sl-person-zhao-shi",
+    "sl-person-zhao-bing"
+  ],
+  "tracks": [
+    "宋末行朝"
+  ],
+  "steps": [
+    {
+      "volume": "liao-jin-song",
+      "event": "liao-jin-song-1276-84",
+      "actor": "宋末行朝",
+      "source": "end",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "liao-jin-song-1276-109",
+      "actor": "宋末行朝",
+      "source": "end",
+      "kind": "文献记载",
+      "people": [
+        "sl-person-zhao-shi"
+      ],
+      "evidence": {
+        "presence": "文献记载"
+      }
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "liao-jin-song-1278-149",
+      "actor": "宋末行朝",
+      "source": "end",
+      "kind": "地望有异",
+      "people": [
+        "sl-person-zhao-bing"
+      ],
+      "evidence": {
+        "place": "碙洲地望有异"
+      }
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "sl-event-12-diaoyucheng-xiangyang-yashan",
+      "actor": "宋末行朝",
+      "source": "sl-source-songshi-041",
+      "kind": "文献记载",
+      "people": [
+        "sl-person-zhao-bing"
+      ],
+      "evidence": {
+        "presence": "文献记载"
+      }
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "end"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "end"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        "end",
+        "sl-source-songshi-041"
+      ]
+    }
+  ]
+}

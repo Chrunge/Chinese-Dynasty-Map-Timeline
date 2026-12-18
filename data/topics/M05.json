@@ -1,0 +1,127 @@
+{
+  "id": "M05",
+  "title": "甲申之变与南明转徙",
+  "intro": "从北京向南看南京、福州和肇庆。永历帝辗转西南，最后在昆明遇害。",
+  "categories": [
+    "国家兴亡"
+  ],
+  "people": [],
+  "tracks": [
+    "明朝的最后几座都城"
+  ],
+  "steps": [
+    {
+      "volume": "ming",
+      "event": "ming-event-08-sarhu-ningyuan-jiashen",
+      "actor": "明朝的最后几座都城",
+      "source": "ymq-source-mingshi-20",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "ming",
+      "event": "ming-1644-iokhm1k5q",
+      "actor": "明朝的最后几座都城",
+      "source": "ms",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "ming",
+      "event": "ming-1645-jfwijik5q",
+      "actor": "明朝的最后几座都城",
+      "source": "ms",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "ming",
+      "event": "ming-1645-o0fijik5q",
+      "actor": "明朝的最后几座都城",
+      "source": "ms",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "ming",
+      "event": "ming-1646-pdzio6",
+      "actor": "明朝的最后几座都城",
+      "source": "ms",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "ming",
+      "event": "ming-1659-pkuryi",
+      "actor": "明朝的最后几座都城",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "ming",
+      "event": "ming-1662-k5ik5q",
+      "actor": "明朝的最后几座都城",
+      "source": "qsg",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ymq-source-mingshi-20",
+        "ms"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ms"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ms"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ms"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ms",
+        "qsg"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qsg"
+      ]
+    }
+  ]
+}

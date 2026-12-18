@@ -1,0 +1,50 @@
+[
+  {
+    "volume": "west",
+    "adapter": "west"
+  },
+  {
+    "volume": "spring",
+    "adapter": "east"
+  },
+  {
+    "volume": "war",
+    "adapter": "east"
+  },
+  {
+    "volume": "qin-han",
+    "adapter": "chronology"
+  },
+  {
+    "volume": "three-kingdoms",
+    "adapter": "medieval"
+  },
+  {
+    "volume": "wei-jin-nan-bei",
+    "adapter": "medieval"
+  },
+  {
+    "volume": "sui-tang",
+    "adapter": "medieval"
+  },
+  {
+    "volume": "five-dynasties",
+    "adapter": "medieval"
+  },
+  {
+    "volume": "liao-jin-song",
+    "adapter": "medieval"
+  },
+  {
+    "volume": "yuan",
+    "adapter": "medieval"
+  },
+  {
+    "volume": "ming",
+    "adapter": "medieval"
+  },
+  {
+    "volume": "qing",
+    "adapter": "medieval"
+  }
+]

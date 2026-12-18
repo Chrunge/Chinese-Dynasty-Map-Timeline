@@ -1,0 +1,129 @@
+{
+  "id": "WJ03",
+  "title": "北魏迁都与东西分立",
+  "intro": "盛乐、平城和洛阳是北魏先后三个中心。分裂之后，两座新的都城分别落在河北和关中。",
+  "categories": [
+    "国家兴亡"
+  ],
+  "people": [],
+  "tracks": [
+    "北魏"
+  ],
+  "steps": [
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wei-jin-nan-bei-386-58",
+      "actor": "北魏",
+      "source": "ws",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wei-jin-nan-bei-398-32",
+      "actor": "北魏",
+      "source": "ws",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wj-event-14-taiwudi-unify-north",
+      "actor": "北魏",
+      "source": "wj-source-jinshu-129",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wj-event-15-taihe-reforms-luoyang",
+      "actor": "北魏",
+      "source": "wj-source-weishu-07",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wj-event-17-six-garrisons-heyin",
+      "actor": "北魏",
+      "source": "wj-source-weishu-08",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wei-jin-nan-bei-534-10",
+      "actor": "北魏",
+      "source": "bs",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "wei-jin-nan-bei",
+      "event": "wei-jin-nan-bei-535-2",
+      "actor": "北魏",
+      "source": "bs",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ws"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ws",
+        "wj-source-jinshu-129"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "wj-source-jinshu-129",
+        "wj-source-weishu-07"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "wj-source-weishu-07",
+        "wj-source-weishu-08"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "wj-source-weishu-08",
+        "bs"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "bs"
+      ]
+    }
+  ]
+}

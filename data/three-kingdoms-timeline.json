@@ -1,0 +1,565 @@
+{
+  "start": -188,
+  "last": -279,
+  "rulers": [
+    {
+      "id": "qh-tenure-han-xiandi",
+      "name": "汉献帝刘协",
+      "stateId": "eastern-han",
+      "start": -188,
+      "end": -219,
+      "sourceIds": [
+        "qh-source-houhanshu-009"
+      ]
+    },
+    {
+      "id": "tk-tenure-caocao-foundation",
+      "name": "曹操（汉司空/丞相/魏公/魏王）",
+      "stateId": "eastern-han",
+      "start": -195,
+      "end": -219,
+      "sourceIds": [
+        "tk-source-sgz-01"
+      ]
+    },
+    {
+      "id": "tk-tenure-liubei-hanzhong",
+      "name": "刘备（益州牧至汉中王阶段）",
+      "stateId": "eastern-han",
+      "start": -213,
+      "end": -220,
+      "sourceIds": [
+        "tk-source-sgz-32"
+      ]
+    },
+    {
+      "id": "tk-tenure-sunce-jiangdong",
+      "name": "孙策（平定江东·讨逆将军/吴侯）",
+      "stateId": "eastern-han",
+      "start": -194,
+      "end": -199,
+      "sourceIds": [
+        "tk-source-sgz-46"
+      ]
+    },
+    {
+      "id": "tk-tenure-sunquan-early",
+      "name": "孙权（统事江东阶段）",
+      "stateId": "eastern-han",
+      "start": -199,
+      "end": -220,
+      "sourceIds": [
+        "tk-source-sgz-47"
+      ]
+    },
+    {
+      "id": "tk-tenure-cao-pi",
+      "name": "魏文帝曹丕",
+      "stateId": "cao-wei",
+      "start": -219,
+      "end": -225,
+      "sourceIds": [
+        "tk-source-sgz-02"
+      ]
+    },
+    {
+      "id": "tk-tenure-cao-rui",
+      "name": "魏明帝曹叡",
+      "stateId": "cao-wei",
+      "start": -225,
+      "end": -238,
+      "sourceIds": [
+        "tk-source-sgz-03"
+      ]
+    },
+    {
+      "id": "tk-tenure-cao-fang",
+      "name": "魏齐王曹芳",
+      "stateId": "cao-wei",
+      "start": -238,
+      "end": -253,
+      "sourceIds": [
+        "tk-source-sgz-04"
+      ]
+    },
+    {
+      "id": "tk-tenure-cao-mao",
+      "name": "魏高贵乡公曹髦",
+      "stateId": "cao-wei",
+      "start": -253,
+      "end": -259,
+      "sourceIds": [
+        "tk-source-sgz-04"
+      ]
+    },
+    {
+      "id": "tk-tenure-cao-huan",
+      "name": "魏元帝曹奂",
+      "stateId": "cao-wei",
+      "start": -259,
+      "end": -264,
+      "sourceIds": [
+        "tk-source-sgz-04"
+      ]
+    },
+    {
+      "id": "tk-tenure-liu-bei",
+      "name": "汉昭烈帝刘备",
+      "stateId": "shu-han",
+      "start": -220,
+      "end": -222,
+      "sourceIds": [
+        "tk-source-sgz-32"
+      ]
+    },
+    {
+      "id": "tk-tenure-liu-shan",
+      "name": "蜀汉后主刘禅",
+      "stateId": "shu-han",
+      "start": -222,
+      "end": -262,
+      "sourceIds": [
+        "tk-source-sgz-33"
+      ]
+    },
+    {
+      "id": "tk-tenure-sun-quan",
+      "name": "吴大帝孙权（吴王建元至称帝）",
+      "stateId": "sun-wu",
+      "start": -221,
+      "end": -251,
+      "sourceIds": [
+        "tk-source-sgz-47"
+      ]
+    },
+    {
+      "id": "tk-tenure-sun-liang",
+      "name": "吴会稽王孙亮",
+      "stateId": "sun-wu",
+      "start": -251,
+      "end": -257,
+      "sourceIds": [
+        "tk-source-sgz-48"
+      ]
+    },
+    {
+      "id": "tk-tenure-sun-xiu",
+      "name": "吴景帝孙休",
+      "stateId": "sun-wu",
+      "start": -257,
+      "end": -263,
+      "sourceIds": [
+        "tk-source-sgz-48"
+      ]
+    },
+    {
+      "id": "tk-tenure-sun-hao",
+      "name": "吴末帝孙皓",
+      "stateId": "sun-wu",
+      "start": -263,
+      "end": -279,
+      "sourceIds": [
+        "tk-source-sgz-48"
+      ]
+    },
+    {
+      "id": "tk-tenure-sima-yan",
+      "name": "晋武帝司马炎",
+      "stateId": "western-jin",
+      "start": -264,
+      "end": -289,
+      "sourceIds": [
+        "tk-source-jinshu-003"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "tk-event-01-dongzhuo",
+      "name": "董卓入京废立与关东联军讨董",
+      "kind": "政治",
+      "year": -189,
+      "sourceIds": [
+        "qh-source-houhanshu-009",
+        "qh-source-houhanshu-072",
+        "tk-source-sgz-01",
+        "tk-source-sgz-06"
+      ]
+    },
+    {
+      "id": "tk-event-02-xudu-tuntian",
+      "name": "曹操迎汉献帝都许与兴办屯田",
+      "kind": "政治",
+      "year": -195,
+      "sourceIds": [
+        "tk-source-sgz-01",
+        "tk-source-sgz-10",
+        "tk-source-sgz-16"
+      ]
+    },
+    {
+      "id": "tk-event-03-sunce-jiangdong",
+      "name": "孙策渡江平定江东与孙权统事",
+      "kind": "战争",
+      "year": -199,
+      "sourceIds": [
+        "tk-source-sgz-46",
+        "tk-source-sgz-47",
+        "tk-source-sgz-54"
+      ]
+    },
+    {
+      "id": "tk-event-04-guandu",
+      "name": "官渡之战",
+      "kind": "战争",
+      "year": -199,
+      "sourceIds": [
+        "tk-source-sgz-01",
+        "tk-source-sgz-06",
+        "tk-source-sgz-10"
+      ]
+    },
+    {
+      "id": "tk-event-05-longzhong",
+      "name": "三顾茅庐与《隆中对》",
+      "kind": "政治",
+      "year": -206,
+      "sourceIds": [
+        "tk-source-sgz-32",
+        "tk-source-sgz-35"
+      ]
+    },
+    {
+      "id": "tk-event-06-chibi",
+      "name": "赤壁之战",
+      "kind": "战争",
+      "year": -207,
+      "sourceIds": [
+        "tk-source-sgz-01",
+        "tk-source-sgz-32",
+        "tk-source-sgz-47",
+        "tk-source-sgz-54"
+      ]
+    },
+    {
+      "id": "tk-event-07-liubei-yizhou",
+      "name": "曹操受封魏公与刘备入主益州",
+      "kind": "政治",
+      "year": -213,
+      "sourceIds": [
+        "tk-source-sgz-01",
+        "tk-source-sgz-32",
+        "tk-source-sgz-37"
+      ]
+    },
+    {
+      "id": "tk-event-08-hanzhong-jingzhou",
+      "name": "汉中之战、关羽威震华夏与吕蒙白衣渡江",
+      "kind": "战争",
+      "year": -218,
+      "sourceIds": [
+        "tk-source-sgz-01",
+        "tk-source-sgz-32",
+        "tk-source-sgz-36",
+        "tk-source-sgz-54"
+      ]
+    },
+    {
+      "id": "tk-event-09-jiupin",
+      "name": "陈群创行九品中正制（九品官人法）",
+      "kind": "改革",
+      "year": -219,
+      "sourceIds": [
+        "tk-source-sgz-02",
+        "tk-source-sgz-22"
+      ]
+    },
+    {
+      "id": "tk-event-10-wei-establishment",
+      "name": "曹丕受禅称帝建立曹魏",
+      "kind": "政治",
+      "year": -219,
+      "sourceIds": [
+        "tk-source-sgz-02",
+        "qh-source-houhanshu-009"
+      ]
+    },
+    {
+      "id": "tk-event-11-shu-establishment",
+      "name": "刘备于成都称帝建立蜀汉",
+      "kind": "政治",
+      "year": -220,
+      "sourceIds": [
+        "tk-source-sgz-32"
+      ]
+    },
+    {
+      "id": "tk-event-12-yiling",
+      "name": "夷陵之战（猇亭之战）",
+      "kind": "战争",
+      "year": -221,
+      "sourceIds": [
+        "tk-source-sgz-32",
+        "tk-source-sgz-47",
+        "tk-source-sgz-58"
+      ]
+    },
+    {
+      "id": "tk-event-13-wu-jianyuan",
+      "name": "孙权建元黄武与击退曹丕三路伐吴",
+      "kind": "政治",
+      "year": -221,
+      "sourceIds": [
+        "tk-source-sgz-47",
+        "tk-source-sgz-02"
+      ]
+    },
+    {
+      "id": "tk-event-14-baidicheng",
+      "name": "白帝城托孤与诸葛亮平定南中",
+      "kind": "政治",
+      "year": -222,
+      "sourceIds": [
+        "tk-source-sgz-32",
+        "tk-source-sgz-33",
+        "tk-source-sgz-35"
+      ]
+    },
+    {
+      "id": "tk-event-15-zhuge-beifa",
+      "name": "诸葛亮上《出师表》与第一次北伐（街亭之战）",
+      "kind": "战争",
+      "year": -227,
+      "sourceIds": [
+        "tk-source-sgz-35",
+        "tk-source-sgz-17",
+        "tk-source-sgz-09"
+      ]
+    },
+    {
+      "id": "tk-event-16-sunquan-emperor",
+      "name": "孙权正式称帝与迁都建业、卫温航抵夷洲",
+      "kind": "政治",
+      "year": -228,
+      "sourceIds": [
+        "tk-source-sgz-47"
+      ]
+    },
+    {
+      "id": "tk-event-17-wuzhangyuan",
+      "name": "五丈原之战与诸葛亮病逝",
+      "kind": "战争",
+      "year": -233,
+      "sourceIds": [
+        "tk-source-sgz-35",
+        "tk-source-jinshu-001"
+      ]
+    },
+    {
+      "id": "tk-event-18-liaodong",
+      "name": "司马懿平定辽东公孙渊",
+      "kind": "战争",
+      "year": -237,
+      "sourceIds": [
+        "tk-source-sgz-03",
+        "tk-source-jinshu-001"
+      ]
+    },
+    {
+      "id": "tk-event-19-gaopingling",
+      "name": "高平陵之变",
+      "kind": "政治",
+      "year": -248,
+      "sourceIds": [
+        "tk-source-sgz-04",
+        "tk-source-sgz-09",
+        "tk-source-jinshu-001"
+      ]
+    },
+    {
+      "id": "tk-event-20-caomao-death",
+      "name": "甘露之变（高贵乡公曹髦遇弑）",
+      "kind": "政治",
+      "year": -259,
+      "sourceIds": [
+        "tk-source-sgz-04",
+        "tk-source-jinshu-002"
+      ]
+    },
+    {
+      "id": "tk-event-21-wei-conquers-shu",
+      "name": "邓艾偷渡阴平与魏灭蜀汉",
+      "kind": "战争",
+      "year": -262,
+      "sourceIds": [
+        "tk-source-sgz-04",
+        "tk-source-sgz-28",
+        "tk-source-sgz-33",
+        "tk-source-sgz-44"
+      ]
+    },
+    {
+      "id": "tk-event-22-jin-establishment",
+      "name": "司马炎代魏建西晋",
+      "kind": "政治",
+      "year": -264,
+      "sourceIds": [
+        "tk-source-jinshu-003",
+        "tk-source-sgz-04"
+      ]
+    },
+    {
+      "id": "tk-event-23-jin-conquers-wu",
+      "name": "西晋灭吴统一全国",
+      "kind": "战争",
+      "year": -279,
+      "sourceIds": [
+        "tk-source-jinshu-003",
+        "tk-source-jinshu-034",
+        "tk-source-sgz-48"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "qh-source-houhanshu-009",
+      "title": "《后汉书》卷九 · 孝献帝纪",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷9"
+    },
+    {
+      "id": "qh-source-houhanshu-072",
+      "title": "《后汉书》卷七十二 · 董卓列传",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷72"
+    },
+    {
+      "id": "tk-source-sgz-01",
+      "title": "《三国志》卷一 · 魏书·武帝纪（曹操）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷01"
+    },
+    {
+      "id": "tk-source-sgz-02",
+      "title": "《三国志》卷二 · 魏书·文帝纪（曹丕）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷02"
+    },
+    {
+      "id": "tk-source-sgz-03",
+      "title": "《三国志》卷三 · 魏书·明帝纪（曹叡）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷03"
+    },
+    {
+      "id": "tk-source-sgz-04",
+      "title": "《三国志》卷四 · 魏书·三少帝纪（曹芳、曹髦、曹奂）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷04"
+    },
+    {
+      "id": "tk-source-sgz-06",
+      "title": "《三国志》卷六 · 魏书·董二袁刘传（董卓、袁绍、袁术、刘表）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷06"
+    },
+    {
+      "id": "tk-source-sgz-09",
+      "title": "《三国志》卷九 · 魏书·诸夏侯曹传（夏侯惇、夏侯渊、曹仁、曹真、曹爽）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷09"
+    },
+    {
+      "id": "tk-source-sgz-10",
+      "title": "《三国志》卷十 · 魏书·荀彧荀攸贾诩传",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷10"
+    },
+    {
+      "id": "tk-source-sgz-16",
+      "title": "《三国志》卷十六 · 魏书·任峻苏则杜畿郑浑仓慈传",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷16"
+    },
+    {
+      "id": "tk-source-sgz-17",
+      "title": "《三国志》卷十七 · 魏书·张辽乐进于禁张郃徐晃传",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷17"
+    },
+    {
+      "id": "tk-source-sgz-22",
+      "title": "《三国志》卷二十二 · 魏书·桓阶陈群陈矫徐宣卫臻卢毓传",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷22"
+    },
+    {
+      "id": "tk-source-sgz-28",
+      "title": "《三国志》卷二十八 · 魏书·王凌毌丘俭诸葛诞邓艾钟会传",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷28"
+    },
+    {
+      "id": "tk-source-sgz-32",
+      "title": "《三国志》卷三十二 · 蜀书·先主传（刘备）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷32"
+    },
+    {
+      "id": "tk-source-sgz-33",
+      "title": "《三国志》卷三十三 · 蜀书·后主传（刘禅）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷33"
+    },
+    {
+      "id": "tk-source-sgz-35",
+      "title": "《三国志》卷三十五 · 蜀书·诸葛亮传",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷35"
+    },
+    {
+      "id": "tk-source-sgz-36",
+      "title": "《三国志》卷三十六 · 蜀书·关羽张飞马超黄忠赵云传",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷36"
+    },
+    {
+      "id": "tk-source-sgz-37",
+      "title": "《三国志》卷三十七 · 蜀书·庞统法正传",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷37"
+    },
+    {
+      "id": "tk-source-sgz-44",
+      "title": "《三国志》卷四十四 · 蜀书·蒋琬费祎姜维传",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷44"
+    },
+    {
+      "id": "tk-source-sgz-46",
+      "title": "《三国志》卷四十六 · 吴书·孙破虏讨逆传（孙坚、孙策）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷46"
+    },
+    {
+      "id": "tk-source-sgz-47",
+      "title": "《三国志》卷四十七 · 吴书·吴主传（孙权）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷47"
+    },
+    {
+      "id": "tk-source-sgz-48",
+      "title": "《三国志》卷四十八 · 吴书·三嗣主传（孙亮、孙休、孙皓）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷48"
+    },
+    {
+      "id": "tk-source-sgz-54",
+      "title": "《三国志》卷五十四 · 吴书·周瑜鲁肃吕蒙传",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷54"
+    },
+    {
+      "id": "tk-source-sgz-58",
+      "title": "《三国志》卷五十八 · 吴书·陆逊传（附陆抗）",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷58"
+    },
+    {
+      "id": "tk-source-jinshu-001",
+      "title": "《晋书》卷一 · 宣帝纪（司马懿）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷001"
+    },
+    {
+      "id": "tk-source-jinshu-002",
+      "title": "《晋书》卷二 · 景帝纪、文帝纪（司马师、司马昭）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷002"
+    },
+    {
+      "id": "tk-source-jinshu-003",
+      "title": "《晋书》卷三 · 武帝纪（司马炎）",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷003"
+    },
+    {
+      "id": "tk-source-jinshu-034",
+      "title": "《晋书》卷三十四 · 羊祜杜预传",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷034"
+    }
+  ]
+}

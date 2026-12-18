@@ -1,0 +1,517 @@
+{
+  "title": "魏晋南北朝",
+  "principal": [
+    "wj",
+    "ej",
+    "ls",
+    "sq",
+    "la",
+    "sc",
+    "s"
+  ],
+  "home": [
+    111.6,
+    35,
+    6100,
+    5030
+  ],
+  "scale": [
+    265,
+    310,
+    360,
+    410,
+    460,
+    505,
+    550,
+    589
+  ],
+  "phases": [
+    [
+      265,
+      "西晋",
+      "洛阳居于河洛盆地，向东可以联系中原，向西经崤函到达长安。西晋从这里接收魏国旧地。"
+    ],
+    [
+      291,
+      "八王",
+      "宗王内争由京师蔓延到各地。成都、离石和姑臧相继出现相对独立的地方政权。"
+    ],
+    [
+      317,
+      "南渡",
+      "建康成为晋廷的新中心。北方诸国在平阳、襄国、长安和邺之间几度更替。"
+    ],
+    [
+      351,
+      "前秦",
+      "以关中为中心的前秦向东进入河北，又向西取得河西诸郡。"
+    ],
+    [
+      383,
+      "淝水",
+      "淝水之战后前秦迅速瓦解。河西、关中、河北和辽西先后出现新的政权。"
+    ],
+    [
+      420,
+      "刘宋",
+      "刘裕在建康代晋。北魏逐渐取得黄河流域和河西走廊，宋魏隔淮对峙。"
+    ],
+    [
+      479,
+      "齐梁",
+      "南朝在建康相继更换政权，北魏迁都洛阳，南北交通日益集中在黄淮之间。"
+    ],
+    [
+      534,
+      "东西魏",
+      "北魏分裂，东魏以邺为中心，西魏以长安为中心。江南的梁朝随后发生侯景之乱。"
+    ],
+    [
+      557,
+      "周齐陈",
+      "北周、北齐分据关中与河北，南陈守长江中下游。原属南朝的蜀地已经易手。"
+    ],
+    [
+      577,
+      "归隋",
+      "北周先取北齐，隋继承北周的地盘后渡过长江，统一南北。"
+    ]
+  ],
+  "events": [
+    {
+      "key": "wj-event-01-westernjin-founding",
+      "year": 265,
+      "entry": "wj-event-01-westernjin-founding",
+      "site": "洛阳",
+      "polities": [
+        "wj"
+      ],
+      "title": "西晋建立",
+      "story": "司马炎在洛阳建立晋朝，沿用曹魏的政治中心。长江中下游仍有孙吴。"
+    },
+    {
+      "key": "wj-event-02-conquest-of-wu",
+      "year": 280,
+      "entry": "wj-event-02-conquest-of-wu",
+      "site": "建业",
+      "polities": [
+        "wj",
+        "wu"
+      ],
+      "title": "太康统一",
+      "story": "晋军进入建业，吴主孙皓出降。自东汉末年以来分立的南北再度统一。"
+    },
+    {
+      "key": "wj-event-03-war-of-eight-princes",
+      "year": 291,
+      "entry": "wj-event-03-war-of-eight-princes",
+      "site": "洛阳",
+      "polities": [
+        "wj"
+      ],
+      "title": "八王之乱起",
+      "story": "晋惠帝时，洛阳的宫廷政变牵动各地宗王。内战后来波及邺、长安等地。"
+    },
+    {
+      "key": "wei-jin-nan-bei-301-26",
+      "year": 301,
+      "source": "jinshu",
+      "site": "姑臧",
+      "polities": [
+        "fl"
+      ],
+      "title": "张轨出镇凉州",
+      "story": "张轨以凉州刺史镇姑臧。后人把张氏长期经营河西的这段历史称为前凉。"
+    },
+    {
+      "key": "wj-event-04-liuyuan-chenghan-304",
+      "year": 304,
+      "entry": "wj-event-04-liuyuan-chenghan-304",
+      "site": "离石",
+      "polities": [
+        "hz",
+        "wj"
+      ],
+      "title": "刘渊建汉",
+      "story": "刘渊在离石附近起兵，称汉王。此后都城几度迁移，平阳成为进据中原的重要中心。"
+    },
+    {
+      "key": "wei-jin-nan-bei-304-12",
+      "year": 304,
+      "source": "jinshu",
+      "site": "成都",
+      "polities": [
+        "ch"
+      ],
+      "title": "李雄称王",
+      "story": "李雄在成都称成都王，次年以后逐步建立官制，306年称帝。蜀地从西晋分离。"
+    },
+    {
+      "key": "wj-event-05-yongjia-disaster",
+      "year": 311,
+      "entry": "wj-event-05-yongjia-disaster",
+      "site": "洛阳",
+      "polities": [
+        "wj",
+        "hz"
+      ],
+      "title": "永嘉之乱",
+      "story": "汉军攻陷洛阳，晋怀帝被俘。北方人口南迁持续多年，目的地包括江淮、荆州和江南。"
+    },
+    {
+      "key": "wei-jin-nan-bei-316-2",
+      "year": 316,
+      "source": "jinshu",
+      "site": "长安",
+      "polities": [
+        "wj",
+        "hz"
+      ],
+      "title": "西晋覆亡",
+      "story": "继洛阳之后，长安也告失守。晋愍帝出降，西晋结束。"
+    },
+    {
+      "key": "wj-event-06-eastern-jin-founding",
+      "year": 317,
+      "entry": "wj-event-06-eastern-jin-founding",
+      "site": "建康",
+      "polities": [
+        "ej"
+      ],
+      "title": "司马睿称晋王",
+      "story": "司马睿在建康称晋王，次年称帝。原来的建业、建邺，至此已改称建康。"
+    },
+    {
+      "key": "wei-jin-nan-bei-319-53",
+      "year": 319,
+      "source": "jinshu",
+      "site": "襄国",
+      "polities": [
+        "lz",
+        "hz"
+      ],
+      "title": "石勒称赵王",
+      "story": "石勒在襄国称王。刘曜在长安也改国号为赵，史家以汉赵或前赵、后赵相区别。"
+    },
+    {
+      "key": "wj-event-07-zuti-northern-expedition",
+      "year": 320,
+      "entry": "wj-event-07-zuti-northern-expedition",
+      "site": "睢阳",
+      "polities": [
+        "ej",
+        "lz"
+      ],
+      "title": "祖逖经营河南",
+      "story": "祖逖渡江后在黄河以南逐步恢复据点，曾镇雍丘。图取睢阳附近指示豫东活动区域。"
+    },
+    {
+      "key": "wei-jin-nan-bei-329-2",
+      "year": 329,
+      "source": "jinshu",
+      "site": "长安",
+      "polities": [
+        "lz",
+        "hz"
+      ],
+      "title": "后赵灭前赵",
+      "story": "刘曜被俘后，前赵余部西退。后赵取得关中，长安易手。"
+    },
+    {
+      "key": "wj-event-08-huanwen-campaigns",
+      "year": 347,
+      "entry": "wj-event-08-huanwen-campaigns",
+      "site": "成都",
+      "polities": [
+        "ej",
+        "ch"
+      ],
+      "title": "桓温平蜀",
+      "story": "桓温自荆州溯江西上，攻入成都，成汉结束。长江上游重新与建康相连。"
+    },
+    {
+      "key": "wei-jin-nan-bei-351-2",
+      "year": 351,
+      "source": "jinshu",
+      "site": "长安",
+      "polities": [
+        "fq"
+      ],
+      "title": "苻健建前秦",
+      "story": "苻健据长安称天王，以秦为国号。关中再度成为北方政治中心。"
+    },
+    {
+      "key": "wj-event-09-fujian-wangmeng-unify-north",
+      "year": 370,
+      "entry": "wj-event-09-fujian-wangmeng-unify-north",
+      "site": "邺",
+      "polities": [
+        "fq",
+        "fy"
+      ],
+      "title": "前秦灭前燕",
+      "story": "前秦取得邺城，前燕覆亡。前秦对北方的统一尚有河西、代地两步。"
+    },
+    {
+      "key": "wei-jin-nan-bei-376-26",
+      "year": 376,
+      "source": "jinshu",
+      "site": "姑臧",
+      "polities": [
+        "fq",
+        "fl"
+      ],
+      "title": "前秦取河西",
+      "story": "前凉归降，同年代国也亡于前秦。前秦势力由河西延伸到辽西。"
+    },
+    {
+      "key": "wj-event-10-battle-of-feishui",
+      "year": 383,
+      "entry": "wj-event-10-battle-of-feishui",
+      "site": "寿春",
+      "polities": [
+        "ej",
+        "fq"
+      ],
+      "title": "淝水之战",
+      "story": "前秦军占领寿阳，东晋军在附近淝水取胜。此后北方多地相继脱离前秦。"
+    },
+    {
+      "key": "wei-jin-nan-bei-386-58",
+      "year": 386,
+      "source": "ws",
+      "site": "盛乐",
+      "polities": [
+        "nw"
+      ],
+      "title": "拓跋珪复国",
+      "story": "拓跋珪重建代国，又改国号为魏。盛乐是拓跋氏早期经营的中心之一。"
+    },
+    {
+      "key": "wj-event-11-canhepi-northern-wei-rise",
+      "year": 395,
+      "entry": "wj-event-11-canhepi-northern-wei-rise",
+      "site": "参合陂",
+      "polities": [
+        "nw",
+        "ay"
+      ],
+      "title": "参合陂之战",
+      "story": "后燕军北上后败于北魏。参合陂所在有多种解释，图取晋北一带作参照。"
+    },
+    {
+      "key": "wei-jin-nan-bei-398-32",
+      "year": 398,
+      "source": "ws",
+      "site": "平城",
+      "polities": [
+        "nw"
+      ],
+      "title": "北魏迁都平城",
+      "story": "拓跋珪将都城从盛乐移至平城。新都接近农牧交错地带，也便于联系河北。"
+    },
+    {
+      "key": "wei-jin-nan-bei-410-57",
+      "year": 410,
+      "source": "ns",
+      "site": "广固",
+      "polities": [
+        "ej",
+        "sy"
+      ],
+      "title": "刘裕灭南燕",
+      "story": "刘裕攻克广固，收复青州。七年后，他又率军进入关中。"
+    },
+    {
+      "key": "wj-event-12-liuyu-northern-expeditions",
+      "year": 417,
+      "entry": "wj-event-12-liuyu-northern-expeditions",
+      "site": "长安",
+      "polities": [
+        "ej",
+        "aq"
+      ],
+      "title": "刘裕入长安",
+      "story": "东晋军攻入长安，后秦覆亡。刘裕东归不久，关中又被赫连氏取得。"
+    },
+    {
+      "key": "wj-event-13-liusong-founding-yuanjia",
+      "year": 420,
+      "entry": "wj-event-13-liusong-founding-yuanjia",
+      "site": "建康",
+      "polities": [
+        "ej",
+        "ls"
+      ],
+      "title": "刘裕代晋",
+      "story": "刘裕受禅建宋，仍以建康为都。为区别于赵宋，这一朝通常称刘宋。"
+    },
+    {
+      "key": "wj-event-14-taiwudi-unify-north",
+      "year": 439,
+      "entry": "wj-event-14-taiwudi-unify-north",
+      "site": "姑臧",
+      "polities": [
+        "nw",
+        "bl"
+      ],
+      "title": "北魏统一北方",
+      "story": "北魏攻克姑臧，北凉在河西的统治结束。北魏与刘宋隔着黄淮一带相持。"
+    },
+    {
+      "key": "wei-jin-nan-bei-479-8",
+      "year": 479,
+      "source": "ns",
+      "site": "建康",
+      "polities": [
+        "sq",
+        "ls"
+      ],
+      "title": "萧道成建齐",
+      "story": "南齐代宋，继续以建康为都。沿江向上，荆州仍是重要的地方中心。"
+    },
+    {
+      "key": "wj-event-15-taihe-reforms-luoyang",
+      "year": 494,
+      "entry": "wj-event-15-taihe-reforms-luoyang",
+      "site": "洛阳",
+      "polities": [
+        "nw"
+      ],
+      "title": "北魏迁都洛阳",
+      "story": "孝文帝于前一年南行，随后正式迁都。平城与洛阳之间的迁徙带来了人口与制度的变化。"
+    },
+    {
+      "key": "wei-jin-nan-bei-502-8",
+      "year": 502,
+      "source": "ns",
+      "site": "建康",
+      "polities": [
+        "la",
+        "sq"
+      ],
+      "title": "萧衍建梁",
+      "story": "萧衍受南齐禅让，国号梁，建康继续作为都城。"
+    },
+    {
+      "key": "wj-event-16-zhongli-battle",
+      "year": 507,
+      "entry": "wj-event-16-zhongli-battle",
+      "site": "钟离",
+      "polities": [
+        "la",
+        "nw"
+      ],
+      "title": "钟离之战",
+      "story": "北魏军围攻淮河南岸的钟离，梁军解围。淮河渡口是南北双方反复争夺的地方。"
+    },
+    {
+      "key": "wj-event-17-six-garrisons-heyin",
+      "year": 528,
+      "entry": "wj-event-17-six-garrisons-heyin",
+      "site": "河阴",
+      "polities": [
+        "nw"
+      ],
+      "title": "河阴之变",
+      "story": "六镇起事之后，尔朱荣率军入洛，召集百官于河阴，多名宗室与大臣遇害。北魏的分裂发生在数年后。"
+    },
+    {
+      "key": "wei-jin-nan-bei-534-10",
+      "year": 534,
+      "source": "bs",
+      "site": "邺",
+      "polities": [
+        "ew",
+        "nw"
+      ],
+      "title": "东魏迁邺",
+      "story": "孝武帝西入关中，高欢另立元善见，迁都邺。次年长安也有了新的魏帝。"
+    },
+    {
+      "key": "wei-jin-nan-bei-535-2",
+      "year": 535,
+      "source": "bs",
+      "site": "长安",
+      "polities": [
+        "ww",
+        "ew"
+      ],
+      "title": "西魏建立",
+      "story": "宇文泰拥立元宝炬，与东魏分庭抗礼。关中与河北分别成为两个朝廷的重心。"
+    },
+    {
+      "key": "wj-event-18-houjing-rebellion",
+      "year": 548,
+      "entry": "wj-event-18-houjing-rebellion",
+      "site": "历阳",
+      "polities": [
+        "la"
+      ],
+      "title": "侯景渡江",
+      "story": "侯景在寿阳起兵，经历阳渡江，围攻建康的台城。次年台城失守。"
+    },
+    {
+      "key": "wj-event-19-shaoyuan-yubi-fubing",
+      "year": 550,
+      "entry": "wj-event-19-shaoyuan-yubi-fubing",
+      "site": "邺",
+      "polities": [
+        "nq",
+        "ew"
+      ],
+      "title": "高洋建北齐",
+      "story": "高洋在邺代东魏建齐。西魏则在关中整编军府，北方仍分东西。"
+    },
+    {
+      "key": "wei-jin-nan-bei-557-2",
+      "year": 557,
+      "source": "bs",
+      "site": "长安",
+      "polities": [
+        "nz",
+        "ww"
+      ],
+      "title": "北周代西魏",
+      "story": "宇文觉受禅，北周立国。同年江南陈霸先代梁，南北都出现新朝。"
+    },
+    {
+      "key": "wj-event-20-zhou-wudi-unify-north",
+      "year": 577,
+      "entry": "wj-event-20-zhou-wudi-unify-north",
+      "site": "邺",
+      "polities": [
+        "nz",
+        "nq"
+      ],
+      "title": "北周灭北齐",
+      "story": "北周攻入邺，北齐灭亡。北方再度统一，长安成为北方朝廷的中心。"
+    },
+    {
+      "key": "wei-jin-nan-bei-581-2",
+      "year": 581,
+      "source": "suishu",
+      "site": "长安",
+      "polities": [
+        "s",
+        "nz"
+      ],
+      "title": "杨坚代周",
+      "story": "杨坚受禅建立隋朝，次年开始营建大兴城。江南仍属陈朝。"
+    },
+    {
+      "key": "wj-event-21-sui-conquest-of-chen",
+      "year": 589,
+      "entry": "wj-event-21-sui-conquest-of-chen",
+      "site": "建康",
+      "polities": [
+        "s",
+        "sc"
+      ],
+      "title": "隋军入建康",
+      "story": "陈后主被俘，南陈灭亡。自西晋末以来长期分立的南北重新统一。"
+    }
+  ],
+  "general": "jinshu",
+  "intro": "对照河洛、关中、河北与江南。十六国部分政权迁徙频繁，图取主要驻地，未逐年复原所有短暂割据。"
+}

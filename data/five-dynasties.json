@@ -1,0 +1,375 @@
+{
+  "title": "五代十国",
+  "principal": [
+    "t",
+    "ly",
+    "lt",
+    "lj",
+    "lh",
+    "lp",
+    "bs"
+  ],
+  "home": [
+    112.4,
+    33.8,
+    6060,
+    5480
+  ],
+  "scale": [
+    902,
+    913,
+    924,
+    935,
+    946,
+    957,
+    968,
+    979
+  ],
+  "phases": [
+    [
+      902,
+      "唐末",
+      "杨行密受封吴王。唐朝尚在，各地节度使已经控制相当多的地方事务。"
+    ],
+    [
+      907,
+      "后梁",
+      "中原朝廷以汴、洛为中心。河东与梁对峙，吴越、前蜀、马楚等同时存在。"
+    ],
+    [
+      923,
+      "后唐",
+      "后唐由河北进入开封，继而迁都洛阳，一度将蜀地纳入统治。"
+    ],
+    [
+      936,
+      "后晋",
+      "石敬瑭借契丹之力称帝。燕云诸州的转手影响了此后宋辽的地理格局。"
+    ],
+    [
+      947,
+      "后汉",
+      "契丹入汴又北返，刘知远从河东南下，接管开封。"
+    ],
+    [
+      951,
+      "后周",
+      "后周据有中原，北汉仍守晋阳。后周与南唐之间的界线从淮河向长江移动。"
+    ],
+    [
+      960,
+      "宋初",
+      "北宋先取荆湖、后蜀，再收岭南、江南和两浙。北汉是十国中最后结束的政权。"
+    ]
+  ],
+  "events": [
+    {
+      "key": "five-dynasties-902-23",
+      "year": 902,
+      "source": "wd",
+      "site": "广陵",
+      "polities": [
+        "wy"
+      ],
+      "title": "杨行密封吴王",
+      "story": "唐廷封淮南节度使杨行密为吴王，杨氏据广陵。十国的兴起早于唐朝的终结。"
+    },
+    {
+      "key": "wd-event-01-yang-wu-zhu-wen-liang",
+      "year": 907,
+      "entry": "wd-event-01-yang-wu-zhu-wen-liang",
+      "site": "开封",
+      "polities": [
+        "ly",
+        "t"
+      ],
+      "title": "朱温建后梁",
+      "story": "朱温代唐，定汴州为东都。河东的李克用仍奉唐朝年号，南方诸镇也陆续建立政权。"
+    },
+    {
+      "key": "five-dynasties-907-12",
+      "year": 907,
+      "source": "wd",
+      "site": "成都",
+      "polities": [
+        "fs"
+      ],
+      "title": "王建建前蜀",
+      "story": "王建在成都称帝。凭借四川盆地和汉中，蜀地在唐末以后两度出现独立王朝。"
+    },
+    {
+      "key": "five-dynasties-907-83",
+      "year": 907,
+      "source": "wd",
+      "site": "杭州",
+      "polities": [
+        "wyue"
+      ],
+      "title": "钱镠封吴越王",
+      "story": "钱氏经营两浙，以杭州为中心。杭州湾两岸的州县与海上交通相连。"
+    },
+    {
+      "key": "five-dynasties-916-136",
+      "year": 916,
+      "source": "ls",
+      "site": "契丹故地",
+      "polities": [
+        "l"
+      ],
+      "title": "耶律阿保机称帝",
+      "story": "阿保机称帝建元。两年后，契丹开始营建后来称为上京临潢府的都城。"
+    },
+    {
+      "key": "five-dynasties-917-78",
+      "year": 917,
+      "source": "wd",
+      "site": "广州",
+      "polities": [
+        "nh"
+      ],
+      "title": "刘氏称帝",
+      "story": "刘氏在广州称帝，国号大越，次年改汉。广州既是都城，也是海商往来的港口。"
+    },
+    {
+      "key": "wd-event-02-liang-jin-war-later-tang",
+      "year": 923,
+      "entry": "wd-event-02-liang-jin-war-later-tang",
+      "site": "魏州",
+      "polities": [
+        "lt",
+        "ly"
+      ],
+      "title": "李存勖建后唐",
+      "story": "李存勖在魏州称帝，随后攻克开封，后梁灭亡。后唐以洛阳为都。"
+    },
+    {
+      "key": "five-dynasties-924-14",
+      "year": 924,
+      "source": "wd",
+      "site": "江陵",
+      "polities": [
+        "jn"
+      ],
+      "title": "荆南立国",
+      "story": "高季兴受封南平王，江陵成为荆南的中心。往来川峡、湖南和中原的道路在此交会。"
+    },
+    {
+      "key": "five-dynasties-925-12",
+      "year": 925,
+      "source": "wd",
+      "site": "成都",
+      "polities": [
+        "lt",
+        "fs"
+      ],
+      "title": "后唐灭前蜀",
+      "story": "后唐军经汉中入蜀，王衍投降。成都短暂回到中原王朝统辖之下。"
+    },
+    {
+      "key": "wd-event-03-mingzong-tiancheng-jiujing",
+      "year": 932,
+      "entry": "wd-event-03-mingzong-tiancheng-jiujing",
+      "site": "洛阳东",
+      "polities": [
+        "lt"
+      ],
+      "title": "国子监雕印九经",
+      "story": "冯道等奏请校定、刻印九经。工程跨越后唐、后晋、后汉，直至后周才告完成。"
+    },
+    {
+      "key": "five-dynasties-934-12",
+      "year": 934,
+      "source": "wd",
+      "site": "成都",
+      "polities": [
+        "as"
+      ],
+      "title": "后蜀建立",
+      "story": "孟知祥据成都称帝，子孟昶继位。后蜀延续三十余年。"
+    },
+    {
+      "key": "wd-event-04-yanyun-later-jin-khitan",
+      "year": 936,
+      "entry": "wd-event-04-yanyun-later-jin-khitan",
+      "site": "晋阳",
+      "polities": [
+        "lj",
+        "lt",
+        "l"
+      ],
+      "title": "石敬瑭建后晋",
+      "story": "石敬瑭借契丹援助在太原即位，允割燕云十六州。图上从938年交割时起将幽燕和代北标为契丹。"
+    },
+    {
+      "key": "wd-event-05-southern-tang-later-shu-wuyue",
+      "year": 937,
+      "entry": "wd-event-05-southern-tang-later-shu-wuyue",
+      "site": "江宁",
+      "polities": [
+        "st",
+        "wy"
+      ],
+      "title": "南唐代吴",
+      "story": "徐知诰代吴，初建国号齐，后来改名李昪、改国号唐。都城从扬州转向金陵。"
+    },
+    {
+      "key": "five-dynasties-938-131",
+      "year": 938,
+      "source": "ls",
+      "site": "燕京",
+      "polities": [
+        "l",
+        "lj"
+      ],
+      "title": "燕云与契丹南京",
+      "story": "契丹取得燕云诸州，升幽州为南京。燕山以南的城市从此在契丹的多京体系中占有重要地位。"
+    },
+    {
+      "key": "five-dynasties-945-181",
+      "year": 945,
+      "source": "wd",
+      "site": "建安",
+      "polities": [
+        "mn",
+        "st"
+      ],
+      "title": "南唐灭闽",
+      "story": "南唐取建州，闽国覆亡。福州、泉州此后并未全部落入南唐手中。"
+    },
+    {
+      "key": "five-dynasties-947-82",
+      "year": 947,
+      "source": "wd",
+      "site": "开封",
+      "polities": [
+        "l",
+        "lj",
+        "lh"
+      ],
+      "title": "契丹入汴，后汉继起",
+      "story": "契丹军入开封，后晋结束。辽太宗北返后，刘知远南下进入开封。"
+    },
+    {
+      "key": "five-dynasties-951-82",
+      "year": 951,
+      "source": "wd",
+      "site": "开封",
+      "polities": [
+        "lp",
+        "lh"
+      ],
+      "title": "后周建立",
+      "story": "郭威在开封即位，建立后周。刘氏在太原另立北汉，中原与河东再次分立。"
+    },
+    {
+      "key": "wd-event-06-later-han-zhou-chai-rong",
+      "year": 954,
+      "entry": "wd-event-06-later-han-zhou-chai-rong",
+      "site": "高平晋",
+      "polities": [
+        "lp",
+        "bh"
+      ],
+      "title": "高平之战",
+      "story": "后周世宗柴荣即位不久，北汉军南下。双方在高平交战，后周取胜。"
+    },
+    {
+      "key": "five-dynasties-958-143",
+      "year": 958,
+      "source": "wd",
+      "site": "扬州",
+      "polities": [
+        "lp",
+        "st"
+      ],
+      "title": "南唐割让江北",
+      "story": "后周与南唐交战数年，南唐献出江北诸州，长江成为双方主要分界。"
+    },
+    {
+      "key": "five-dynasties-960-124",
+      "year": 960,
+      "source": "ss",
+      "site": "陈桥",
+      "polities": [
+        "bs",
+        "lp"
+      ],
+      "title": "陈桥兵变",
+      "story": "赵匡胤由开封北上，在陈桥驿被拥立。回到开封后受后周禅让，建立宋朝。"
+    },
+    {
+      "key": "five-dynasties-963-14",
+      "year": 963,
+      "source": "ss",
+      "site": "江陵",
+      "polities": [
+        "bs",
+        "jn"
+      ],
+      "title": "宋取荆湖",
+      "story": "宋军经江陵南下，荆南和湖南先后归宋。长江中游成为宋廷继续向南、向西发展的支点。"
+    },
+    {
+      "key": "five-dynasties-965-12",
+      "year": 965,
+      "source": "ss",
+      "site": "成都",
+      "polities": [
+        "bs",
+        "as"
+      ],
+      "title": "后蜀归宋",
+      "story": "宋军从北路和东路入蜀，孟昶在成都投降。"
+    },
+    {
+      "key": "five-dynasties-971-78",
+      "year": 971,
+      "source": "ss",
+      "site": "广州",
+      "polities": [
+        "bs",
+        "nh"
+      ],
+      "title": "南汉灭亡",
+      "story": "宋军攻入广州，南汉后主投降。岭南大部分地区由此归宋。"
+    },
+    {
+      "key": "five-dynasties-975-9",
+      "year": 975,
+      "source": "ss",
+      "site": "江宁",
+      "polities": [
+        "bs",
+        "st"
+      ],
+      "title": "南唐灭亡",
+      "story": "宋军围攻金陵，李煜出降。江南的主要政权只剩钱氏吴越。"
+    },
+    {
+      "key": "five-dynasties-978-83",
+      "year": 978,
+      "source": "ss",
+      "site": "杭州",
+      "polities": [
+        "bs",
+        "wyue"
+      ],
+      "title": "吴越纳土",
+      "story": "钱俶将所辖州县献给宋廷。两浙由此纳入北宋。"
+    },
+    {
+      "key": "wd-event-07-chenqiao-song-end-ten-kingdoms",
+      "year": 979,
+      "entry": "wd-event-07-chenqiao-song-end-ten-kingdoms",
+      "site": "晋阳",
+      "polities": [
+        "bs",
+        "bh"
+      ],
+      "title": "北宋灭北汉",
+      "story": "宋太宗攻取太原，北汉灭亡。原晋阳城随后被毁，新太原城在汾河东岸兴建。"
+    }
+  ],
+  "general": "wd",
+  "intro": "中原五代与南北诸国并读，902年从杨行密受封开始。进入宋初后仍可继续看到北汉和吴越。"
+}

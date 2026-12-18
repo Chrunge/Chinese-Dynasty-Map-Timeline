@@ -1,0 +1,267 @@
+{
+  "id": "ST07",
+  "title": "安史之乱的八年战线",
+  "intro": "沿范阳、洛阳、长安看进攻，再看睢阳与邺城。两京收复以后，战争还打了六年。",
+  "tag": "历史变迁",
+  "categories": [
+    "战争与事件",
+    "国家兴亡"
+  ],
+  "people": [
+    "st-person-an-lushan",
+    "st-person-shi-siming",
+    "st-person-guo-ziyi",
+    "map-zhang-xun"
+  ],
+  "tracks": [
+    "燕军",
+    "唐军"
+  ],
+  "steps": [
+    {
+      "volume": "sui-tang",
+      "year": -754,
+      "date": "755年冬",
+      "site": "mg032",
+      "actor": "安禄山",
+      "heading": "范阳的军队南下",
+      "story": "安禄山兼领范阳、平卢、河东三镇。起兵后，大军沿河北平原南下。北方边镇积聚的兵马，突然转向唐朝腹地。",
+      "source": "lushan",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "755年冬",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "st-person-an-lushan"
+      ],
+      "event": "st-event-12-talas-an-shi-rebellion"
+    },
+    {
+      "volume": "sui-tang",
+      "year": -755,
+      "date": "756年初",
+      "site": "mg002",
+      "actor": "安禄山",
+      "heading": "在洛阳称帝",
+      "story": "安禄山攻占东都洛阳，随即称帝，国号燕。向西进长安，首先要穿过黄河与山地夹出的狭长通道。",
+      "source": "lushan",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "756年初",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "st-person-an-lushan"
+      ]
+    },
+    {
+      "volume": "sui-tang",
+      "year": -755,
+      "site": "mg107",
+      "actor": "哥舒翰所部",
+      "heading": "潼关防线崩溃",
+      "story": "唐军原可凭险固守。哥舒翰奉命出关，在灵宝遭伏击，潼关随之失守。长安东面的屏障被打开了。",
+      "source": "tangwar",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "sui-tang",
+      "year": -755,
+      "site": "mg005",
+      "actor": "唐玄宗",
+      "heading": "长安失守，朝廷分途",
+      "story": "玄宗离开长安，马嵬兵变后继续入蜀。太子李亨北上灵武即位。皇帝的行在和组织反攻的中心，一时分处两地。",
+      "source": "tangwar",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "st-person-li-longji",
+        "st-person-li-heng"
+      ]
+    },
+    {
+      "volume": "sui-tang",
+      "year": -756,
+      "site": "mg073",
+      "actor": "张巡、许远",
+      "heading": "睢阳挡在江淮以北",
+      "story": "张巡、许远坚守睢阳，阻挡燕军向江淮深入。围城日久，粮尽援绝，城中军民付出惨重代价。守城的同时，西面唐军正在反攻。",
+      "source": "tangcity",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "map-zhang-xun"
+      ]
+    },
+    {
+      "volume": "sui-tang",
+      "year": -756,
+      "site": "mg005",
+      "actor": "郭子仪等",
+      "heading": "从香积寺打回长安",
+      "story": "唐军与回纥援军在长安西南香积寺一带击败燕军，收复长安。随后主力沿着潼关方向东进。",
+      "source": "tangwar",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "st-person-guo-ziyi"
+      ],
+      "event": "sui-tang-757-4"
+    },
+    {
+      "volume": "sui-tang",
+      "year": -756,
+      "site": "mg002",
+      "actor": "唐军",
+      "heading": "洛阳第一次收复",
+      "story": "唐军再取洛阳，安庆绪北逃邺城。官军控制了两京，却还没有收回燕军经营已久的河北。",
+      "source": "tangwar",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "sui-tang",
+      "year": -758,
+      "site": "st-ye",
+      "actor": "九节度使",
+      "heading": "邺城解围",
+      "story": "围攻相州的唐军缺少统一指挥。史思明率军来援，两军在大风中溃乱，唐军退走。史思明随后杀安庆绪，接掌燕军。",
+      "source": "tangwar",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "st-person-shi-siming",
+        "st-person-guo-ziyi"
+      ]
+    },
+    {
+      "volume": "sui-tang",
+      "year": -758,
+      "site": "mg002",
+      "actor": "史思明",
+      "heading": "洛阳再度易手",
+      "story": "史思明率军南下，再占洛阳。直到762年，唐军联合回纥军再次收复东都，史朝义才向河北败退。",
+      "source": "tangwar",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取古城或区域中心附近",
+        "presence": "未单独核实"
+      },
+      "people": [
+        "st-person-shi-siming"
+      ]
+    },
+    {
+      "volume": "sui-tang",
+      "year": -762,
+      "site": "st-mo",
+      "actor": "史朝义",
+      "heading": "史朝义退出莫州",
+      "story": "据《新唐书》，史朝义从莫州突围北走，部将相继降唐。他辗转回到幽州，自缢而死。唐廷让部分降将继续统兵，河北若干地区仍由原有军人集团控制。",
+      "source": "tangend",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "标示突围的莫州，终点见幽州记载",
+        "presence": "文献记载"
+      }
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "lushan"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "lushan",
+        "tangwar"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "tangwar"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "tangwar"
+      ]
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "tangwar"
+      ]
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        "tangwar"
+      ]
+    }
+  ],
+  "related": [
+    "ST03",
+    "ST05",
+    "ST04"
+  ]
+}

@@ -1,0 +1,836 @@
+{
+  "start": -901,
+  "last": -978,
+  "rulers": [
+    {
+      "id": "sl-tenure-liang-taizu",
+      "name": "后梁太祖朱温",
+      "stateId": "later-liang",
+      "start": -906,
+      "end": -911,
+      "sourceIds": [
+        "wd-source-jwds-1",
+        "wd-source-xwds-01"
+      ]
+    },
+    {
+      "id": "wd-tenure-liang-yougui",
+      "name": "后梁郢王朱友珪",
+      "stateId": "later-liang",
+      "start": -911,
+      "end": -912,
+      "sourceIds": [
+        "wd-source-jwds-1",
+        "wd-source-xwds-01"
+      ]
+    },
+    {
+      "id": "sl-tenure-liang-modi",
+      "name": "后梁末帝朱友贞",
+      "stateId": "later-liang",
+      "start": -912,
+      "end": -922,
+      "sourceIds": [
+        "wd-source-jwds-1",
+        "wd-source-xwds-01"
+      ]
+    },
+    {
+      "id": "sl-tenure-tang-zhuangzong",
+      "name": "后唐庄宗李存勖",
+      "stateId": "later-tang",
+      "start": -922,
+      "end": -925,
+      "sourceIds": [
+        "wd-source-jwds-25",
+        "wd-source-xwds-04"
+      ]
+    },
+    {
+      "id": "sl-tenure-tang-mingzong",
+      "name": "后唐明宗李嗣源",
+      "stateId": "later-tang",
+      "start": -925,
+      "end": -932,
+      "sourceIds": [
+        "wd-source-jwds-25",
+        "wd-source-xwds-04"
+      ]
+    },
+    {
+      "id": "wd-tenure-tang-mindi",
+      "name": "后唐愍帝李从厚",
+      "stateId": "later-tang",
+      "start": -932,
+      "end": -933,
+      "sourceIds": [
+        "wd-source-jwds-25",
+        "wd-source-xwds-04"
+      ]
+    },
+    {
+      "id": "sl-tenure-tang-modi",
+      "name": "后唐末帝李从珂",
+      "stateId": "later-tang",
+      "start": -933,
+      "end": -935,
+      "sourceIds": [
+        "wd-source-jwds-25",
+        "wd-source-xwds-04"
+      ]
+    },
+    {
+      "id": "sl-tenure-jin-gaozu",
+      "name": "后晋高祖石敬瑭",
+      "stateId": "later-jin",
+      "start": -935,
+      "end": -941,
+      "sourceIds": [
+        "wd-source-jwds-75",
+        "wd-source-xwds-08"
+      ]
+    },
+    {
+      "id": "sl-tenure-jin-chudi",
+      "name": "后晋出帝石重贵",
+      "stateId": "later-jin",
+      "start": -941,
+      "end": -946,
+      "sourceIds": [
+        "wd-source-jwds-75",
+        "wd-source-xwds-08"
+      ]
+    },
+    {
+      "id": "sl-tenure-han-gaozu",
+      "name": "后汉高祖刘知远",
+      "stateId": "later-han",
+      "start": -946,
+      "end": -947,
+      "sourceIds": [
+        "wd-source-jwds-99",
+        "wd-source-xwds-10"
+      ]
+    },
+    {
+      "id": "sl-tenure-han-yindi",
+      "name": "后汉隐帝刘承祐",
+      "stateId": "later-han",
+      "start": -947,
+      "end": -949,
+      "sourceIds": [
+        "wd-source-jwds-99",
+        "wd-source-xwds-10"
+      ]
+    },
+    {
+      "id": "sl-tenure-zhou-taizu",
+      "name": "后周太祖郭威",
+      "stateId": "later-zhou",
+      "start": -950,
+      "end": -953,
+      "sourceIds": [
+        "wd-source-jwds-110",
+        "wd-source-xwds-11"
+      ]
+    },
+    {
+      "id": "sl-tenure-zhou-shizong",
+      "name": "后周世宗柴荣",
+      "stateId": "later-zhou",
+      "start": -953,
+      "end": -958,
+      "sourceIds": [
+        "wd-source-jwds-110",
+        "wd-source-xwds-11"
+      ]
+    },
+    {
+      "id": "sl-tenure-zhou-gongdi",
+      "name": "后周恭帝柴宗训",
+      "stateId": "later-zhou",
+      "start": -958,
+      "end": -959,
+      "sourceIds": [
+        "wd-source-jwds-110",
+        "wd-source-xwds-11"
+      ]
+    },
+    {
+      "id": "wd-tenure-wu-yangxingmi",
+      "name": "吴太祖杨行密",
+      "stateId": "wu-yang",
+      "start": -901,
+      "end": -904,
+      "sourceIds": [
+        "wd-source-xwds-61"
+      ]
+    },
+    {
+      "id": "wd-tenure-wu-yangwo",
+      "name": "吴烈祖杨渥",
+      "stateId": "wu-yang",
+      "start": -904,
+      "end": -907,
+      "sourceIds": [
+        "wd-source-xwds-61"
+      ]
+    },
+    {
+      "id": "wd-tenure-wu-yanglongyan",
+      "name": "吴高祖杨隆演",
+      "stateId": "wu-yang",
+      "start": -907,
+      "end": -919,
+      "sourceIds": [
+        "wd-source-xwds-61"
+      ]
+    },
+    {
+      "id": "wd-tenure-wu-yangpu",
+      "name": "吴睿帝杨溥",
+      "stateId": "wu-yang",
+      "start": -919,
+      "end": -936,
+      "sourceIds": [
+        "wd-source-xwds-61"
+      ]
+    },
+    {
+      "id": "sl-tenure-stang-libian",
+      "name": "南唐烈祖李昪",
+      "stateId": "southern-tang",
+      "start": -936,
+      "end": -942,
+      "sourceIds": [
+        "wd-source-xwds-62"
+      ]
+    },
+    {
+      "id": "wd-tenure-stang-lijing",
+      "name": "南唐元宗（中主）李璟",
+      "stateId": "southern-tang",
+      "start": -942,
+      "end": -960,
+      "sourceIds": [
+        "wd-source-xwds-62"
+      ]
+    },
+    {
+      "id": "sl-tenure-stang-liyu",
+      "name": "南唐后主李煜",
+      "stateId": "southern-tang",
+      "start": -960,
+      "end": -974,
+      "sourceIds": [
+        "wd-source-xwds-62",
+        "sl-source-songshi-001"
+      ]
+    },
+    {
+      "id": "sl-tenure-wuyue-qianliu",
+      "name": "吴越武肃王钱镠",
+      "stateId": "wuyue",
+      "start": -906,
+      "end": -931,
+      "sourceIds": [
+        "wd-source-xwds-67"
+      ]
+    },
+    {
+      "id": "wd-tenure-wuyue-yuanguan",
+      "name": "吴越文穆王钱元瓘",
+      "stateId": "wuyue",
+      "start": -931,
+      "end": -940,
+      "sourceIds": [
+        "wd-source-xwds-67"
+      ]
+    },
+    {
+      "id": "wd-tenure-wuyue-hongzuo",
+      "name": "吴越忠献王钱弘佐",
+      "stateId": "wuyue",
+      "start": -940,
+      "end": -946,
+      "sourceIds": [
+        "wd-source-xwds-67"
+      ]
+    },
+    {
+      "id": "wd-tenure-wuyue-hongzong",
+      "name": "吴越忠逊王钱弘倧",
+      "stateId": "wuyue",
+      "start": -946,
+      "end": -946,
+      "sourceIds": [
+        "wd-source-xwds-67"
+      ]
+    },
+    {
+      "id": "sl-tenure-wuyue-qianchu",
+      "name": "吴越忠懿王钱俶",
+      "stateId": "wuyue",
+      "start": -947,
+      "end": -977,
+      "sourceIds": [
+        "wd-source-xwds-67",
+        "sl-source-songshi-001"
+      ]
+    },
+    {
+      "id": "sl-tenure-fshu-wangjian",
+      "name": "前蜀高祖王建",
+      "stateId": "former-shu",
+      "start": -906,
+      "end": -917,
+      "sourceIds": [
+        "wd-source-xwds-63"
+      ]
+    },
+    {
+      "id": "wd-tenure-fshu-wangyan",
+      "name": "前蜀后主王衍",
+      "stateId": "former-shu",
+      "start": -917,
+      "end": -924,
+      "sourceIds": [
+        "wd-source-xwds-63"
+      ]
+    },
+    {
+      "id": "wd-tenure-lshu-mengzhixiang",
+      "name": "后蜀高祖孟知祥",
+      "stateId": "later-shu",
+      "start": -933,
+      "end": -933,
+      "sourceIds": [
+        "wd-source-xwds-64"
+      ]
+    },
+    {
+      "id": "sl-tenure-lshu-mengchang",
+      "name": "后蜀后主孟昶",
+      "stateId": "later-shu",
+      "start": -933,
+      "end": -964,
+      "sourceIds": [
+        "wd-source-xwds-64",
+        "sl-source-songshi-001"
+      ]
+    },
+    {
+      "id": "wd-tenure-shan-liuyan",
+      "name": "南汉高祖刘龑",
+      "stateId": "southern-han",
+      "start": -916,
+      "end": -941,
+      "sourceIds": [
+        "wd-source-xwds-65"
+      ]
+    },
+    {
+      "id": "wd-tenure-shan-liubin",
+      "name": "南汉殇帝刘玢",
+      "stateId": "southern-han",
+      "start": -941,
+      "end": -942,
+      "sourceIds": [
+        "wd-source-xwds-65"
+      ]
+    },
+    {
+      "id": "wd-tenure-shan-liusheng",
+      "name": "南汉中宗刘晟",
+      "stateId": "southern-han",
+      "start": -942,
+      "end": -957,
+      "sourceIds": [
+        "wd-source-xwds-65"
+      ]
+    },
+    {
+      "id": "wd-tenure-shan-liuchang",
+      "name": "南汉后主刘鋹",
+      "stateId": "southern-han",
+      "start": -957,
+      "end": -970,
+      "sourceIds": [
+        "wd-source-xwds-65",
+        "sl-source-songshi-001"
+      ]
+    },
+    {
+      "id": "wd-tenure-chu-mayin",
+      "name": "楚武穆王马殷",
+      "stateId": "ma-chu",
+      "start": -906,
+      "end": -929,
+      "sourceIds": [
+        "wd-source-xwds-66"
+      ]
+    },
+    {
+      "id": "wd-tenure-chu-maxisheng",
+      "name": "楚衡阳王马希声",
+      "stateId": "ma-chu",
+      "start": -929,
+      "end": -931,
+      "sourceIds": [
+        "wd-source-xwds-66"
+      ]
+    },
+    {
+      "id": "wd-tenure-chu-maxifan",
+      "name": "楚文昭王马希范",
+      "stateId": "ma-chu",
+      "start": -931,
+      "end": -946,
+      "sourceIds": [
+        "wd-source-xwds-66"
+      ]
+    },
+    {
+      "id": "wd-tenure-chu-maxiguang",
+      "name": "楚废王马希广",
+      "stateId": "ma-chu",
+      "start": -946,
+      "end": -949,
+      "sourceIds": [
+        "wd-source-xwds-66"
+      ]
+    },
+    {
+      "id": "wd-tenure-chu-maxie",
+      "name": "楚恭孝王马希萼",
+      "stateId": "ma-chu",
+      "start": -949,
+      "end": -950,
+      "sourceIds": [
+        "wd-source-xwds-66"
+      ]
+    },
+    {
+      "id": "wd-tenure-chu-maxichong",
+      "name": "楚主马希崇",
+      "stateId": "ma-chu",
+      "start": -950,
+      "end": -950,
+      "sourceIds": [
+        "wd-source-xwds-66"
+      ]
+    },
+    {
+      "id": "wd-tenure-min-shenzhi",
+      "name": "闽太祖王审知",
+      "stateId": "min",
+      "start": -908,
+      "end": -924,
+      "sourceIds": [
+        "wd-source-xwds-68"
+      ]
+    },
+    {
+      "id": "wd-tenure-min-yanhan",
+      "name": "闽嗣王王延翰",
+      "stateId": "min",
+      "start": -924,
+      "end": -925,
+      "sourceIds": [
+        "wd-source-xwds-68"
+      ]
+    },
+    {
+      "id": "wd-tenure-min-yanjun",
+      "name": "闽惠宗王延钧",
+      "stateId": "min",
+      "start": -925,
+      "end": -934,
+      "sourceIds": [
+        "wd-source-xwds-68"
+      ]
+    },
+    {
+      "id": "wd-tenure-min-jipeng",
+      "name": "闽康宗王继鹏",
+      "stateId": "min",
+      "start": -934,
+      "end": -938,
+      "sourceIds": [
+        "wd-source-xwds-68"
+      ]
+    },
+    {
+      "id": "wd-tenure-min-yanxi",
+      "name": "闽景宗王延羲",
+      "stateId": "min",
+      "start": -938,
+      "end": -943,
+      "sourceIds": [
+        "wd-source-xwds-68"
+      ]
+    },
+    {
+      "id": "wd-tenure-min-yanzheng",
+      "name": "闽天德帝王延政",
+      "stateId": "min",
+      "start": -942,
+      "end": -944,
+      "sourceIds": [
+        "wd-source-xwds-68"
+      ]
+    },
+    {
+      "id": "wd-tenure-jn-gaojixing",
+      "name": "南平武信王高季兴",
+      "stateId": "jingnan",
+      "start": -923,
+      "end": -927,
+      "sourceIds": [
+        "wd-source-xwds-69"
+      ]
+    },
+    {
+      "id": "wd-tenure-jn-gaoconghui",
+      "name": "南平文献王高从诲",
+      "stateId": "jingnan",
+      "start": -927,
+      "end": -947,
+      "sourceIds": [
+        "wd-source-xwds-69"
+      ]
+    },
+    {
+      "id": "wd-tenure-jn-gaobaorong",
+      "name": "南平贞懿王高保融",
+      "stateId": "jingnan",
+      "start": -947,
+      "end": -959,
+      "sourceIds": [
+        "wd-source-xwds-69"
+      ]
+    },
+    {
+      "id": "wd-tenure-jn-gaobaoxu",
+      "name": "荆南节度使高保勖",
+      "stateId": "jingnan",
+      "start": -959,
+      "end": -961,
+      "sourceIds": [
+        "wd-source-xwds-69"
+      ]
+    },
+    {
+      "id": "wd-tenure-jn-gaojichong",
+      "name": "荆南节度使高继冲",
+      "stateId": "jingnan",
+      "start": -961,
+      "end": -962,
+      "sourceIds": [
+        "wd-source-xwds-69",
+        "sl-source-songshi-001"
+      ]
+    },
+    {
+      "id": "sl-tenure-nhan-liuchong",
+      "name": "北汉世祖刘崇（刘旻）",
+      "stateId": "northern-han",
+      "start": -950,
+      "end": -953,
+      "sourceIds": [
+        "wd-source-xwds-70"
+      ]
+    },
+    {
+      "id": "wd-tenure-nhan-liuchengjun",
+      "name": "北汉睿宗刘承钧",
+      "stateId": "northern-han",
+      "start": -953,
+      "end": -967,
+      "sourceIds": [
+        "wd-source-xwds-70"
+      ]
+    },
+    {
+      "id": "wd-tenure-nhan-liujien",
+      "name": "北汉少主刘继恩",
+      "stateId": "northern-han",
+      "start": -967,
+      "end": -967,
+      "sourceIds": [
+        "wd-source-xwds-70"
+      ]
+    },
+    {
+      "id": "sl-tenure-nhan-liujiyuan",
+      "name": "北汉英武帝刘继元",
+      "stateId": "northern-han",
+      "start": -967,
+      "end": -978,
+      "sourceIds": [
+        "wd-source-xwds-70",
+        "sl-source-songshi-001"
+      ]
+    },
+    {
+      "id": "sl-tenure-liao-taizu",
+      "name": "辽太祖耶律阿保机",
+      "stateId": "liao",
+      "start": -906,
+      "end": -925,
+      "sourceIds": [
+        "sl-source-liaoshi-01"
+      ]
+    },
+    {
+      "id": "sl-tenure-liao-taizong",
+      "name": "辽太宗耶律德光",
+      "stateId": "liao",
+      "start": -925,
+      "end": -946,
+      "sourceIds": [
+        "sl-source-liaoshi-01"
+      ]
+    },
+    {
+      "id": "sl-tenure-nsong-taizu",
+      "name": "宋太祖赵匡胤",
+      "stateId": "northern-song",
+      "start": -959,
+      "end": -975,
+      "sourceIds": [
+        "sl-source-songshi-001"
+      ]
+    },
+    {
+      "id": "sl-tenure-nsong-taizong",
+      "name": "宋太宗赵光义（平北汉段）",
+      "stateId": "northern-song",
+      "start": -975,
+      "end": -978,
+      "sourceIds": [
+        "sl-source-songshi-001"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "wd-event-01-yang-wu-zhu-wen-liang",
+      "name": "杨行密奠基江淮、朱温代唐建后梁与十国分立",
+      "kind": "政治",
+      "year": -906,
+      "sourceIds": [
+        "st-source-jts-20",
+        "wd-source-jwds-1",
+        "wd-source-xwds-01",
+        "wd-source-xwds-61"
+      ]
+    },
+    {
+      "id": "wd-event-02-liang-jin-war-later-tang",
+      "name": "梁晋十五年争霸、李存勖灭后梁建后唐与平定前蜀",
+      "kind": "军事",
+      "year": -922,
+      "sourceIds": [
+        "wd-source-jwds-1",
+        "wd-source-jwds-25",
+        "wd-source-xwds-01",
+        "wd-source-xwds-04",
+        "wd-source-xwds-21",
+        "wd-source-xwds-63"
+      ]
+    },
+    {
+      "id": "wd-event-03-mingzong-tiancheng-jiujing",
+      "name": "后唐明宗天成之治与冯道主持国子监雕印《九经》",
+      "kind": "文化",
+      "year": -931,
+      "sourceIds": [
+        "wd-source-jwds-25",
+        "wd-source-xwds-04",
+        "wd-source-xwds-54"
+      ]
+    },
+    {
+      "id": "wd-event-04-yanyun-later-jin-khitan",
+      "name": "石敬瑭割燕云十六州建后晋与契丹灭晋改号大辽",
+      "kind": "政治",
+      "year": -935,
+      "sourceIds": [
+        "wd-source-jwds-75",
+        "wd-source-xwds-08",
+        "wd-source-xwds-21",
+        "sl-source-liaoshi-01"
+      ]
+    },
+    {
+      "id": "wd-event-05-southern-tang-later-shu-wuyue",
+      "name": "李昪代吴建南唐、孟知祥建后蜀与钱氏吴越海塘开发",
+      "kind": "文化",
+      "year": -936,
+      "sourceIds": [
+        "wd-source-xwds-61",
+        "wd-source-xwds-62",
+        "wd-source-xwds-64",
+        "wd-source-xwds-67"
+      ]
+    },
+    {
+      "id": "wd-event-06-later-han-zhou-chai-rong",
+      "name": "刘知远建后汉、郭威建后周与周世宗柴荣改革征伐",
+      "kind": "军事",
+      "year": -953,
+      "sourceIds": [
+        "wd-source-jwds-99",
+        "wd-source-jwds-110",
+        "wd-source-xwds-10",
+        "wd-source-xwds-11",
+        "wd-source-xwds-21",
+        "wd-source-xwds-70"
+      ]
+    },
+    {
+      "id": "wd-event-07-chenqiao-song-end-ten-kingdoms",
+      "name": "陈桥兵变代周建宋与削平南方诸国、979年灭北汉终结十国",
+      "kind": "军事",
+      "year": -978,
+      "sourceIds": [
+        "wd-source-xwds-11",
+        "wd-source-xwds-62",
+        "wd-source-xwds-64",
+        "wd-source-xwds-65",
+        "wd-source-xwds-67",
+        "wd-source-xwds-69",
+        "wd-source-xwds-70",
+        "sl-source-songshi-001"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "st-source-jts-20",
+      "title": "《旧唐书》卷二十上、卷二十下 · 昭宗本纪、哀帝本纪",
+      "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷20上"
+    },
+    {
+      "id": "wd-source-jwds-1",
+      "title": "《旧五代史》卷一至卷十 · 梁书·太祖本纪、末帝本纪",
+      "url": "https://zh.wikisource.org/zh-hans/舊五代史/卷1"
+    },
+    {
+      "id": "wd-source-jwds-25",
+      "title": "《旧五代史》卷二十五至卷四十八 · 唐书·武皇、庄宗、明宗、闵帝、末帝本纪",
+      "url": "https://zh.wikisource.org/zh-hans/舊五代史/卷25"
+    },
+    {
+      "id": "wd-source-jwds-75",
+      "title": "《旧五代史》卷七十五至卷八十五 · 晋书·高祖、少帝本纪",
+      "url": "https://zh.wikisource.org/zh-hans/舊五代史/卷75"
+    },
+    {
+      "id": "wd-source-jwds-99",
+      "title": "《旧五代史》卷九十九至卷一百零三 · 汉书·高祖、隐帝本纪",
+      "url": "https://zh.wikisource.org/zh-hans/舊五代史/卷99"
+    },
+    {
+      "id": "wd-source-jwds-110",
+      "title": "《旧五代史》卷一百一十至卷一百二十 · 周书·太祖、世宗、恭帝本纪",
+      "url": "https://zh.wikisource.org/zh-hans/舊五代史/卷110"
+    },
+    {
+      "id": "wd-source-xwds-01",
+      "title": "《新五代史》卷一至卷三 · 梁本纪（太祖朱温、末帝朱友贞）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷01"
+    },
+    {
+      "id": "wd-source-xwds-04",
+      "title": "《新五代史》卷四至卷七 · 唐本纪（庄宗李存勖、明宗李嗣源、愍帝李从厚、废帝李从珂）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷04"
+    },
+    {
+      "id": "wd-source-xwds-08",
+      "title": "《新五代史》卷八至卷九 · 晋本纪（高祖石敬瑭、出帝石重贵）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷08"
+    },
+    {
+      "id": "wd-source-xwds-10",
+      "title": "《新五代史》卷十 · 汉本纪（高祖刘知远、隐帝刘承祐）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷10"
+    },
+    {
+      "id": "wd-source-xwds-11",
+      "title": "《新五代史》卷十一至卷十二 · 周本纪（太祖郭威、世宗柴荣、恭帝柴宗训）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷11"
+    },
+    {
+      "id": "wd-source-xwds-21",
+      "title": "《新五代史》卷二十一至卷三十二 · 梁唐晋汉周臣传（敬翔、王彦章、郭崇韬、桑维翰、王朴等）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷21"
+    },
+    {
+      "id": "wd-source-xwds-54",
+      "title": "《新五代史》卷五十四 · 杂传·冯道传",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷54"
+    },
+    {
+      "id": "wd-source-xwds-61",
+      "title": "《新五代史》卷六十一 · 吴世家（杨行密、杨渥、杨隆演、杨溥）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷61"
+    },
+    {
+      "id": "wd-source-xwds-62",
+      "title": "《新五代史》卷六十二 · 南唐世家（李昪、李璟、李煜）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷62"
+    },
+    {
+      "id": "wd-source-xwds-63",
+      "title": "《新五代史》卷六十三 · 前蜀世家（王建、王衍）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷63"
+    },
+    {
+      "id": "wd-source-xwds-64",
+      "title": "《新五代史》卷六十四 · 后蜀世家（孟知祥、孟昶）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷64"
+    },
+    {
+      "id": "wd-source-xwds-65",
+      "title": "《新五代史》卷六十五 · 南汉世家（刘隐、刘龑、刘玢、刘晟、刘鋹）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷65"
+    },
+    {
+      "id": "wd-source-xwds-66",
+      "title": "《新五代史》卷六十六 · 楚世家（马殷、马希声、马希范、马希广、马希萼、马希崇）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷66"
+    },
+    {
+      "id": "wd-source-xwds-67",
+      "title": "《新五代史》卷六十七 · 吴越世家（钱镠、钱元瓘、钱弘佐、钱弘倧、钱俶）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷67"
+    },
+    {
+      "id": "wd-source-xwds-68",
+      "title": "《新五代史》卷六十八 · 闽世家（王审知、王延翰、王延钧、王继鹏、王延羲、王延政）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷68"
+    },
+    {
+      "id": "wd-source-xwds-69",
+      "title": "《新五代史》卷六十九 · 南平世家（高季兴、高从诲、高保融、高保勖、高继冲）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷69"
+    },
+    {
+      "id": "wd-source-xwds-70",
+      "title": "《新五代史》卷七十 · 东汉世家（刘旻/刘崇、刘承钧、刘继恩、刘继元）",
+      "url": "https://zh.wikisource.org/zh-hans/新五代史/卷70"
+    },
+    {
+      "id": "sl-source-liaoshi-01",
+      "title": "《辽史》卷一至卷四 · 太祖本纪（耶律阿保机）、太宗本纪（耶律德光）",
+      "url": "https://zh.wikisource.org/zh-hans/遼史/卷1"
+    },
+    {
+      "id": "sl-source-songshi-001",
+      "title": "《宋史》卷一至卷五 · 太祖本纪（赵匡胤）、太宗本纪（赵光义）",
+      "url": "https://zh.wikisource.org/zh-hans/宋史/卷001"
+    }
+  ]
+}

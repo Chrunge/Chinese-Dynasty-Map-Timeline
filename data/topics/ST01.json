@@ -1,0 +1,95 @@
+{
+  "id": "ST01",
+  "title": "隋朝的都城与运河",
+  "intro": "从大兴、洛阳到涿郡，沿都城和运河端点理解隋的南北联系。虚线连接史事地点，河渠走向需另考。",
+  "categories": [
+    "山河变迁"
+  ],
+  "people": [],
+  "tracks": [
+    "隋朝"
+  ],
+  "steps": [
+    {
+      "volume": "sui-tang",
+      "event": "sui-tang-583-3",
+      "actor": "隋朝",
+      "source": "suishu",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "st-event-02-sui-conquest-of-chen",
+      "actor": "隋朝",
+      "source": "wj-source-chenshu-06",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "st-event-03-grand-canal-keju",
+      "actor": "隋朝",
+      "source": "st-source-suishu-03",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "sui-tang-608-31",
+      "actor": "隋朝",
+      "source": "suishu",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "sui-tang",
+      "event": "st-event-04-goguryeo-wars-late-sui-uprisings",
+      "actor": "隋朝",
+      "source": "st-source-suishu-03",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "suishu",
+        "wj-source-chenshu-06"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "wj-source-chenshu-06",
+        "st-source-suishu-03"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "st-source-suishu-03",
+        "suishu"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "suishu",
+        "st-source-suishu-03"
+      ]
+    }
+  ]
+}

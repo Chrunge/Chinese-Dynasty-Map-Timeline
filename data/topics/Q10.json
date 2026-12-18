@@ -1,0 +1,255 @@
+{
+  "id": "Q10",
+  "title": "闯关东，陆路与海路",
+  "intro": "沿山海关出关，或从山东半岛渡海。两种走法在辽东会合，又随垦殖和铁路向松花江流域延伸。",
+  "tag": "历史变迁",
+  "categories": [
+    "民族与迁徙",
+    "山河变迁"
+  ],
+  "people": [],
+  "tracks": [
+    "通道与落脚点"
+  ],
+  "steps": [
+    {
+      "volume": "qing",
+      "year": -1652,
+      "date": "顺治年间",
+      "approx": true,
+      "site": "im044",
+      "actor": "辽东招垦",
+      "heading": "山海关的关在哪里",
+      "story": "山海关夹在燕山和渤海之间，陆路从这里进入辽西走廊。清初曾招民开垦辽东，后来又反复限制出关。不同地方、不同年份，办法都有变化。",
+      "source": "population",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "顺治年间，底图约取1653年",
+        "place": "顺治年间招垦阶段",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1699,
+      "date": "清前期",
+      "approx": true,
+      "site": "im042",
+      "actor": "陆路",
+      "heading": "沿辽西走廊到锦州",
+      "story": "经过宁远到锦州，西边是山地，东南面是辽东湾。有人在这里做工、经商，也有人继续走向辽河平原。",
+      "source": "population",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "清前期，底图约取1700年",
+        "place": "交通节点，非单次行程",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1749,
+      "date": "清中期",
+      "approx": true,
+      "site": "gd-dz",
+      "actor": "海路",
+      "heading": "从登州向北望",
+      "story": "山东半岛北岸与辽东半岛隔海相望。乘船的人不必绕行渤海湾，海风、船期和路费却会决定他们何时动身。登州是多个出海口之一。",
+      "source": "settlers",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "清中期，底图约取1750年",
+        "place": "示意清代跨海通道",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1799,
+      "date": "清中期",
+      "approx": true,
+      "site": "gd-jz",
+      "actor": "海路",
+      "heading": "辽东半岛的落脚点",
+      "story": "来自山东的船只可在辽南沿岸靠泊。有人就地务农、从事渔业和贸易，有人沿半岛北上。地图标在金州，沿海另有许多小港。",
+      "source": "settlers",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "清中期，底图约取1800年",
+        "place": "金州代表辽南沿海地区",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1849,
+      "date": "晚清",
+      "approx": true,
+      "site": "im040",
+      "actor": "盛京地区",
+      "heading": "两条路会合在辽河平原",
+      "story": "从锦州东来和从辽南北上的人，都可能走到盛京一带。同乡亲友会介绍活计、筹措路费。有人每年返乡，也有人接来家眷定居。",
+      "source": "population",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "晚清，底图约取1850年",
+        "place": "盛京城为辽河平原参照",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1860,
+      "site": "gd-lh",
+      "actor": "辽河航运",
+      "heading": "营口开埠",
+      "story": "条约中的通商口岸名为牛庄，实际开埠地点在辽河口的营口。港口把海运、河运和陆路接在一起，关内人口进入东北的交通条件随之改变。",
+      "source": "settlers",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "取辽河口港区",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1879,
+      "date": "晚清",
+      "approx": true,
+      "site": "gd-cc",
+      "actor": "向北垦殖",
+      "heading": "越过辽河平原",
+      "story": "晚清东北多地陆续放垦。吉林西部平原上，移民在耕地周围形成村屯，粮食通过集市外运。长春是其中一个日益兴盛的集散地。",
+      "source": "population",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "晚清，底图约取1880年",
+        "place": "晚清阶段，放垦时间因地而异",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1902,
+      "date": "约1903年",
+      "approx": true,
+      "site": "gd-ha",
+      "actor": "铁路与松花江",
+      "heading": "在哈尔滨换车换船",
+      "story": "中东铁路通车，哈尔滨成为铁路与松花江航运的交会点。向东、西可沿铁路旅行，沿江又可前往更多垦区。季节性往返与举家迁入同时存在。",
+      "source": "settlers",
+      "kind": "学术推定",
+      "evidence": {
+        "time": "约1903年",
+        "place": "取全线通车前后",
+        "presence": "未单独核实"
+      }
+    },
+    {
+      "volume": "qing",
+      "year": -1911,
+      "site": "gd-hl",
+      "actor": "黑龙江垦区",
+      "heading": "时间线到这里，迁徙仍在继续",
+      "story": "松花江北岸的呼兰一带早有垦殖。到清末，闯关东的目的地已远超关外最初几个城镇。民国时期迁徙仍在扩大，这里把视野停在清帝退位之年。",
+      "source": "settlers",
+      "kind": "文献记载",
+      "evidence": {
+        "time": "年",
+        "place": "1912年为本图截止年份",
+        "presence": "未单独核实"
+      }
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "population"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "population",
+        "settlers"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "settlers"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "settlers",
+        "population"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "population",
+        "settlers"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "settlers",
+        "population"
+      ]
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "population",
+        "settlers"
+      ]
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "settlers"
+      ]
+    }
+  ],
+  "related": [
+    "Q09"
+  ]
+}

@@ -1,0 +1,625 @@
+{
+  "title": "宋辽金",
+  "principal": [
+    "l",
+    "bs",
+    "ns",
+    "my"
+  ],
+  "home": [
+    111.3,
+    35.3,
+    7120,
+    6180
+  ],
+  "scale": [
+    907,
+    960,
+    1010,
+    1060,
+    1110,
+    1160,
+    1210,
+    1250,
+    1279
+  ],
+  "phases": [
+    [
+      907,
+      "契丹",
+      "契丹在潢水以北兴起。中原经历梁、唐、晋、汉、周的更替，江南诸国同时存在。"
+    ],
+    [
+      960,
+      "宋初",
+      "宋廷以开封为东京，逐步收取南方诸国与北汉。辽仍控制燕云地区。"
+    ],
+    [
+      1004,
+      "宋辽",
+      "澶渊议和以后，河北沿边出现长期贸易。党项李氏以宁夏平原为中心向河西发展。"
+    ],
+    [
+      1038,
+      "宋夏",
+      "西夏正式称帝，宋、辽、夏并立。大理在西南，洱海西岸是其中心。"
+    ],
+    [
+      1115,
+      "金兴",
+      "女真建立金朝，从东北向辽朝诸京推进。耶律大石率部西迁。"
+    ],
+    [
+      1127,
+      "南渡",
+      "北宋都城失守，高宗从应天府南下。南宋行在逐渐稳定于临安。"
+    ],
+    [
+      1141,
+      "宋金",
+      "宋金以淮河和秦岭一线为重要分界，金都从会宁迁至中都。两国之间仍有战和反复。"
+    ],
+    [
+      1206,
+      "蒙古",
+      "蒙古诸部统一，蒙古军相继进入金、西辽和西夏。金朝政治中心南移开封。"
+    ],
+    [
+      1234,
+      "宋蒙",
+      "金亡后，宋蒙之间的战事持续数十年，长江上游、汉水和淮河都是重要战区。"
+    ],
+    [
+      1271,
+      "宋元",
+      "忽必烈定国号大元。襄樊失守后，战事沿长江东移。临安失守以后，宋廷仍在闽粤沿海延续。"
+    ]
+  ],
+  "events": [
+    {
+      "key": "liao-jin-song-907-136",
+      "year": 907,
+      "source": "ls",
+      "site": "契丹故地",
+      "polities": [
+        "l"
+      ],
+      "title": "阿保机成为可汗",
+      "story": "阿保机取得契丹部落联盟的领导权。与中原五代相伴，北方的契丹政权逐渐形成。"
+    },
+    {
+      "key": "sl-event-01-abaoji-khitan-dual-system",
+      "year": 916,
+      "entry": "sl-event-01-abaoji-khitan-dual-system",
+      "site": "契丹故地",
+      "polities": [
+        "l"
+      ],
+      "title": "契丹建元",
+      "story": "阿保机称帝，建元神册。契丹后来采用多京制度，皇帝随季节巡行。"
+    },
+    {
+      "key": "liao-jin-song-918-135",
+      "year": 918,
+      "source": "ls",
+      "site": "上京临潢",
+      "polities": [
+        "l"
+      ],
+      "title": "营建皇都",
+      "story": "契丹在潢水以北营建皇都，后来称为上京临潢府。这里靠近契丹早期活动的草原地带。"
+    },
+    {
+      "key": "liao-jin-song-937-114",
+      "year": 937,
+      "source": "ys",
+      "site": "羊苴咩城",
+      "polities": [
+        "dl"
+      ],
+      "title": "大理建国",
+      "story": "段思平在洱海一带建立大理国。苍山与洱海之间的城邑继续作为政治中心。"
+    },
+    {
+      "key": "liao-jin-song-938-131",
+      "year": 938,
+      "source": "ls",
+      "site": "燕京",
+      "polities": [
+        "l",
+        "lj"
+      ],
+      "title": "契丹以幽州为南京",
+      "story": "契丹取得燕云诸州后升幽州为南京。此后宋辽南北相望，河北平原的关隘、河道和城寨日益重要。"
+    },
+    {
+      "key": "sl-event-02-chenqiao-cup-wine-unification",
+      "year": 960,
+      "entry": "sl-event-02-chenqiao-cup-wine-unification",
+      "site": "陈桥",
+      "polities": [
+        "bs",
+        "lp"
+      ],
+      "title": "赵匡胤建宋",
+      "story": "后周将士在陈桥驿拥立赵匡胤。赵匡胤回到开封即位，国号宋。"
+    },
+    {
+      "key": "liao-jin-song-979-33",
+      "year": 979,
+      "source": "ss",
+      "site": "晋阳",
+      "polities": [
+        "bs",
+        "bh"
+      ],
+      "title": "北汉灭亡",
+      "story": "北宋取太原，结束北汉政权。宋军随后向幽州推进，在高梁河受挫。"
+    },
+    {
+      "key": "liao-jin-song-979-134",
+      "year": 979,
+      "source": "ls",
+      "site": "高梁河",
+      "polities": [
+        "bs",
+        "l"
+      ],
+      "title": "高梁河之战",
+      "story": "宋军围攻幽州，辽军来援。宋太宗在高梁河附近战败，燕云未能收回。"
+    },
+    {
+      "key": "liao-jin-song-982-60",
+      "year": 982,
+      "source": "ss",
+      "site": "夏州故城",
+      "polities": [
+        "xs"
+      ],
+      "title": "党项李氏再起",
+      "story": "李继迁离开夏州，在地斤泽一带重聚部众。图取夏州故城说明其出发区域，西夏正式称帝尚在半个世纪后。"
+    },
+    {
+      "key": "sl-event-03-gaolianghe-yongxi-chanyuan",
+      "year": 1004,
+      "entry": "sl-event-03-gaolianghe-yongxi-chanyuan",
+      "site": "澶州",
+      "polities": [
+        "bs",
+        "l"
+      ],
+      "title": "澶渊之盟",
+      "story": "辽军南下，宋真宗抵达澶州。双方议和，约定沿边各守疆界。按景德元年系事，岁末议和折合公历已到1005年初。"
+    },
+    {
+      "key": "liao-jin-song-1038-103",
+      "year": 1038,
+      "source": "ss",
+      "site": "兴庆府",
+      "polities": [
+        "xs"
+      ],
+      "title": "元昊称帝",
+      "story": "李元昊在兴庆府称帝，国号大夏。沿黄河向西，河西走廊把兴庆府与甘、肃、沙诸州联系起来。"
+    },
+    {
+      "key": "sl-event-04-yuanhao-xia-qingli-reforms",
+      "year": 1043,
+      "entry": "sl-event-04-yuanhao-xia-qingli-reforms",
+      "site": "开封",
+      "polities": [
+        "bs"
+      ],
+      "title": "庆历新政",
+      "story": "范仲淹等在开封推动整顿吏治、选官与学校。宋夏战争造成的财政与边防压力是改革的背景之一。"
+    },
+    {
+      "key": "liao-jin-song-1048-127",
+      "year": 1048,
+      "source": "river",
+      "site": "商胡埽",
+      "polities": [
+        "bs"
+      ],
+      "title": "黄河在商胡埽决口",
+      "story": "黄河下游出现向北流经河北平原的新河道。这里标出决口位置，底图河道尚未逐段复原到宋代。"
+    },
+    {
+      "key": "sl-event-05-wang-anshi-reforms-yuanyou",
+      "year": 1069,
+      "entry": "sl-event-05-wang-anshi-reforms-yuanyou",
+      "site": "开封",
+      "polities": [
+        "bs"
+      ],
+      "title": "王安石主持变法",
+      "story": "宋神宗任王安石为参知政事。青苗、农田水利等新法相继推行，地方财政与乡村组织跟着改变。"
+    },
+    {
+      "key": "liao-jin-song-1072-155",
+      "year": 1072,
+      "source": "ss",
+      "site": "熙州",
+      "polities": [
+        "bs"
+      ],
+      "title": "熙河开边",
+      "story": "王韶经营河湟，宋取得武胜军，改为熙州。此地在今天甘肃临洮一带。"
+    },
+    {
+      "key": "sl-event-06-song-science-neo-confucianism",
+      "year": 1084,
+      "entry": "sl-event-06-song-science-neo-confucianism",
+      "site": "洛阳东",
+      "polities": [
+        "bs"
+      ],
+      "title": "《资治通鉴》修成",
+      "story": "司马光长期居洛阳主持编修，元丰七年进呈全书。书中纪事止于后周显德六年，恰在宋建立之前。"
+    },
+    {
+      "key": "sl-event-07-jin-rise-conquer-liao",
+      "year": 1115,
+      "entry": "sl-event-07-jin-rise-conquer-liao",
+      "site": "上京会宁",
+      "polities": [
+        "jl",
+        "l"
+      ],
+      "title": "完颜阿骨打建金",
+      "story": "完颜阿骨打在按出虎水流域称帝。金朝初期的政治中心位于今天黑龙江哈尔滨阿城一带。"
+    },
+    {
+      "key": "liao-jin-song-1120-135",
+      "year": 1120,
+      "source": "js",
+      "site": "上京临潢",
+      "polities": [
+        "jl",
+        "l"
+      ],
+      "title": "金取辽上京",
+      "story": "金军攻下辽上京。此时辽廷仍在各地转移，不能把上京失守直接等同于辽亡。"
+    },
+    {
+      "key": "liao-jin-song-1124-162",
+      "year": 1124,
+      "source": "ls",
+      "site": "可敦城",
+      "polities": [
+        "wl",
+        "l"
+      ],
+      "title": "耶律大石西走",
+      "story": "耶律大石率部离开辽廷，先到可敦城。此后西迁至中亚，形成西辽政权。"
+    },
+    {
+      "key": "liao-jin-song-1125-130",
+      "year": 1125,
+      "source": "ls",
+      "site": "大同",
+      "polities": [
+        "l",
+        "jl"
+      ],
+      "title": "辽朝灭亡",
+      "story": "天祚帝在应州附近被金军俘获，辽朝结束。图取西京大同标出晋北区域，西辽仍在延续。"
+    },
+    {
+      "key": "sl-event-08-jingkang-southern-song",
+      "year": 1127,
+      "entry": "sl-event-08-jingkang-southern-song",
+      "site": "开封",
+      "polities": [
+        "bs",
+        "jl",
+        "ns"
+      ],
+      "title": "靖康之变",
+      "story": "金军攻破开封后，徽、钦二帝被带往北方。北宋覆亡，同年康王赵构在应天府即位。"
+    },
+    {
+      "key": "liao-jin-song-1127-151",
+      "year": 1127,
+      "source": "ss",
+      "site": "应天",
+      "polities": [
+        "ns"
+      ],
+      "title": "赵构在应天府即位",
+      "story": "宋高宗即位之处是北宋南京应天府，位于今天的河南商丘。后来宋廷南下扬州。"
+    },
+    {
+      "key": "liao-jin-song-1129-84",
+      "year": 1129,
+      "source": "ss",
+      "site": "临安",
+      "polities": [
+        "ns"
+      ],
+      "title": "杭州升临安府",
+      "story": "高宗渡江后曾驻杭州，杭州升为临安府。此后行朝仍往返于建康、越州等地。"
+    },
+    {
+      "key": "liao-jin-song-1134-161",
+      "year": 1134,
+      "source": "ls",
+      "site": "虎思斡耳朵",
+      "polities": [
+        "wl"
+      ],
+      "title": "西辽进入楚河谷",
+      "story": "耶律大石控制巴拉沙衮一带，以虎思斡耳朵为中心。地图取楚河谷一说，具体年代和城址有异。"
+    },
+    {
+      "key": "liao-jin-song-1138-84",
+      "year": 1138,
+      "source": "ss",
+      "site": "临安",
+      "polities": [
+        "ns"
+      ],
+      "title": "行在渐定临安",
+      "story": "宋高宗自建康回到临安，此后朝廷长期驻在这里。官文书仍常称其为行在。"
+    },
+    {
+      "key": "liao-jin-song-1140-145",
+      "year": 1140,
+      "source": "ss",
+      "site": "郾城",
+      "polities": [
+        "ns",
+        "jl"
+      ],
+      "title": "郾城之战",
+      "story": "岳飞率部在郾城一带与金军交战。这里位于颍水流域，在开封以南。"
+    },
+    {
+      "key": "sl-event-09-yue-fei-shaoxing-treaty",
+      "year": 1141,
+      "entry": "sl-event-09-yue-fei-shaoxing-treaty",
+      "site": "临安",
+      "polities": [
+        "ns",
+        "jl"
+      ],
+      "title": "绍兴和议",
+      "story": "宋金议定和约，东段大致以淮水为界，西至大散关。次年双方交换誓书。"
+    },
+    {
+      "key": "liao-jin-song-1153-132",
+      "year": 1153,
+      "source": "js",
+      "site": "中都",
+      "polities": [
+        "jl"
+      ],
+      "title": "金迁都燕京",
+      "story": "完颜亮迁都燕京，改称中都。新都依托辽南京旧城，位于今天北京城区西南。"
+    },
+    {
+      "key": "sl-event-10-caishi-dading-qianchun-zhuxi",
+      "year": 1161,
+      "entry": "sl-event-10-caishi-dading-qianchun-zhuxi",
+      "site": "采石",
+      "polities": [
+        "ns",
+        "jl"
+      ],
+      "title": "采石之战",
+      "story": "金军南下，虞允文在采石组织宋军渡口防守。长江下游近建康一带成为这次战事的焦点。"
+    },
+    {
+      "key": "liao-jin-song-1206-159",
+      "year": 1206,
+      "source": "ys",
+      "site": "斡难河",
+      "polities": [
+        "my"
+      ],
+      "title": "铁木真被推为大汗",
+      "story": "蒙古诸部在斡难河源附近举行大会，推举铁木真为成吉思汗。地图以河源附近作参照。"
+    },
+    {
+      "key": "liao-jin-song-1211-141",
+      "year": 1211,
+      "source": "ys",
+      "site": "野狐岭",
+      "polities": [
+        "my",
+        "jl"
+      ],
+      "title": "野狐岭之战",
+      "story": "蒙古军南下，在野狐岭一带击败金军。山岭南面通往宣化、居庸关与中都。"
+    },
+    {
+      "key": "liao-jin-song-1214-82",
+      "year": 1214,
+      "source": "js",
+      "site": "开封",
+      "polities": [
+        "jl"
+      ],
+      "title": "金迁都南京",
+      "story": "金宣宗从中都迁往南京开封府。这里曾是北宋的东京，政权更替后，城市的方位称号也变了。"
+    },
+    {
+      "key": "liao-jin-song-1215-132",
+      "year": 1215,
+      "source": "ys",
+      "site": "中都",
+      "polities": [
+        "my",
+        "jl"
+      ],
+      "title": "蒙古军进入中都",
+      "story": "金廷南迁后的第二年，中都失守。后来元大都在旧城东北另建。"
+    },
+    {
+      "key": "liao-jin-song-1218-161",
+      "year": 1218,
+      "source": "ys",
+      "site": "虎思斡耳朵",
+      "polities": [
+        "my",
+        "wl"
+      ],
+      "title": "西辽覆亡",
+      "story": "蒙古军西征屈出律，西辽政权结束。图中标出故都所在的楚河谷。"
+    },
+    {
+      "key": "liao-jin-song-1227-103",
+      "year": 1227,
+      "source": "ys",
+      "site": "兴庆府",
+      "polities": [
+        "my",
+        "xs"
+      ],
+      "title": "西夏灭亡",
+      "story": "蒙古军长期围困中兴府，西夏末主出降。党项李氏政权在宁夏平原的统治结束。"
+    },
+    {
+      "key": "liao-jin-song-1232-153",
+      "year": 1232,
+      "source": "js",
+      "site": "三峰山",
+      "polities": [
+        "my",
+        "jl"
+      ],
+      "title": "三峰山之战",
+      "story": "金军在禹州一带遭到重创。蒙古军随后围攻开封，金朝廷继续南移。"
+    },
+    {
+      "key": "sl-event-11-mongol-conquer-xia-jin",
+      "year": 1234,
+      "entry": "sl-event-11-mongol-conquer-xia-jin",
+      "site": "蔡州",
+      "polities": [
+        "my",
+        "jl",
+        "ns"
+      ],
+      "title": "宋蒙攻克蔡州",
+      "story": "金哀宗退至蔡州。宋、蒙古合围，城破后金朝覆亡。南宋与蒙古之间很快又发生冲突。"
+    },
+    {
+      "key": "liao-jin-song-1253-114",
+      "year": 1253,
+      "source": "ys",
+      "site": "羊苴咩城",
+      "polities": [
+        "my",
+        "dl"
+      ],
+      "title": "忽必烈入大理",
+      "story": "蒙古军进入大理都城。原有段氏后来仍参与地方治理，西南地区的政治联系发生变化。"
+    },
+    {
+      "key": "liao-jin-song-1259-147",
+      "year": 1259,
+      "source": "ys",
+      "site": "钓鱼城",
+      "polities": [
+        "my",
+        "ns"
+      ],
+      "title": "蒙哥死于合州战事期间",
+      "story": "蒙古军围攻合州钓鱼城，蒙哥在当地去世。关于死因有多种记载，地图只标出战事所涉区域。"
+    },
+    {
+      "key": "liao-jin-song-1260-150",
+      "year": 1260,
+      "source": "ys",
+      "site": "上都",
+      "polities": [
+        "my"
+      ],
+      "title": "忽必烈在开平即位",
+      "story": "忽必烈在开平即大汗位。开平后来升为上都，成为元朝两都之一。"
+    },
+    {
+      "key": "liao-jin-song-1267-133",
+      "year": 1267,
+      "source": "ys",
+      "site": "大都",
+      "polities": [
+        "my"
+      ],
+      "title": "营建新都",
+      "story": "忽必烈在金中都东北营筑新城，1272年正式定名大都。两城的中心位置并不重合。"
+    },
+    {
+      "key": "liao-jin-song-1271-133",
+      "year": 1271,
+      "source": "ys",
+      "site": "大都",
+      "polities": [
+        "my"
+      ],
+      "title": "国号大元",
+      "story": "忽必烈宣布国号为大元。此时南宋仍据江南，襄阳、樊城仍在抵抗。"
+    },
+    {
+      "key": "liao-jin-song-1273-16",
+      "year": 1273,
+      "source": "ys",
+      "site": "襄阳",
+      "polities": [
+        "my",
+        "ns"
+      ],
+      "title": "襄樊失守",
+      "story": "樊城先失守，襄阳随后出降。汉水中游形势改变，战事向长江流域推进。"
+    },
+    {
+      "key": "liao-jin-song-1276-84",
+      "year": 1276,
+      "source": "end",
+      "site": "临安",
+      "polities": [
+        "ns",
+        "my"
+      ],
+      "title": "临安失守",
+      "story": "宋廷在临安向元军请降，恭帝随后北去。益王、广王已离开临安，南宋行朝仍将延续三年。"
+    },
+    {
+      "key": "liao-jin-song-1276-109",
+      "year": 1276,
+      "source": "end",
+      "site": "福州",
+      "polities": [
+        "ns"
+      ],
+      "title": "端宗在福州即位",
+      "story": "赵昰在福州即位，改元景炎。福州升为福安府。元军逼近后，行朝转向海上。"
+    },
+    {
+      "key": "liao-jin-song-1278-149",
+      "year": 1278,
+      "source": "end",
+      "site": "碙洲",
+      "polities": [
+        "ns"
+      ],
+      "title": "赵昺即位",
+      "story": "端宗去世，陆秀夫、张世杰等拥立赵昺，改元祥兴。碙洲位置取今广东硇洲岛一说。"
+    },
+    {
+      "key": "sl-event-12-diaoyucheng-xiangyang-yashan",
+      "year": 1279,
+      "entry": "sl-event-12-diaoyucheng-xiangyang-yashan",
+      "site": "崖山",
+      "polities": [
+        "ns",
+        "my"
+      ],
+      "title": "崖山海战与南宋灭亡",
+      "story": "祥兴二年，宋军在崖山海战中战败。陆秀夫负少帝赵昺投海，南宋行朝至此结束。回看临安、福州与碙洲，可以看到朝廷怎样从江南退到岭南海面。"
+    }
+  ],
+  "general": "ss",
+  "intro": "907年从契丹兴起读起，960年北宋建立。1276年临安失守后另列福州、碙洲、崖山三站，至1279年南宋结束。"
+}

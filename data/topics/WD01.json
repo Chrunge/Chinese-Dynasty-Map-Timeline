@@ -1,0 +1,120 @@
+{
+  "id": "WD01",
+  "title": "汴洛之间的五代",
+  "intro": "五代以汴、洛为中心。魏州、晋阳和陈桥驿，则是几次改朝换代的起点。",
+  "categories": [
+    "国家兴亡"
+  ],
+  "people": [],
+  "tracks": [
+    "中原王朝"
+  ],
+  "steps": [
+    {
+      "volume": "five-dynasties",
+      "event": "wd-event-01-yang-wu-zhu-wen-liang",
+      "actor": "中原王朝",
+      "source": "st-source-jts-20",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "five-dynasties",
+      "event": "wd-event-02-liang-jin-war-later-tang",
+      "actor": "中原王朝",
+      "source": "wd-source-jwds-1",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "five-dynasties",
+      "event": "wd-event-03-mingzong-tiancheng-jiujing",
+      "actor": "中原王朝",
+      "source": "wd-source-jwds-25",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "five-dynasties",
+      "event": "wd-event-04-yanyun-later-jin-khitan",
+      "actor": "中原王朝",
+      "source": "wd-source-jwds-75",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "five-dynasties",
+      "event": "five-dynasties-947-82",
+      "actor": "中原王朝",
+      "source": "wd",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "five-dynasties",
+      "event": "five-dynasties-951-82",
+      "actor": "中原王朝",
+      "source": "wd",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "five-dynasties",
+      "event": "five-dynasties-960-124",
+      "actor": "中原王朝",
+      "source": "ss",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "st-source-jts-20",
+        "wd-source-jwds-1"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "wd-source-jwds-1",
+        "wd-source-jwds-25"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "wd-source-jwds-25",
+        "wd-source-jwds-75"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "wd-source-jwds-75",
+        "wd"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "wd",
+        "ss"
+      ]
+    }
+  ]
+}

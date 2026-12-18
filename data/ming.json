@@ -1,0 +1,589 @@
+{
+  "title": "明",
+  "principal": [
+    "m",
+    "sm",
+    "zt"
+  ],
+  "home": [
+    113,
+    34,
+    6900,
+    5700
+  ],
+  "scale": [
+    1368,
+    1400,
+    1449,
+    1500,
+    1550,
+    1600,
+    1644,
+    1683
+  ],
+  "phases": [
+    [
+      1368,
+      "洪武",
+      "明廷以应天为京师，向北追击元廷，向西南进军四川与云南。"
+    ],
+    [
+      1399,
+      "靖难",
+      "燕军从北平南下，与建文朝廷争夺沿运河的城池与渡口。"
+    ],
+    [
+      1402,
+      "永乐",
+      "船队从江南出海，北京开始营建宫城。漕运连接着两京。"
+    ],
+    [
+      1421,
+      "两京",
+      "北京成为京师，南京保留官署。北方边防和南方漕粮在京城汇合。"
+    ],
+    [
+      1449,
+      "土木",
+      "英宗被俘后，北京成为防守重心。此后北部关隘与边镇的重要性上升。"
+    ],
+    [
+      1488,
+      "弘正",
+      "江南商品流通活跃，西南驿路与江西水网见证了王守仁的人生转折。"
+    ],
+    [
+      1522,
+      "嘉隆",
+      "北方有边墙与互市，东南有倭患与海贸。嘉靖、隆庆两朝面对不同的海陆边防压力。"
+    ],
+    [
+      1573,
+      "万历",
+      "财政改革与边地用兵同时推进，朝鲜、播州和辽东成为先后开辟的战场。"
+    ],
+    [
+      1616,
+      "辽事",
+      "后金在辽东兴起。松锦防线失守后，明廷又面临西北起义军的逼近。"
+    ],
+    [
+      1644,
+      "南明",
+      "北京易手，南明朝廷先后在南京、福州和肇庆重建，郑氏转向东南海上。"
+    ],
+    [
+      1662,
+      "郑氏",
+      "永历帝死后，郑氏在台湾延续永历纪年，直到澎湖海战。"
+    ]
+  ],
+  "events": [
+    {
+      "key": "ming-event-01-hongwu-founding-abolish-chancellor",
+      "year": 1368,
+      "entry": "ming-event-01-hongwu-founding-abolish-chancellor",
+      "site": "应天明",
+      "polities": [
+        "m",
+        "ny"
+      ],
+      "title": "朱元璋在应天建明",
+      "story": "朱元璋在应天府即位，建元洪武。当年徐达率军进入大都，改为北平府。南京与北平从此有了新的分工。"
+    },
+    {
+      "key": "ming-1369-g6cto3",
+      "year": 1369,
+      "source": "ms",
+      "site": "凤阳",
+      "polities": [
+        "m"
+      ],
+      "title": "兴建中都",
+      "story": "朱元璋在家乡临濠营建中都。宫殿与城墙已见规模，工程却在1375年停止，朝廷仍驻南京。"
+    },
+    {
+      "key": "ming-1371-sstio6",
+      "year": 1371,
+      "source": "ms",
+      "site": "重庆",
+      "polities": [
+        "m",
+        "mx"
+      ],
+      "title": "明军入蜀",
+      "story": "明军沿长江上溯，突破瞿塘峡防线。明升在重庆出降，四川的明夏政权结束。"
+    },
+    {
+      "key": "ming-1380-iokhm1k5q",
+      "year": 1380,
+      "source": "ms",
+      "site": "应天明",
+      "polities": [
+        "m"
+      ],
+      "title": "罢中书省",
+      "story": "胡惟庸案发，朱元璋废中书省和丞相，六部直接向皇帝奏事。南京宫城成为各部议决政务的中心。"
+    },
+    {
+      "key": "ming-1381-kc2tw6",
+      "year": 1381,
+      "source": "ms",
+      "site": "曲靖",
+      "polities": [
+        "m",
+        "yl"
+      ],
+      "title": "明军进至曲靖",
+      "story": "傅友德、蓝玉、沐英分路入滇，在曲靖击败梁王军。明军随后进取昆明和大理。"
+    },
+    {
+      "key": "ming-1382-k5ik5q",
+      "year": 1382,
+      "source": "ms",
+      "site": "昆明",
+      "polities": [
+        "m"
+      ],
+      "title": "云南设布政使司",
+      "story": "明廷在云南设置布政使司。府县、卫所与土司并存，中央对各地的管理方式并不相同。"
+    },
+    {
+      "key": "ming-1388-jmduwsg1rlmf",
+      "year": 1388,
+      "source": "ms",
+      "site": "捕鱼儿海",
+      "polities": [
+        "m",
+        "ny"
+      ],
+      "title": "捕鱼儿海之战",
+      "story": "蓝玉率军深入漠北，在捕鱼儿海附近突袭北元营地。此后蒙古各部势力重新组合。"
+    },
+    {
+      "key": "ming-1399-gevinn",
+      "year": 1399,
+      "source": "ms",
+      "site": "北平",
+      "polities": [
+        "m"
+      ],
+      "title": "燕王起兵",
+      "story": "燕王朱棣在北平起兵，以靖难为名对抗建文朝廷。北平是燕军向南作战的后方。"
+    },
+    {
+      "key": "ming-event-02-jingnan-yongle-beijing",
+      "year": 1402,
+      "entry": "ming-event-02-jingnan-yongle-beijing",
+      "site": "应天明",
+      "polities": [
+        "m"
+      ],
+      "title": "燕军进入南京",
+      "story": "朱棣渡过长江，进入南京，在宫城即位。次年改元永乐，北平也改称北京。"
+    },
+    {
+      "key": "ming-event-03-zheng-he-seven-voyages",
+      "year": 1405,
+      "entry": "ming-event-03-zheng-he-seven-voyages",
+      "site": "刘家港",
+      "polities": [
+        "m"
+      ],
+      "title": "郑和首次下西洋",
+      "story": "郑和、王景弘率船队出海。太仓刘家港是船队集结和出发的重要港口，福州长乐则可等待合适的季风。"
+    },
+    {
+      "key": "ming-1406-gevfjg",
+      "year": 1406,
+      "source": "ms",
+      "site": "北京",
+      "polities": [
+        "m"
+      ],
+      "title": "筹建北京宫城",
+      "story": "朝廷征调工匠，采办木材，为营建北京作准备。沿河的粮食与物料运输，成为迁都能否实现的关键。"
+    },
+    {
+      "key": "ming-1411-llai2p",
+      "year": 1411,
+      "source": "ms",
+      "site": "济宁",
+      "polities": [
+        "m"
+      ],
+      "title": "疏浚会通河",
+      "story": "宋礼等疏浚会通河，在南旺一带引汶水分济南北。江南粮船可以沿运河北上，减少中途陆运。"
+    },
+    {
+      "key": "ming-1421-gevfjg",
+      "year": 1421,
+      "source": "ms",
+      "site": "北京",
+      "polities": [
+        "m"
+      ],
+      "title": "迁都北京",
+      "story": "北京正式成为京师，南京保留六部等机构。皇帝离北方边地更近，京城的粮食则更依赖南方。"
+    },
+    {
+      "key": "ming-1431-tj3fgw",
+      "year": 1431,
+      "source": "msz",
+      "site": "长乐",
+      "polities": [
+        "m"
+      ],
+      "title": "船队在长乐候风",
+      "story": "郑和等人在长乐立碑，回顾历次航行。船队等到季风转向，再从福建沿海驶往海外，开始最后一次远航的外海航段。"
+    },
+    {
+      "key": "ming-event-04-tumu-crisis-beijing-defense",
+      "year": 1449,
+      "entry": "ming-event-04-tumu-crisis-beijing-defense",
+      "site": "土木堡",
+      "polities": [
+        "m"
+      ],
+      "title": "土木之变",
+      "story": "明英宗亲征瓦剌，回师途中在土木堡被围，皇帝被俘。北京很快面临瓦剌军的直接威胁。"
+    },
+    {
+      "key": "ming-1449-gevfjg",
+      "year": 1449,
+      "source": "ms",
+      "site": "北京",
+      "polities": [
+        "m"
+      ],
+      "title": "北京保卫战",
+      "story": "景帝即位，于谦组织京城防守。明军出城迎击，也先退兵，明廷留在北京。"
+    },
+    {
+      "key": "ming-1457-gevfjg",
+      "year": 1457,
+      "source": "ms",
+      "site": "北京",
+      "polities": [
+        "m"
+      ],
+      "title": "夺门之变",
+      "story": "石亨、徐有贞等率兵迎英宗复位，改元天顺。土木之变后形成的两帝局面至此结束。"
+    },
+    {
+      "key": "ming-1508-vixh8a",
+      "year": 1508,
+      "source": "ms",
+      "site": "龙场",
+      "polities": [
+        "m"
+      ],
+      "title": "王守仁谪居龙场",
+      "story": "王守仁被贬为贵州龙场驿丞，在这里讲学、思考心与理的关系。后人把这段经历称为龙场悟道。"
+    },
+    {
+      "key": "ming-event-05-hongzhi-yangming-daliyi",
+      "year": 1519,
+      "entry": "ming-event-05-hongzhi-yangming-daliyi",
+      "site": "南昌明",
+      "polities": [
+        "m"
+      ],
+      "title": "宸濠之乱",
+      "story": "宁王朱宸濠在南昌起兵，沿江东下。王守仁趁宁军主力在外攻取南昌，迫使朱宸濠回援。"
+    },
+    {
+      "key": "ming-1519-sohto3lsm",
+      "year": 1519,
+      "source": "ms",
+      "site": "鄱阳湖",
+      "polities": [
+        "m"
+      ],
+      "title": "王守仁擒获宁王",
+      "story": "宁军回援南昌，在鄱阳湖一带与王守仁所部交战。朱宸濠被俘，起兵仅四十余日便告失败。"
+    },
+    {
+      "key": "ming-1550-gevfjg",
+      "year": 1550,
+      "source": "ms",
+      "site": "北京",
+      "polities": [
+        "m"
+      ],
+      "title": "俺答兵临北京",
+      "story": "俺答汗率军越过长城，进至北京郊外。边境贸易与防务问题同时摆在明廷面前。"
+    },
+    {
+      "key": "ming-1561-gkwiji",
+      "year": 1561,
+      "source": "ms",
+      "site": "台州",
+      "polities": [
+        "m"
+      ],
+      "title": "戚继光在台州抗倭",
+      "story": "戚继光所部在台州多次迎击倭寇。浙江沿海港湾、山路交错，守军必须在多个登陆点之间迅速调动。"
+    },
+    {
+      "key": "ming-event-06-wokou-longqing-altan",
+      "year": 1567,
+      "entry": "ming-event-06-wokou-longqing-altan",
+      "site": "月港",
+      "polities": [
+        "m"
+      ],
+      "title": "隆庆开海",
+      "story": "明廷允许商船从福建月港领引出海，前往东西洋贸易。对日贸易仍受限制，海禁并未全部解除。"
+    },
+    {
+      "key": "ming-1571-gevfjg",
+      "year": 1571,
+      "source": "ms",
+      "site": "北京",
+      "polities": [
+        "m"
+      ],
+      "title": "俺答封贡",
+      "story": "朝廷封俺答为顺义王，双方在边地开设互市。过去频繁交兵的关口，也成了交换马匹、布帛和粮食的场所。"
+    },
+    {
+      "key": "ming-event-07-zhang-juzheng-reforms-science",
+      "year": 1581,
+      "entry": "ming-event-07-zhang-juzheng-reforms-science",
+      "site": "北京",
+      "polities": [
+        "m"
+      ],
+      "title": "一条鞭法推广",
+      "story": "张居正主持清丈田地，推动各地把多项赋役合并征收，主要折银缴纳。各地的实际办法仍有差别。"
+    },
+    {
+      "key": "ming-1593-innhk4k5q",
+      "year": 1593,
+      "source": "ms",
+      "site": "平壤明",
+      "polities": [
+        "m"
+      ],
+      "title": "明朝援军收复平壤",
+      "story": "日军侵入朝鲜后，李如松率明军与朝鲜军共同进攻平壤。平壤收复后，战线逐渐向汉城方向移动。"
+    },
+    {
+      "key": "ming-1600-lmfvixi9b",
+      "year": 1600,
+      "source": "ms",
+      "site": "海龙屯",
+      "polities": [
+        "m"
+      ],
+      "title": "播州之役",
+      "story": "明军分路进攻播州，攻破杨应龙据守的海龙屯。次年朝廷分设遵义、平越二府，分属四川和贵州。"
+    },
+    {
+      "key": "ming-1616-rxnh6mtofjih",
+      "year": 1616,
+      "source": "qsg",
+      "site": "赫图阿拉",
+      "polities": [
+        "q",
+        "m"
+      ],
+      "title": "努尔哈赤建立后金",
+      "story": "努尔哈赤在赫图阿拉称汗，国号金，史称后金。明朝辽东防线东侧出现了新的政权。"
+    },
+    {
+      "key": "ming-1619-q3si6slle",
+      "year": 1619,
+      "source": "ms",
+      "site": "萨尔浒",
+      "polities": [
+        "m",
+        "q"
+      ],
+      "title": "萨尔浒之战",
+      "story": "明军分四路进攻后金。努尔哈赤集中兵力先后击破数路明军，此后战场逐渐移向辽河以西。"
+    },
+    {
+      "key": "ming-1626-i2psf0",
+      "year": 1626,
+      "source": "ms",
+      "site": "宁远",
+      "polities": [
+        "m",
+        "q"
+      ],
+      "title": "宁远守城",
+      "story": "袁崇焕等凭城炮守住宁远。辽西走廊狭长，关外据点关系到明军从山海关出援的通道。"
+    },
+    {
+      "key": "ming-1642-tgmiji",
+      "year": 1642,
+      "source": "ms",
+      "site": "锦州",
+      "polities": [
+        "m",
+        "q"
+      ],
+      "title": "松锦战事结束",
+      "story": "松山、锦州相继失守。明军在辽西的防线退缩，山海关外只剩少数据点。"
+    },
+    {
+      "key": "ming-1644-r5ri2x",
+      "year": 1644,
+      "source": "ms",
+      "site": "西安",
+      "polities": [
+        "ds",
+        "m"
+      ],
+      "title": "李自成建大顺",
+      "story": "李自成在西安建号大顺，随后率军渡河，经山西向北京进发。"
+    },
+    {
+      "key": "ming-event-08-sarhu-ningyuan-jiashen",
+      "year": 1644,
+      "entry": "ming-event-08-sarhu-ningyuan-jiashen",
+      "site": "北京",
+      "polities": [
+        "m",
+        "ds"
+      ],
+      "title": "李自成进入北京",
+      "story": "大顺军进入北京，崇祯帝在煤山自缢。北京的明廷结束，南京仍有一套官署可以拥立新君。"
+    },
+    {
+      "key": "ming-1644-i9dlmfg37",
+      "year": 1644,
+      "source": "qsg",
+      "site": "山海关",
+      "polities": [
+        "ds",
+        "q"
+      ],
+      "title": "山海关之战",
+      "story": "吴三桂引清军入关，合击李自成。大顺军撤出北京，清朝随后迁都北京。"
+    },
+    {
+      "key": "ming-1644-iokhm1k5q",
+      "year": 1644,
+      "source": "ms",
+      "site": "应天明",
+      "polities": [
+        "sm",
+        "q"
+      ],
+      "title": "福王在南京即位",
+      "story": "朱由崧在南京即位，次年改元弘光。南京北面的长江和淮河成为南明防守的要地。"
+    },
+    {
+      "key": "ming-1645-jfwijik5q",
+      "year": 1645,
+      "source": "ms",
+      "site": "扬州明",
+      "polities": [
+        "sm",
+        "q"
+      ],
+      "title": "扬州失守",
+      "story": "史可法守扬州，城破遇难。清军渡江进入南京，弘光政权随之结束。"
+    },
+    {
+      "key": "ming-1645-o0fijik5q",
+      "year": 1645,
+      "source": "ms",
+      "site": "福州明",
+      "polities": [
+        "sm",
+        "q"
+      ],
+      "title": "唐王在福州即位",
+      "story": "朱聿键在福州即位，改元隆武。浙江一带又有鲁王监国，南明的几处中心彼此竞争。"
+    },
+    {
+      "key": "ming-1646-pdzio6",
+      "year": 1646,
+      "source": "ms",
+      "site": "肇庆",
+      "polities": [
+        "sm",
+        "q"
+      ],
+      "title": "桂王在肇庆即位",
+      "story": "隆武政权覆亡后，朱由榔在肇庆即位，次年改元永历。朝廷此后多次往返于两广和西南。"
+    },
+    {
+      "key": "ming-1652-klekgn",
+      "year": 1652,
+      "source": "qsg",
+      "site": "桂林",
+      "polities": [
+        "sm",
+        "q"
+      ],
+      "title": "李定国攻克桂林",
+      "story": "李定国率军进入广西，攻下桂林，清定南王孔有德死。南明军队随后转向湖南。"
+    },
+    {
+      "key": "ming-1659-pkuryi",
+      "year": 1659,
+      "source": "qsg",
+      "site": "腾越",
+      "polities": [
+        "sm",
+        "q"
+      ],
+      "title": "永历帝出走缅甸",
+      "story": "清军进入昆明，永历帝经滇西逃往缅甸。图上取腾越作出境方向的参照。"
+    },
+    {
+      "key": "ming-1661-giutm0",
+      "year": 1661,
+      "source": "qsg",
+      "site": "厦门",
+      "polities": [
+        "zt",
+        "sm"
+      ],
+      "title": "郑成功渡海",
+      "story": "郑成功率船队自金门一带出发，经澎湖驶向台湾。厦门与金门是渡海前的重要基地。"
+    },
+    {
+      "key": "ming-event-09-southern-ming-zheng-taiwan",
+      "year": 1662,
+      "entry": "ming-event-09-southern-ming-zheng-taiwan",
+      "site": "安平",
+      "polities": [
+        "zt"
+      ],
+      "title": "热兰遮城交接",
+      "story": "荷兰东印度公司守军签署降约，郑成功接收热兰遮城。郑氏在台湾西南设官治理，郑经后来继续以台湾为基地。"
+    },
+    {
+      "key": "ming-1662-k5ik5q",
+      "year": 1662,
+      "source": "qsg",
+      "site": "昆明",
+      "polities": [
+        "sm",
+        "q"
+      ],
+      "title": "永历帝遇害",
+      "story": "永历帝被押回云南，在昆明遇害。南明皇帝的纪年到此结束，郑氏仍沿用永历年号。"
+    },
+    {
+      "key": "ming-1683-m1alsm",
+      "year": 1683,
+      "source": "qsg",
+      "site": "澎湖",
+      "polities": [
+        "zt",
+        "q"
+      ],
+      "title": "澎湖海战与郑氏归降",
+      "story": "施琅率清军在澎湖击败刘国轩所部，郑克塽随后归降。明卷以郑氏结束对台湾的统治收尾。"
+    }
+  ],
+  "general": "ms",
+  "intro": "从南京建国、北京迁都读到南明与郑氏。1644年北京易手，1662年永历帝遇害，1683年郑氏归降，分别标出三个节点。"
+}

@@ -1,0 +1,161 @@
+{
+  "id": "A02",
+  "title": "商鞅入秦与变法",
+  "intro": "从卫鞅到商君，两个称呼分别指向他的出身和封地。栎阳与咸阳则标出秦国变法的两个阶段。",
+  "categories": [
+    "人物生平",
+    "思想文化",
+    "国家兴亡"
+  ],
+  "people": [
+    "person-033"
+  ],
+  "tracks": [
+    "卫鞅西行",
+    "秦国变法与封邑"
+  ],
+  "steps": [
+    {
+      "volume": "war",
+      "actor": "公孙鞅",
+      "source": 68,
+      "kind": "地望有异",
+      "approx": true,
+      "date": "早年",
+      "year": 365,
+      "site": "diqiu",
+      "heading": "卫国公族的后人",
+      "story": "公孙鞅出自卫国公族旁支，也称卫鞅。帝丘是卫国的政治中心，借此标示他的出身。具体出生地点和早年离卫时间没有定论。",
+      "people": [
+        "person-033"
+      ]
+    },
+    {
+      "volume": "war",
+      "actor": "公孙鞅与公叔座",
+      "source": 68,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 362,
+      "site": "anyi",
+      "heading": "在魏国等待举荐",
+      "story": "鞅在魏相公叔座门下任中庶子。公叔座病重，向魏惠王举荐鞅，魏王没有采纳。地图取魏国旧都安邑，举荐发生的地点未详。",
+      "people": [
+        "person-033"
+      ]
+    },
+    {
+      "volume": "war",
+      "event": "e67",
+      "actor": "秦孝公与卫鞅",
+      "source": 68,
+      "kind": "学术推定",
+      "approx": true,
+      "year": 361,
+      "site": "liy",
+      "heading": "向西入秦",
+      "story": "秦孝公发布求贤令。卫鞅听说后离开魏国，西入关中，经景监引见，几次与孝公交谈。此时秦都还在栎阳。",
+      "people": [
+        "person-033"
+      ]
+    },
+    {
+      "volume": "war",
+      "event": "e68",
+      "actor": "卫鞅",
+      "source": 68,
+      "kind": "文献记载",
+      "year": 356,
+      "site": "liy",
+      "heading": "第一轮新法",
+      "story": "新法把户籍、耕织、军功和爵位连在一起。迁都咸阳是数年后的事，第一次变法先放在栎阳阅读。",
+      "people": [
+        "person-033"
+      ]
+    },
+    {
+      "volume": "war",
+      "event": "e71",
+      "actor": "秦孝公与卫鞅",
+      "source": 68,
+      "kind": "文献记载",
+      "year": 350,
+      "site": "xianyang",
+      "heading": "新都与县制",
+      "story": "秦迁都咸阳。随后的改革整合乡邑、设置县令县丞，重新规划田界，统一度量。渭河北岸的新都成了秦国此后的政治中心。",
+      "people": [
+        "person-033"
+      ]
+    },
+    {
+      "volume": "war",
+      "actor": "商君",
+      "source": 68,
+      "kind": "文献记载",
+      "year": 340,
+      "site": "shang",
+      "heading": "商鞅之名从何而来",
+      "story": "秦孝公把商、於一带的十五邑封给卫鞅，号为商君。地图标出封邑所在，受封和本人前往封地是两件事。",
+      "people": [
+        "person-033"
+      ]
+    },
+    {
+      "volume": "war",
+      "event": "e74",
+      "actor": "商鞅",
+      "source": 15,
+      "kind": "地望有异",
+      "year": 338,
+      "site": "tong",
+      "heading": "孝公身后",
+      "story": "秦孝公去世，商鞅失去支持。他出逃到魏国，又被送回秦国，回到商邑，后来在郑地一带败亡。《六国年表》记“死彤地”，《商君列传》作“郑黾池”。图取华州附近一说。",
+      "people": [
+        "person-033"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 1,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        68,
+        15
+      ]
+    }
+  ]
+}

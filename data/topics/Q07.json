@@ -1,0 +1,38 @@
+{
+  "id": "Q07",
+  "title": "北洋舰队与甲午战局",
+  "intro": "由黄海海面转到威海卫军港，再看马关议和。",
+  "categories": [
+    "战争与事件"
+  ],
+  "people": [
+    "ymq-person-li-hongzhang"
+  ],
+  "tracks": [
+    "甲午战争"
+  ],
+  "steps": [
+    {
+      "volume": "qing",
+      "event": "qing-1894-vd0lmf",
+      "actor": "甲午战争",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1895-hs1lmfgh7",
+      "actor": "甲午战争",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1895-ui4g37",
+      "actor": "甲午战争",
+      "source": "mg",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": []
+}

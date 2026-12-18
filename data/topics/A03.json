@@ -1,0 +1,143 @@
+{
+  "id": "A03",
+  "title": "孙膑与庞涓的恩怨",
+  "intro": "同门二人的故事横跨魏、齐。围邯郸和桂陵分列两年，马陵另作一役。",
+  "categories": [
+    "人物生平",
+    "战争与事件"
+  ],
+  "people": [
+    "person-015",
+    "person-082"
+  ],
+  "tracks": [
+    "孙膑入齐",
+    "魏齐交锋"
+  ],
+  "steps": [
+    {
+      "volume": "war",
+      "actor": "孙膑与庞涓",
+      "source": 65,
+      "kind": "学术推定",
+      "approx": true,
+      "date": "桂陵之战前",
+      "year": 355,
+      "site": "daliang",
+      "heading": "受邀入魏",
+      "story": "《孙子吴起列传》说两人曾一起学习兵法。庞涓在魏国任将，派人请孙膑入魏，随后因忌惮孙膑的才能而加害于他。图以魏都为参照。",
+      "people": [
+        "person-015",
+        "person-082"
+      ]
+    },
+    {
+      "volume": "war",
+      "actor": "孙膑与田忌",
+      "source": 65,
+      "kind": "学术推定",
+      "approx": true,
+      "date": "桂陵之战前",
+      "year": 355,
+      "site": "linzi",
+      "heading": "齐使带走孙膑",
+      "story": "孙膑私下会见出使魏国的齐使，随使团回齐。田忌待他为上宾，后来又把他举荐给齐威王。",
+      "people": [
+        "person-015"
+      ]
+    },
+    {
+      "volume": "war",
+      "event": "e69",
+      "actor": "魏军与赵国",
+      "source": 65,
+      "kind": "文献记载",
+      "year": 354,
+      "site": "handan",
+      "heading": "邯郸告急",
+      "story": "魏军围攻邯郸，赵国向齐国求救。此站标出赵国的困局，孙膑此时在齐国一方。"
+    },
+    {
+      "volume": "war",
+      "actor": "田忌与孙膑",
+      "source": 65,
+      "kind": "文献记载",
+      "year": 353,
+      "site": "daliang",
+      "heading": "重看大梁",
+      "story": "孙膑向田忌谈起魏都大梁。故事回到了他曾经受刑的魏国，齐军的动向也改变了邯郸一线的局势。",
+      "people": [
+        "person-015"
+      ]
+    },
+    {
+      "volume": "war",
+      "event": "e70",
+      "actor": "齐魏两军",
+      "source": 65,
+      "kind": "地望有异",
+      "year": 353,
+      "site": "guiling",
+      "heading": "桂陵相遇",
+      "story": "齐军在桂陵击败魏军。《史记》把这一役与后来庞涓之死分开叙写。桂陵地望有不同解释，图取菏泽附近。"
+    },
+    {
+      "volume": "war",
+      "event": "e73",
+      "actor": "孙膑与庞涓",
+      "source": 65,
+      "kind": "地望有异",
+      "approx": true,
+      "year": 342,
+      "site": "maling",
+      "heading": "马陵之战",
+      "story": "魏、韩发生战争，齐国再次出兵。按《史记》的叙述，庞涓死于马陵，魏太子申被俘。年代另有前341年说，地点也有山东莘县、郯城等不同意见。",
+      "people": [
+        "person-015",
+        "person-082"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "track": 0,
+      "type": "journey",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "from": 3,
+      "to": 5,
+      "track": 1,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "military",
+      "certainty": "inferred",
+      "sources": [
+        65
+      ]
+    }
+  ]
+}

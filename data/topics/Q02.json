@@ -1,0 +1,96 @@
+{
+  "id": "Q02",
+  "title": "三藩战事与澎湖海战",
+  "intro": "西南战事结束，清军的重心转向台湾海峡。",
+  "categories": [
+    "战争与事件"
+  ],
+  "people": [
+    "qing-person-wu-sangui",
+    "qing-person-shi-lang"
+  ],
+  "tracks": [
+    "清初南方战场"
+  ],
+  "steps": [
+    {
+      "volume": "qing",
+      "event": "qing-1673-k5ik5q",
+      "actor": "清初南方战场",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1678-qxtiji",
+      "actor": "清初南方战场",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1681-k5ik5q",
+      "actor": "清初南方战场",
+      "source": "qsg",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-event-03-kangxi-sanfan-taiwan-nerchinsk",
+      "actor": "清初南方战场",
+      "source": "ymq-source-qsg-6",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "qing",
+      "event": "qing-1684-jgfhm1lqd",
+      "actor": "清初南方战场",
+      "source": "qsg",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qsg"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qsg"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "qsg",
+        "ymq-source-qsg-6"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ymq-source-qsg-6",
+        "qsg"
+      ]
+    }
+  ]
+}

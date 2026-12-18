@@ -1,0 +1,43 @@
+{
+  "id": "Y02",
+  "title": "从钓鱼城到崖山",
+  "intro": "合州阻击、襄阳失守、临安出降与崖山海战，分别发生在不同战线。",
+  "categories": [
+    "战争与事件"
+  ],
+  "people": [],
+  "tracks": [
+    "宋元战场"
+  ],
+  "steps": [
+    {
+      "volume": "yuan",
+      "event": "yuan-event-03-liangzhou-dali-diaoyucheng",
+      "actor": "宋元战场",
+      "source": "ymq-source-yuanshi-002",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "yuan",
+      "event": "yuan-1273-r44to3",
+      "actor": "宋元战场",
+      "source": "ys",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "yuan",
+      "event": "yuan-1276-fg4i2x",
+      "actor": "宋元战场",
+      "source": "ys",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "yuan",
+      "event": "yuan-1279-idyi9d",
+      "actor": "宋元战场",
+      "source": "end",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": []
+}

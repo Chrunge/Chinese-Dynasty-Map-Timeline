@@ -1,0 +1,100 @@
+{
+  "id": "SL03",
+  "title": "从靖康之变到绍兴和议",
+  "intro": "同为南京，宋高宗即位的应天府在今商丘。南渡之后，临安逐步成为新的中心。",
+  "categories": [
+    "民族与迁徙"
+  ],
+  "people": [],
+  "tracks": [
+    "南宋朝廷"
+  ],
+  "steps": [
+    {
+      "volume": "liao-jin-song",
+      "event": "sl-event-08-jingkang-southern-song",
+      "actor": "南宋朝廷",
+      "source": "sl-source-songshi-019",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "liao-jin-song-1127-151",
+      "actor": "南宋朝廷",
+      "source": "ss",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "liao-jin-song-1129-84",
+      "actor": "南宋朝廷",
+      "source": "ss",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "liao-jin-song-1138-84",
+      "actor": "南宋朝廷",
+      "source": "ss",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "liao-jin-song-1140-145",
+      "actor": "南宋朝廷",
+      "source": "ss",
+      "kind": "文献记载"
+    },
+    {
+      "volume": "liao-jin-song",
+      "event": "sl-event-09-yue-fei-shaoxing-treaty",
+      "actor": "南宋朝廷",
+      "source": "sl-source-songshi-024",
+      "kind": "文献记载"
+    }
+  ],
+  "paths": [
+    {
+      "from": 1,
+      "to": 2,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "sl-source-songshi-019",
+        "ss"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ss"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ss"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "track": 0,
+      "type": "association",
+      "certainty": "context",
+      "sources": [
+        "ss",
+        "sl-source-songshi-024"
+      ]
+    }
+  ]
+}
