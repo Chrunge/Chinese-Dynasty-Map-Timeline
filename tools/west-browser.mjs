@@ -14,7 +14,11 @@ try{
  const shot=async name=>{await settle();await page.screenshot({path:'.validation/'+name+'.png'})};
  const errors=[];
  page.on('pageerror',error=>errors.push(error.message));
- await page.goto(url);
+ const home=url.replace('west.html','index.html');
+ await page.goto(home);
+ assert.equal(await loc('.volume a').count(),13);
+ assert.equal(await loc('#volumePicker option').count(),13);
+ assert.equal(await loc('#volumePicker').inputValue(),'west.html');
  await loc('.here:visible').waitFor();
  assert.equal(await loc('h1').innerText(),'牧野之战');
  assert.equal(await loc('#reigns button').count(),14);
@@ -66,11 +70,16 @@ try{
      assert.deepEqual(result,[true,true],'event '+i+' at '+width);
    }
  }
- await click('.volume a[href="index.html"]');
+ await click('.volume a[href="journeys.html#catalog"]');
+ await loc('#query').fill('城濮之战');
+ await click('#chengpuLink a');
  await loc('#landscapes').waitFor();
  assert.equal(await loc('h1').innerText(),'城濮之战');
  await loc('#volumePicker').selectOption('west.html');
  await loc('#year').waitFor();
+ await page.goto(home+'#chapter=chengpu&scene=estuary',{waitUntil:'commit'});
+ await page.waitForURL('**/chengpu.html#chapter=chengpu&scene=estuary');
+ await loc('[data-next]').waitFor();
  assert.deepEqual(errors,[]);
  console.log('西周 18 个节点、同年切换、年份键盘、播放、查找、图层、跨时期入口与 3 种桌面尺寸均通过。');
 }finally{await b.close()}

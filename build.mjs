@@ -15,7 +15,7 @@ const water=JSON.parse(read('data/hydrology.json'));
 validate(data,landscape,water);
 const geo=addModern(JSON.parse(read('data/geography.json')));
 if(geo.provinces.length!==34||geo.cities.length<340||!geo.coast||!geo.divisions)throw Error('地理数据不完整');
-const files=['overview.webp','relief.webp','central.webp'];
+const files=['national-map.webp','region.webp','overview.webp','relief.webp','central.webp'];
 const adapters={
  west:()=>westernAtlas(data,geo),
  east:id=>easternAtlas(id,data,geo),
@@ -34,28 +34,29 @@ const persons=identities();
 const events=connectEvents(periods,persons.people);
 const journeys=journeyAtlas(periods,geo,landscape);
 const {directory:libraryIndex,profiles,places}=library(periods,journeys,events,persons);
-const volumes=[...Object.entries(periods),['journeys',journeys],['index',data]];
+const volumes=[...Object.entries(periods),['journeys',journeys]];
 function render(atlas){
  const timed=!!atlas.timeline;
 
  const viewScripts=atlas.journeys?['catalog','journeys']:timed?['territory','west']:['reader'];
  const parts=['west-period','navigation','geometry','basemap','map','library','dialogs',...viewScripts];
  let html=read('src/index.html');
+ const current=atlas===data?journeys:atlas;
  const picker='<select id="volumePicker" aria-label="朝代与专题">'+volumes.map(([id,v])=>
-    '<option value="'+id+'.html'+(v.journeys?'#catalog':'')+'"'+(v===atlas?' selected':'')+'>'+(v.title||'城濮专题')+(v.timeline&&!v.journeys?' · '+time.westRange({start:v.start,end:v.last}):'')+'</option>').join('')+'</select>';
- const tabs='<div class="volume">'+picker+volumes.map(([path,v])=>'<a href="'+path+'.html'+(v.journeys?'#catalog':'')+'"'+(atlas===v?' aria-current="page"':'')+'>'+(v.title||'城濮专题')+'</a>').join('')+'</div>';
+    '<option value="'+id+'.html'+(v.journeys?'#catalog':'')+'"'+(v===current?' selected':'')+'>'+v.title+(v.timeline&&!v.journeys?' · '+time.westRange({start:v.start,end:v.last}):'')+'</option>').join('')+'</select>';
+ const tabs='<div class="volume">'+picker+volumes.map(([path,v])=>'<a href="'+path+'.html'+(v.journeys?'#catalog':'')+'"'+(current===v?' aria-current="page"':'')+'>'+v.title+'</a>').join('')+'</div>';
  html=html.replace('<!-- PERIODS -->',tabs);
  if(atlas.journeys){
    html=html.replace('<body>','<body class="journeys">')
     .replace('城濮之战 · 前632年','历史专题').replace('春秋列国地图','历史专题地图').replace('>春秋列国<','>古代列国<')
     .replace(/<button id="landscapes".*?<\/button>/,'<button id="catalog">专题目录 ▾</button>')
     .replace('查找地名</span>','查找专题</span>').replace('aria-label="查找地名"','aria-label="查找专题"')
-    .replace('史事</span>','站点</span>').replace('活动中心示意','主要势力范围')
+    .replace('史事</button>','站点</button>').replace('活动中心示意','主要势力范围')
     .replace('<main>','<div id="topics" role="group" aria-label="专题分类"></div><main>')
     .replace(/<section id="steps".*?<\/section>/,()=>read('src/journeys-strip.html'))
     .replace('前632年','').replace('周襄王二十年','');
  }else if(timed){
-   if(atlas.last<1)html=html.replace('古河道</span>','先秦河道参照</span>').replace('古湖泽</span>','湖泽参照</span>').replace('古岸带</span>','岸带参照</span>');
+   if(atlas.last<1)html=html.replace('古河道</button>','先秦河道参照</button>').replace('古湖泽</button>','湖泽参照</button>').replace('古岸带</button>','岸带参照</button>');
    html=html.replace('<body>','<body class="west">')
      .replace('城濮之战 · 前632年',atlas.title+'地图时间线')
      .replaceAll('查找地名','查找年份与地名')
@@ -85,11 +86,39 @@ const directory=Object.values(periods).map(({volume,title,start,last})=>({volume
 pack('library',libraryIndex);
 for(const [book,payload] of Object.entries(profiles))pack('people-'+book,payload);
 const placeIndex=places.rows;
-emit('map-data.js','const geo='+JSON.stringify({...geo,...water})+';\nconst volumes='+JSON.stringify(directory)+';\nconst placeIndex='+JSON.stringify(placeIndex)+';\nconst placeGroups='+JSON.stringify(places.groups)+';\n');
-for(const [name,atlas] of volumes){
+// Store integer map paths as relative SVG segments, with no change to point precision.
+function compactPath(path){
+ return path.replace(/M(-?\d+),(-?\d+)((?: -?\d+,-?\d+)+)/g,(_,x,y,tail)=>{
+   let relative='M'+x+','+y+'l';
+   for(const point of tail.trim().split(' ')){
+     const [a,b]=point.split(',').map(Number);
+     relative+=(a-x)+','+(b-y)+' ';
+     x=a;y=b;
+   }
+   return relative.trimEnd();
+ });
+}
+const geometry={...geo,...water};
+for(const key of Object.keys(geometry)){
+ if(typeof geometry[key]==='string')geometry[key]=compactPath(geometry[key]);
+}
+emit('map-data.js','const geo='+JSON.stringify(geometry)+';\nconst volumes='+JSON.stringify(directory)+';\nconst placeIndex='+JSON.stringify(placeIndex)+';\nconst placeGroups='+JSON.stringify(places.groups)+';\n');
+for(const [name,atlas] of [...volumes,['index',data]]){
  const regions=atlas.timeline?{...landscape,outliers:[],scenes:[]}:landscape;
  emit(name+'.data.js','const landscape='+JSON.stringify(regions)+';\nconst atlas='+JSON.stringify(atlas.journeys?splitJourneys(atlas,pack):atlas)+';\n');
- emit(name+'.html',render(atlas));
+ const html=render(atlas);
+ emit((atlas===data?'chengpu':name)+'.html',html);
+ if(name==='west'){
+   // Links shared before the time volumes existed used the home page for Chengpu.
+   emit('index.html',html.replace('<head>',`<head>
+<script>
+{
+ const keys=new URLSearchParams(location.hash.slice(1));
+ if(keys.has('chapter')||keys.has('scene')||(keys.has('place')&&!keys.has('year')))
+   location.replace('chengpu.html'+location.search+location.hash);
+}
+</script>`));
+ }
 }
 for(const f of files){
  if(process.argv.includes('--check')){

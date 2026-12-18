@@ -23,6 +23,18 @@ try{
   await page.reload();
   assert.match(await loc('h1').innerText(),volume==='spring'?/城濮/:/巴蜀/);
   await shot(volume+'-overview');
+  const areas=loc('#legend [data-layer="areas"]');
+  assert.equal(await areas.innerText(),'主要势力范围');
+  await areas.click();
+  assert.equal(await areas.getAttribute('aria-pressed'),'false');
+  assert(!await loc('#areas').isVisible());
+  await click('#layers');
+  assert(!await loc('input[value="areas"]').isChecked());
+  await click('input[value="areas"]');await click('#close');
+  assert.equal(await areas.getAttribute('aria-pressed'),'true');
+  await areas.press('Space');await areas.press('Enter');
+  assert(await loc('#areas').isVisible());
+  if(volume==='spring')assert.equal(await loc('a[href="chengpu.html"]').count(),1);
   if(volume==='war'){
     await click('#story [data-land="巴地"]');
     assert.match(await loc('#landFocus').getAttribute('d'),/^M/);

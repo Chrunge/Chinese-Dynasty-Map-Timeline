@@ -145,7 +145,8 @@ function renderStep(){
     paths.map(p=>'<div>'+nameAt(p.from-1)+' · '+pLabel(p)+(p.via?' · 经'+p.via.map(v=>safe(v[0])).join('、'):'')+'　'+p.sources.map(source).join('、')+'</div>').join('')+'</details>';
   $('story').innerHTML='<div class="rubric">'+route.title+'　'+num(index+1)+' / '+num(route.steps.length)+'</div>'+
     '<h1>'+s.heading+'</h1><button id="atPlace">'+p.name+' · '+p.now+'　↗</button>'+
-    '<p>'+s.story+'</p>'+other+'<div class="routeNote">'+route.intro+'</div>'+
+    '<p>'+s.story+'</p>'+other+
+    (route.id==='chonger'&&index===route.steps.length-1?'<a href="chengpu.html">接着读 · 城濮之战四幕 →</a>':'')+'<div class="routeNote">'+route.intro+'</div>'+
     '<div class="sourceLine"><span class="basis">'+s.kind+'</span>'+source(s.source)+'</div>'+basis+personChips(s.people)+
     '<div class="actions"><button id="compare">古今对照 ↗</button><button id="wholeRoute">全程</button><button id="share">复制链接</button></div>'+
     '<a class="yearLink" href="'+yearLink+'">查看'+(s.approx&&s.date&&!/\d年/.test(s.date)?yearLabel(s.year)+'年的参考底图':when(s)+'的形势')+' →</a>'+
@@ -189,7 +190,7 @@ async function go(id,step,{read=false,auto=false}={}){
   const selected=route.steps[index];
   const period=westPeriod(records,selected.year);
   waterDefaults(selected.volume);
-  $('legend').children[5].lastChild.textContent=selected.year<1?'先秦河道参照':'古河道';
+  $('legend').querySelector('[data-layer="streams"]').lastChild.textContent=selected.year<1?'先秦河道参照':'古河道';
   applyPeriod(period,originals,records);
   targetCity=null;layers.sites=true;
   if(changed||overview||auto||read||view.frame.preset==='national')fitRoute();
@@ -257,7 +258,7 @@ for(const node of [map,document.querySelector('header'),$('reader')]){
   node.addEventListener('keydown',pause);
 }
 map.addEventListener('wheel',()=>{pause();overview=false});
-map.addEventListener('pointerdown',e=>{if(!e.target.closest('#routePins,#switches'))overview=false});
+map.addEventListener('pointerdown',e=>{if(!e.target.closest('#routePins,#switches,#legend'))overview=false});
 map.addEventListener('keydown',e=>{if(e.key==='Home')fitRoute()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 modal.addEventListener('close',()=>{

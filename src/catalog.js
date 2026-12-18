@@ -28,7 +28,7 @@ function catalog(category='',series=''){
     '<select id="era" aria-label="时期"><option value="">全部时期</option>'+volumes.filter(v=>atlas.periods[v.volume]).map(v=>'<option value="'+v.volume+'">'+v.title+'</option>').join('')+'</select></div>'+
     '<div class="seriesRow"><span>专题选读</span>'+Object.entries(collections).map(([id,name])=>
       '<button data-series="'+id+'">'+name+' · '+routes.filter(t=>t.tag===name).length+'</button>').join('')+libraryEntry()+'</div><div class="groupFilter">'+['',...atlas.categories].map(c=>'<button data-group="'+c+'">'+(c||'全部')+'</button>').join('')+'</div>'+
-    '<div id="total" aria-live="polite"></div><div id="cards"></div><div id="landscapesList"></div></div>');
+    '<div class="catalogSummary"><div id="total" aria-live="polite"></div><div class="chips" id="chengpuLink" hidden><a href="chengpu.html">春秋 · 城濮之战四幕 ↗</a></div></div><div id="cards"></div><div id="landscapesList"></div></div>');
   const grid=$('cards'),input=$('query'),era=$('era');
   function update(){
     const q=input.value.trim();
@@ -45,13 +45,16 @@ function catalog(category='',series=''){
         '<small>'+span+'　'+t.categories[0]+'　'+t.steps.length+' 站</small><b>'+t.title+'</b>'+
         '<span>'+(i?'从第 '+(i+1)+' 站读起 · '+t.steps[i].heading:t.intro)+'</span></button>';
     }).join('');
+    const feature=(!series||series==='campaigns')&&(!category||['战争与事件','外交与会盟'].includes(category))&&
+      (!era.value||era.value==='spring')&&['城濮之战','晋入曹','践土之盟','温之会','晋文公','重耳','前632年'].some(s=>s.includes(q));
+    $('chengpuLink').hidden=!feature;
     const extras=!series&&(!category||category==='山河变迁')&&(!era.value||era.value==='spring')?
       atlas.extras.filter(item=>!q||item.title.includes(q)):[];
-    $('landscapesList').innerHTML=extras.length?'<h3>城濮专题 · 山河变迁</h3><div class="chips">'+extras.map(item=>'<a href="'+item.url+'">'+item.title+' ↗</a>').join('')+'</div>':list.length?'':'<p>没有匹配的专题。可切换到“全部”或换个地名。</p>';
+    $('landscapesList').innerHTML=extras.length?'<h3>城濮专题 · 山河变迁</h3><div class="chips">'+extras.map(item=>'<a href="'+item.url+'">'+item.title+' ↗</a>').join('')+'</div>':list.length||feature?'':'<p>没有匹配的专题。可切换到“全部”或换个地名。</p>';
     modal.scrollTop=0;
   }
   input.oninput=era.onchange=update;
-  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)grid.querySelector('button')?.click()};
+  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)(grid.querySelector('button')||document.querySelector('#chengpuLink:not([hidden]) a'))?.click()};
   modal.querySelector('.seriesRow').onclick=e=>{
     const id=e.target.closest('button')?.dataset.series;
     if(!id)return;

@@ -170,7 +170,7 @@ function renderWest(){
     (place?.events?.length?'<div class="chips">'+place.events.map(e=>'<button data-key="'+e.key+'">'+westYear(e.year)+' · '+e.title+'</button>').join('')+'</div>':'')+
     (!atlas.west&&!atlas.dataset&&!place&&chapter?.original?'<p class="geography">'+chapter.how+'</p>':'')+detail+
     (!place&&chapter?(atlas.routeLinks?.[chapter.key]||[]).map(r=>'<a class="feature" href="'+r.url+'">历史专题 · '+r.title+' →</a>').join(''):'')+
-    (!place&&chapter?.key==='e25'?'<a class="feature" href="index.html">展开城濮四幕与山河变迁 →</a>':'')+
+    (!place&&chapter?.key==='e25'?'<a class="feature" href="chengpu.html">展开城濮四幕与山河变迁 →</a>':'')+
     '<div class="kingNote">'+terms+(year===922?'<br>两段纪年在这一年相接。':year===441?'<br>同年相继在位。':year<256&&!atlas.dataset?'<br>周王室已结束，此处列秦君纪年。':'')+'</div>'+
     '<h3>'+(atlas.dataset?(chapter&&!place?'相关政权与势力':'本年政权与区域'):chapter&&!place?'相关列国':'本年列国与区域')+'</h3><div class="chips">'+chips+'</div>'+
     '<details><summary>纪年与地望</summary><p>'+citation+'</p><div class="references">'+more+'</div></details>'+

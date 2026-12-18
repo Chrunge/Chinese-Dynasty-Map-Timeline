@@ -5,7 +5,7 @@ const b=await chromium.launch({channel:'chrome'});
 try{
 const {default:assert}=await import('node:assert/strict');
 const {pathToFileURL}=await import('node:url');
-const url=pathToFileURL(process.cwd()+'/dist/index.html').href;
+const url=pathToFileURL(process.cwd()+'/dist/chengpu.html').href;
 const errors=[];
 for(const [width,height] of [[1440,900],[390,844],[320,568]]){
  const touch=width<600;
@@ -19,9 +19,15 @@ for(const [width,height] of [[1440,900],[390,844],[320,568]]){
  const transform=()=>get('#earth').evaluate(el=>el.style.transform);
  await get('.here').waitFor();
  assert.equal(await get('h1').innerText(),'城濮之战');
- assert.equal(await get('#relief').evaluate(i=>i.naturalWidth),4608);
+ await p.waitForFunction(()=>['region','national-map','relief'].some(id=>document.getElementById(id).naturalWidth));
+ if(!touch){
+   assert.equal(await get('#relief').getAttribute('src'),null);
+   await tap('#plus');
+   await p.waitForFunction(()=>document.getElementById('relief').naturalWidth===4608);
+   await tap('#home');
+ }
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
- assert.ok(await get('.actions a').getAttribute('href').then(s=>s.includes('event%3Ae25')));
+ assert.ok(await get('.actions a[target]').getAttribute('href').then(s=>s.includes('event%3Ae25')));
  await p.waitForTimeout(250);
  const home=await transform();
  if(!touch){

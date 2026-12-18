@@ -99,7 +99,7 @@ export function journeyAtlas(periods,geo,landscape){
   }
   const used=list.filter(v=>topics.some(t=>t.volumes.includes(v.volume)));
   const places=[...new Map(used.flatMap(v=>v.places).map(p=>[p.id,p])).values()];
-  const extras=landscape.scenes.map(([id,title])=>({title,url:'index.html#chapter=chengpu&scene='+id}));
+  const extras=landscape.scenes.map(([id,title])=>({title,url:'chengpu.html#chapter=chengpu&scene='+id}));
   return {timeline:true,volume:'journeys',journeys:true,title:'历史专题',topics,sites,sources,categories,extras,
     periods:Object.fromEntries(used.map(v=>[v.volume,readingPeriods(v)])),
     events:[],places,zones:Object.assign({},...used.map(v=>v.zones)),geo:used[0].geo,rivers:used[0].rivers};

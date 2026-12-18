@@ -65,8 +65,7 @@ $('layers').onclick=()=>{
   if(atlas.journeys)names.sites='专题站点与连线';
   if(layers.modernBase)Object.assign(names,{streams:'先秦河道参照',coasts:'先秦岸带参照',wetlands:'先秦湖泽参照'});
   const modernKey=key=>['borders','modernCities'].includes(key)||(key==='modernWater'&&!layers.modernBase);
-  const shared=key=>key==='relief'||(key==='modernWater'&&layers.modernBase);
-  const visible=key=>layers[key]&&(atlas.journeys&&key==='sites'||(modernKey(key)?mode!=='ancient':shared(key)||mode!=='modern'));
+  const visible=key=>layers[key]&&layerAvailable(key);
   dialog('图层',Object.entries(names).map(([key,title])=>
     '<label><input type="checkbox" value="'+key+'" '+(visible(key)?'checked':'')+'>'+title+'</label>'
   ).join('')+'<p>放大可见更多地名，中原部分地区标到县区。选择史事时会自动显示对应地点。</p>');
@@ -76,7 +75,7 @@ $('layers').onclick=()=>{
       for(const key of Object.keys(names))if(modernKey(key))layers[key]=key===el.value;
       mode='compare';
     }
-    if(el.checked&&!(atlas.journeys&&el.value==='sites')&&!modernKey(el.value)&&!shared(el.value)&&mode==='modern'){
+    if(el.checked&&!layerAvailable(el.value)){
       mode='compare';
       for(const input of $('content').querySelectorAll('input'))input.checked=visible(input.value);
     }

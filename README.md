@@ -19,11 +19,12 @@
 | [明](dist/ming.html) | 1368—1683年 | 44 项史事，从应天建国到郑氏归降 |
 | [清](dist/qing.html) | 1616—1912年 | 72 项史事，从后金立国到清帝退位 |
 | [历史专题](dist/journeys.html#catalog) | 西周至清帝退位 | 69 篇、496 站，逐站播放与古今对照 |
-| [城濮专题](dist/index.html) | 前632年 | 四幕与八个山河变迁专题 |
 
-城濮专题选取前632年，周襄王二十年、鲁僖公二十八年。初始画面为城濮之战。沿下方四幕可以读到晋入曹、城濮之战、践土之盟和温之会。
+首页从西周的牧野之战开始。打开「历史专题」可进入[城濮之战四幕](dist/chengpu.html)，也可从春秋卷前632年的城濮之战进入。四幕依次为晋入曹、城濮之战、践土之盟和温之会。旧版首页带章节或场景的分享链接仍可用。
 
 ## 打开与使用
+
+点地图左下角的图例按钮，可以单独开关「主要势力范围」、都邑、史事和水系等图层。关闭的图例会显示删除线，再点恢复。按钮状态与右上角「图层」同步。
 
 ### 历史资料库
 
@@ -257,7 +258,7 @@
 
 ## 分卷架构与资料维护
 
-[分卷目录](data/volumes.json) 控制先后顺序和数据读取方式。修改后在构建时检查衔接、逐年任期和地块归属。各地图页面加载共用的 `map-data.js` 和本页的 `*.data.js`。专题目录先读站点摘要。打开一站时才读取该篇正文和当站分卷的底图。目录查词按需读取全文检索包，查全库和看人物分别读取索引与人物分包。放大进入局部时才读取 `central.webp`。
+[分卷目录](data/volumes.json) 控制先后顺序和数据读取方式。修改后在构建时检查衔接、逐年任期和地块归属。各地图页面加载共用的 `map-data.js` 和本页的 `*.data.js`。专题目录先读站点摘要。打开一站时才读取该篇正文和当站分卷的底图。目录查词按需读取全文检索包，查全库和看人物分别读取索引与人物分包。目录不加载地形图。地图根据视野选用 `national-map.webp` 或 `region.webp`，放大后按需载入高清地形和中原局部图。
 
 | 环节 | 资料与职责 |
 | --- | --- |
@@ -339,7 +340,7 @@ node build.mjs --check
 
 ## 地形和地理数据重建
 
-[AWS Terrain Tiles / Mapzen](https://registry.opendata.aws/terrain-tiles/) 的 237 块高程栅格分三级绘制，使用 Web Mercator 投影。全国底图 `overview.webp` 为 6656 × 5120，列国图 `relief.webp` 为 4608 × 4096，中原局部 `central.webp` 为 3584 × 2560。海岸线、省级界线及地名由 [tools/geography.py](tools/geography.py) 转换成 `data/geography.json`，构建时写入网页。
+[AWS Terrain Tiles / Mapzen](https://registry.opendata.aws/terrain-tiles/) 的 237 块高程栅格分三级绘制，使用 Web Mercator 投影。全国底图 `overview.webp` 为 6656 × 5120，列国图 `relief.webp` 为 4608 × 4096，中原局部 `central.webp` 为 3584 × 2560。`tools/relief.py` 还生成全国和区域两张预览图。海岸线、省级界线及地名由 [tools/geography.py](tools/geography.py) 转换成 `data/geography.json`，构建时写入网页。
 
 日常修改无需重建地形。重建时准备 Python、NumPy、Pillow、Shapely、pyshp，按顺序执行以下命令。下载文件按 [SHA-256 清单](tools/elevations.json) 校验。
 

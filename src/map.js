@@ -260,12 +260,24 @@ function draw(){
   $('scale').style.width=bar.width+'px';
   $('minus').disabled=f.z<=f.min;
   $('plus').disabled=f.z>=f.max;
+  if(atlas.west)$('fiefKey').style.bottom=($('legend').offsetHeight+23)+'px';
   layoutLabels(f);
 }
 let frame=0;
 function redraw(){
   if(atlas.journeys&&!route)return;
   if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
+}
+function layerAvailable(key){
+  if(key==='relief'||(atlas.journeys&&key==='sites')||(layers.modernBase&&key==='modernWater'))return true;
+  return ['modernCities','borders','modernWater'].includes(key)?mode!=='ancient':mode!=='modern';
+}
+for(const button of $('legend').children){
+  const key=button.dataset.layer;
+  button.onclick=()=>{
+    layers[key]=!layers[key];
+    refresh();
+  };
 }
 function refresh(){
   if(atlas.journeys&&!route)return;
@@ -274,12 +286,13 @@ function refresh(){
   for(const btn of $('modes').children)btn.setAttribute('aria-pressed',btn.dataset.mode===mode);
   if(atlas.west)$('westPins').style.display=mode!=='modern'&&layers.sites?'':'none';
   for(const key of ['areas','streams'])$(key).style.display=layers[key]&&mode!=='modern'?'':'none';
-  ['areas','cities','sites','modernCities','borders'].forEach((key,i)=>{
-    $('legend').children[i].hidden=!layers[key]||(i<3?mode==='modern'&&!(atlas.journeys&&i===2):mode==='ancient');
-  });
-  const keys=[layers.streams&&mode!=='modern',layers.wetlands&&mode!=='modern',
-    layers.coasts&&mode!=='modern',layers.coasts&&mode==='compare',layers.modernWater&&(mode!=='ancient'||layers.modernBase)];
-  keys.forEach((on,i)=>$('legend').children[5+i].hidden=!on);
+  for(const button of $('legend').children){
+    const key=button.dataset.layer;
+    button.hidden=!layerAvailable(key)||(button.id==='edgeKey'&&mode==='compare')||
+      (button.id==='gainKey'&&mode!=='compare');
+    button.setAttribute('aria-pressed',String(layers[key]));
+    button.title=(layers[key]?'隐藏':'显示')+button.textContent;
+  }
   $('legend').dataset.mode=mode;
   $('legend').hidden=Array.from($('legend').children).every(item=>item.hidden);
   redraw();
@@ -327,7 +340,7 @@ function pointer(e){
   return {x:e.clientX-box.left,y:e.clientY-box.top};
 }
 map.onpointerdown=e=>{
-  if(e.button!==0||e.target.closest('#tools,#switches')||pointers.size>=2)return;
+  if(e.button!==0||e.target.closest('#tools,#switches,#legend')||pointers.size>=2)return;
   if(!pointers.size){dragged=false;start=pointer(e)}
   pointers.set(e.pointerId,pointer(e));
   e.target.setPointerCapture(e.pointerId);
@@ -347,7 +360,7 @@ map.onpointerup=map.onpointercancel=map.onlostpointercapture=e=>{
   if(!pointers.size)map.classList.remove('panning');
 };
 map.addEventListener('click',e=>{
-  if(dragged&&e.detail&&!e.target.closest('#tools,#switches'))e.stopPropagation();
+  if(dragged&&e.detail&&!e.target.closest('#tools,#switches,#legend'))e.stopPropagation();
 },true);
 
 function applyPeriod(period,originById,records=atlas){

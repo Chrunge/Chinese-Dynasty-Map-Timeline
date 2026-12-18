@@ -41,7 +41,15 @@ def render(x0,x1,y0,y1,scale,name):
     Image.fromarray(rgb).save(out,quality=83 if scale==4 else 87,method=4)
     print(out,width,height,out.stat().st_size,flush=True)
 
+def previews():
+    for name, target, size in [('overview','national-map',(2496,1920)),('relief','region',(2016,1792))]:
+        with Image.open(Path('data')/(name+'.webp')) as source:
+            out=Path('data')/(target+'.webp')
+            source.resize(size,Image.Resampling.LANCZOS).save(out,quality=79,method=5)
+            print(out,*size,out.stat().st_size)
+
 if __name__=='__main__':
     render(19,32,8,18,4,'overview.webp')
     render(100,109,47,55,1,'relief.webp')
     render(206,213,99,104,.5,'central.webp')
+    previews()

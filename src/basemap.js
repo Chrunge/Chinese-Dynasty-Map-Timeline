@@ -1,4 +1,4 @@
-// The three resolutions share the same Mercator origin. Draw only visible pixels.
+// All terrain resolutions share the same Mercator origin. Draw only visible pixels.
 const shapes=Object.fromEntries(['coast','oldCoast','oldEdge','nowEdge','changed','mainRivers','tributaries','lakes','divisions','country','frontier','maritime']
   .map(key=>[key,new Path2D(geo[key])]));
 const sea=new Path2D(shapes.coast);
@@ -9,7 +9,9 @@ const wetPaths=landscape.wetlands.map(([name,,,points,type])=>[new Path2D(curve(
 const pools=landscape.pools.map(pts=>new Path2D(curve(pts,true)));
 const outlets=landscape.modernLinks.map(pts=>new Path2D(curve(pts)));
 const terrainTiles=[
+  ['national-map',-12288,-7680,26624,20480],
   ['overview',-12288,-7680,26624,20480],
+  ['region',0,0,4608,4096],
   ['relief',0,0,4608,4096],
   ['central',1536,1280,1792,1280]
 ];
@@ -22,7 +24,9 @@ function useContinentalMap(data){
 function paintBase(canvas,frame,layers,mode){
   const {w,h,z,left,top}=frame;
   const margin=130;
-  const key=[w,h,z,devicePixelRatio,mode,layers.relief,layers.borders,layers.wetlands,layers.coasts,layers.modernWater,
+  // Select coverage from the viewport, not its invisible panning margin.
+  const outside=left>0||top>0||left+4608*z<w||top+4096*z<h;
+  const key=[w,h,z,outside,devicePixelRatio,mode,layers.modernBase,layers.relief,layers.borders,layers.wetlands,layers.coasts,layers.modernWater,
     ...terrainTiles.map(([key])=>document.getElementById(key).naturalWidth)].join('/');
   if(cached&&cached.key===key&&Math.abs(left-cached.left)<margin&&Math.abs(top-cached.top)<margin){
     canvas.style.transform='translate('+(left-cached.left-margin)+'px,'+(top-cached.top-margin)+'px)';
@@ -31,9 +35,9 @@ function paintBase(canvas,frame,layers,mode){
   cached={key,left,top};
   canvas.style.transform='translate(-'+margin+'px,-'+margin+'px)';
   canvas.style.width=(w+margin*2)+'px';canvas.style.height=(h+margin*2)+'px';
-  renderBase(canvas,{w:w+margin*2,h:h+margin*2,z,left:left+margin,top:top+margin},layers,mode);
+  renderBase(canvas,{w:w+margin*2,h:h+margin*2,z,left:left+margin,top:top+margin},layers,mode,outside);
 }
-function renderBase(canvas,{w,h,z,left,top},layers,mode){
+function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
   const modern=mode!=='ancient', compare=mode==='compare';
   const paleoshore=mode==='ancient'&&layers.coasts;
   const coast=paleoshore?shapes.oldCoast:shapes.coast;
@@ -63,11 +67,17 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode){
   ctx.beginPath();ctx.rect(-12288,-7680,26624,20480);ctx.clip();
   ctx.fillStyle='#f5eed8';ctx.fillRect(-12288,-7680,26624,20480);
   if(layers.relief){
+    const wanted=new Set();
+    if(z<.14||outside)wanted.add(z<.32?'national-map':'overview');
+    if(z>=.14)wanted.add(z<.48?'region':'relief');
+    if(z>=.56)wanted.add('central');
     for(const [id,x,y,a,b] of terrainTiles){
-      if((id==='central'&&z<.56)||(id==='relief'&&z<.14))continue;
+      // Keep a loaded preview visible while the detailed tile is in flight.
+      if(!wanted.has(id)&&!(id==='region'&&wanted.has('relief'))&&
+         !(id==='national-map'&&wanted.has('overview')))continue;
       const img=document.getElementById(id);
       if(left+(x+a)*z<0||top+(y+b)*z<0||left+x*z>w||top+y*z>h)continue;
-      if(!img.hasAttribute('src'))img.src=img.dataset.src;
+      if(wanted.has(id)&&!img.hasAttribute('src'))img.src=img.dataset.src;
       if(!img.naturalWidth||!img.complete)continue;
       ctx.drawImage(img,x,y,a,b);
     }

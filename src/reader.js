@@ -58,7 +58,7 @@ function renderStory(){
     (place?'<p>'+place.info+'</p>':chapter.paragraphs.map(s=>'<p>'+s+'</p>').join('')+
       '<blockquote>'+chapter.quote+link(source,'《春秋》僖公二十八年')+'</blockquote>')+
     related+'<details><summary>地望说明</summary><p>'+item.how+'</p>'+(place?'<p>参见'+place.basis+'</p>':'')+'</details>'+
-    '<div class="actions">'+link(timeline+tail,'中国朝代时间线')+'<button id="copy">复制此页链接</button></div>';
+    '<div class="actions">'+link(timeline+tail,'中国朝代时间线')+'<a href="journeys.html#catalog">历史专题</a><button id="copy">复制此页链接</button></div>';
   $('reader').scrollTop=0;
   document.title=title+' · 前632年 | 山河纪年';
   for(const [i,b] of Array.from($('steps').children).entries()){

@@ -3,7 +3,6 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f9f6eb">
 <title>明地图时间线 | 山河纪年</title>
-<link rel="preload" href="relief.webp" as="image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23973c28' rx='4'/%3E%3Cpath d='M7 12V32H33V12M20 6V32' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
 :root{--ink:#203832;--muted:#5c6a5f;--rule:#d9d5c3;--paper:#fbf8ef;--red:#9b361f;--serif:"Noto Serif SC","STSong","Songti SC","SimSun",serif;--shadow:0 3px 16px #31351b18,0 1px 4px #33290f15}
@@ -52,7 +51,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(338px,26vw,410px);gr
 #scale{white-space:nowrap;bottom:18px;right:22px;text-align:center;font-size:11px;border-bottom:2px solid;line-height:22px;text-shadow:0 0 3px white;background:#f8f3e36b}
 #scale::after,#scale::before{content:'';position:absolute;bottom:0;height:6px;border-left:2px solid}#scale::after{right:0}#scale::before{left:0}
 #legend{bottom:16px;left:18px;padding:9px 13px;display:flex;gap:17px;background:#fffdf0ed;box-shadow:var(--shadow);font-size:12px;border-radius:5px}
-#legend span{display:flex;align-items:center;gap:7px}
+#legend button{display:flex;align-items:center;gap:6px;padding:3px 6px;border:1px solid #c6d4c5;background:#edf2e8;color:#264d40;border-radius:5px;white-space:nowrap;min-height:28px}
+#legend button[aria-pressed=false]{background:transparent;border-color:#b8b5a8;color:#665f54;text-decoration:line-through}
+#legend button[aria-pressed=false] i{filter:grayscale(1);opacity:.45}
+#legend button:hover{border-color:#467867;background:#e4ebe1}
 .areaKey{width:17px;height:12px;display:inline-block;background:#ca996e8f;box-shadow:0 0 4px #af6f38;border-radius:60% 40%}
 #warning{bottom:60px;left:12px;background:white;color:var(--red)}
 #reader{grid-area:side;min-height:0;border-left:1px solid var(--rule);box-shadow:-3px 0 16px #47380f0b;overflow-y:auto;scrollbar-width:thin;z-index:1;background:var(--paper);padding:0 clamp(24px,2.15vw,38px) 25px}
@@ -168,11 +170,14 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red)}
 #story .caption{font-size:14px;color:var(--muted);line-height:1.85}
 #story .references a{display:block;font-size:13px;padding:4px 0}
 #landscapes.active{color:#973c28}
-@media(max-width:780px){#landscapes{display:none}#legend span:nth-child(n+6){display:none}}
+@media(max-width:780px){#landscapes{display:none}#legend button:nth-child(n+6){display:none}}
 @media(min-width:781px) and (max-width:900px){nav button span{display:none}}
 
 #terrain{overflow:visible}
-#legend{gap:6px 12px}
+#legend{gap:5px;padding:6px}
+.catalogSummary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.catalogSummary #total{margin:0}
+@media(max-width:780px){#legend{max-width:calc(100% - 86px);padding:3px;gap:3px}#legend button{gap:4px;padding:2px 4px;min-height:24px}}
 #labels .river{font-size:13px}
 
 .volume a{color:var(--muted);display:inline-block;padding:7px 12px;letter-spacing:2px;border-bottom:2px solid transparent}
@@ -204,11 +209,11 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red)}
 @media(min-width:781px) and (max-width:1420px){
  #volumePicker{display:inline-block}
  header .volume a{display:none}
- header .volume a:nth-last-child(-n+2){display:inline-block;letter-spacing:0;padding:6px;font-size:14px}
+ header .volume a:last-child{display:inline-block;letter-spacing:0;padding:6px;font-size:14px}
  header nav button span{display:none}
 }
 @media(min-width:781px) and (max-width:955px){
- header .volume a:nth-last-child(-n+2){display:none}
+ header .volume a:last-child{display:none}
  #volumePicker{width:116px}
 }
 #libQuery{width:100%;padding:10px 12px;border:1px solid #bbb5a3;background:#fff;border-radius:5px}
@@ -331,7 +336,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red)}
 <body class="west">
 <header>
  <div class="wordmark"><svg viewBox="0 0 40 43" width="38" height="42" aria-hidden="true"><rect x="1" y="1" width="38" height="41" rx="4" fill="#a33821"/><g fill="none" stroke="#fff1d3" stroke-width="1.8"><path d="M8 10V24Q8 26 10 26H32V10M20 6V26M14 13V21 M26 13V21 M7 32Q13 29 20 32T33 32M7 36Q13 33 20 36T33 36"/></g></svg>山河纪年</div>
- <div class="volume"><select id="volumePicker" aria-label="朝代与专题"><option value="west.html">西周 · 约前1046—前770年</option><option value="spring.html">春秋 · 前770—前476年</option><option value="war.html">战国 · 前475—前221年</option><option value="qin-han.html">秦汉 · 前221—公元220年</option><option value="three-kingdoms.html">三国 · 公元189—公元280年</option><option value="wei-jin-nan-bei.html">魏晋南北朝 · 公元265—公元589年</option><option value="sui-tang.html">隋唐 · 公元581—公元907年</option><option value="five-dynasties.html">五代十国 · 公元902—公元979年</option><option value="liao-jin-song.html">宋辽金 · 公元907—公元1279年</option><option value="yuan.html">元 · 公元1206—公元1368年</option><option value="ming.html" selected>明 · 公元1368—公元1683年</option><option value="qing.html">清 · 公元1616—公元1912年</option><option value="journeys.html#catalog">历史专题</option><option value="index.html">城濮专题</option></select><a href="west.html">西周</a><a href="spring.html">春秋</a><a href="war.html">战国</a><a href="qin-han.html">秦汉</a><a href="three-kingdoms.html">三国</a><a href="wei-jin-nan-bei.html">魏晋南北朝</a><a href="sui-tang.html">隋唐</a><a href="five-dynasties.html">五代十国</a><a href="liao-jin-song.html">宋辽金</a><a href="yuan.html">元</a><a href="ming.html" aria-current="page">明</a><a href="qing.html">清</a><a href="journeys.html#catalog">历史专题</a><a href="index.html">城濮专题</a></div>
+ <div class="volume"><select id="volumePicker" aria-label="朝代与专题"><option value="west.html">西周 · 约前1046—前770年</option><option value="spring.html">春秋 · 前770—前476年</option><option value="war.html">战国 · 前475—前221年</option><option value="qin-han.html">秦汉 · 前221—公元220年</option><option value="three-kingdoms.html">三国 · 公元189—公元280年</option><option value="wei-jin-nan-bei.html">魏晋南北朝 · 公元265—公元589年</option><option value="sui-tang.html">隋唐 · 公元581—公元907年</option><option value="five-dynasties.html">五代十国 · 公元902—公元979年</option><option value="liao-jin-song.html">宋辽金 · 公元907—公元1279年</option><option value="yuan.html">元 · 公元1206—公元1368年</option><option value="ming.html" selected>明 · 公元1368—公元1683年</option><option value="qing.html">清 · 公元1616—公元1912年</option><option value="journeys.html#catalog">历史专题</option></select><a href="west.html">西周</a><a href="spring.html">春秋</a><a href="war.html">战国</a><a href="qin-han.html">秦汉</a><a href="three-kingdoms.html">三国</a><a href="wei-jin-nan-bei.html">魏晋南北朝</a><a href="sui-tang.html">隋唐</a><a href="five-dynasties.html">五代十国</a><a href="liao-jin-song.html">宋辽金</a><a href="yuan.html">元</a><a href="ming.html" aria-current="page">明</a><a href="qing.html">清</a><a href="journeys.html#catalog">历史专题</a></div>
  <nav aria-label="地图工具">
  <button id="directory">时期与史事 ▾</button>
  <button id="find" aria-label="查找年份与地名"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>查找年份与地名</span></button>
@@ -343,9 +348,11 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red)}
  <section id="map" tabindex="0" aria-label="明地图，方向键平移，加减键缩放，Home 恢复全图">
   <canvas id="base" aria-hidden="true"></canvas>
   <div hidden>
-   <img id="overview" src="overview.webp" alt="">
+   <img id="national-map" data-src="national-map.webp" alt="">
+   <img id="region" data-src="region.webp" alt="">
+   <img id="overview" data-src="overview.webp" alt="">
    <img id="central" data-src="central.webp" alt="">
-   <img id="relief" src="relief.webp" width="4608" height="4096" alt="" draggable="false">
+   <img id="relief" data-src="relief.webp" width="4608" height="4096" alt="" draggable="false">
   </div>
   <div id="earth">
    <svg id="terrain" viewBox="0 0 4608 4096" aria-hidden="true"><defs><filter id="haze" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter></defs>
@@ -361,9 +368,20 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red)}
   </div>
   <div id="compass" aria-hidden="true">北<svg viewBox="0 0 36 49"><path d="M18 1L5 45l13-10 13 10Z" fill="#fff9e8" stroke="currentColor"/><path d="M18 1 5 45l13-10Z" fill="currentColor"/><circle cx="18" cy="26" r="12" stroke="currentColor" fill="none" stroke-width=".7"/></svg></div>
   <div id="tools"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="恢复列国全图" title="恢复列国全图"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-  <div id="legend"><span><i class="areaKey"></i>主要势力范围</span><span><i class="capital"></i>都邑</span><span><i class="pinKey"></i>史事</span><span hidden><i class="modernKey"></i>现代城市</span><span hidden><i class="borderKey"></i>省级界线</span><span><i class="riverKey"></i>先秦河道参照</span><span><i class="marshKey"></i>湖泽参照</span><span id="edgeKey"><i></i>岸带参照</span><span id="gainKey"><i></i>海陆变化带</span><span id="todayKey"><i></i>今水系</span></div>
+  <div id="legend" role="group" aria-label="图层开关">
+   <button type="button" data-layer="areas"><i class="areaKey"></i>主要势力范围</button>
+   <button type="button" data-layer="cities"><i class="capital"></i>都邑</button>
+   <button type="button" data-layer="sites"><i class="pinKey"></i>史事</button>
+   <button type="button" data-layer="modernCities" hidden><i class="modernKey"></i>现代城市</button>
+   <button type="button" data-layer="borders" hidden><i class="borderKey"></i>省级界线</button>
+   <button type="button" data-layer="streams"><i class="riverKey"></i>先秦河道参照</button>
+   <button type="button" data-layer="wetlands"><i class="marshKey"></i>湖泽参照</button>
+   <button type="button" data-layer="coasts" id="edgeKey"><i></i>岸带参照</button>
+   <button type="button" data-layer="coasts" id="gainKey"><i></i>海陆变化带</button>
+   <button type="button" data-layer="modernWater" id="todayKey"><i></i>今水系</button>
+  </div>
   <div id="scale" aria-hidden="true"></div>
-  <div id="warning" hidden>地形未完整载入，请将三个 WebP 文件与网页放在同一目录。</div>
+  <div id="warning" hidden>地形未完整载入，请检查地图目录里的 WebP 文件是否齐全。</div>
  </section>
  <section id="steps" aria-label="明年代">
   <div class="transport">
@@ -560,7 +578,7 @@ function camera(western=false,frame){
   return {set,home,nationwide,resize,move,expand,get frame(){return {w,h,x,y,z,min,max,preset,left:w/2-x*z,top:h/2-y*z}}};
 }
 
-// The three resolutions share the same Mercator origin. Draw only visible pixels.
+// All terrain resolutions share the same Mercator origin. Draw only visible pixels.
 const shapes=Object.fromEntries(['coast','oldCoast','oldEdge','nowEdge','changed','mainRivers','tributaries','lakes','divisions','country','frontier','maritime']
   .map(key=>[key,new Path2D(geo[key])]));
 const sea=new Path2D(shapes.coast);
@@ -571,7 +589,9 @@ const wetPaths=landscape.wetlands.map(([name,,,points,type])=>[new Path2D(curve(
 const pools=landscape.pools.map(pts=>new Path2D(curve(pts,true)));
 const outlets=landscape.modernLinks.map(pts=>new Path2D(curve(pts)));
 const terrainTiles=[
+  ['national-map',-12288,-7680,26624,20480],
   ['overview',-12288,-7680,26624,20480],
+  ['region',0,0,4608,4096],
   ['relief',0,0,4608,4096],
   ['central',1536,1280,1792,1280]
 ];
@@ -584,7 +604,9 @@ function useContinentalMap(data){
 function paintBase(canvas,frame,layers,mode){
   const {w,h,z,left,top}=frame;
   const margin=130;
-  const key=[w,h,z,devicePixelRatio,mode,layers.relief,layers.borders,layers.wetlands,layers.coasts,layers.modernWater,
+  // Select coverage from the viewport, not its invisible panning margin.
+  const outside=left>0||top>0||left+4608*z<w||top+4096*z<h;
+  const key=[w,h,z,outside,devicePixelRatio,mode,layers.modernBase,layers.relief,layers.borders,layers.wetlands,layers.coasts,layers.modernWater,
     ...terrainTiles.map(([key])=>document.getElementById(key).naturalWidth)].join('/');
   if(cached&&cached.key===key&&Math.abs(left-cached.left)<margin&&Math.abs(top-cached.top)<margin){
     canvas.style.transform='translate('+(left-cached.left-margin)+'px,'+(top-cached.top-margin)+'px)';
@@ -593,9 +615,9 @@ function paintBase(canvas,frame,layers,mode){
   cached={key,left,top};
   canvas.style.transform='translate(-'+margin+'px,-'+margin+'px)';
   canvas.style.width=(w+margin*2)+'px';canvas.style.height=(h+margin*2)+'px';
-  renderBase(canvas,{w:w+margin*2,h:h+margin*2,z,left:left+margin,top:top+margin},layers,mode);
+  renderBase(canvas,{w:w+margin*2,h:h+margin*2,z,left:left+margin,top:top+margin},layers,mode,outside);
 }
-function renderBase(canvas,{w,h,z,left,top},layers,mode){
+function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
   const modern=mode!=='ancient', compare=mode==='compare';
   const paleoshore=mode==='ancient'&&layers.coasts;
   const coast=paleoshore?shapes.oldCoast:shapes.coast;
@@ -625,11 +647,17 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode){
   ctx.beginPath();ctx.rect(-12288,-7680,26624,20480);ctx.clip();
   ctx.fillStyle='#f5eed8';ctx.fillRect(-12288,-7680,26624,20480);
   if(layers.relief){
+    const wanted=new Set();
+    if(z<.14||outside)wanted.add(z<.32?'national-map':'overview');
+    if(z>=.14)wanted.add(z<.48?'region':'relief');
+    if(z>=.56)wanted.add('central');
     for(const [id,x,y,a,b] of terrainTiles){
-      if((id==='central'&&z<.56)||(id==='relief'&&z<.14))continue;
+      // Keep a loaded preview visible while the detailed tile is in flight.
+      if(!wanted.has(id)&&!(id==='region'&&wanted.has('relief'))&&
+         !(id==='national-map'&&wanted.has('overview')))continue;
       const img=document.getElementById(id);
       if(left+(x+a)*z<0||top+(y+b)*z<0||left+x*z>w||top+y*z>h)continue;
-      if(!img.hasAttribute('src'))img.src=img.dataset.src;
+      if(wanted.has(id)&&!img.hasAttribute('src'))img.src=img.dataset.src;
       if(!img.naturalWidth||!img.complete)continue;
       ctx.drawImage(img,x,y,a,b);
     }
@@ -983,12 +1011,24 @@ function draw(){
   $('scale').style.width=bar.width+'px';
   $('minus').disabled=f.z<=f.min;
   $('plus').disabled=f.z>=f.max;
+  if(atlas.west)$('fiefKey').style.bottom=($('legend').offsetHeight+23)+'px';
   layoutLabels(f);
 }
 let frame=0;
 function redraw(){
   if(atlas.journeys&&!route)return;
   if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
+}
+function layerAvailable(key){
+  if(key==='relief'||(atlas.journeys&&key==='sites')||(layers.modernBase&&key==='modernWater'))return true;
+  return ['modernCities','borders','modernWater'].includes(key)?mode!=='ancient':mode!=='modern';
+}
+for(const button of $('legend').children){
+  const key=button.dataset.layer;
+  button.onclick=()=>{
+    layers[key]=!layers[key];
+    refresh();
+  };
 }
 function refresh(){
   if(atlas.journeys&&!route)return;
@@ -997,12 +1037,13 @@ function refresh(){
   for(const btn of $('modes').children)btn.setAttribute('aria-pressed',btn.dataset.mode===mode);
   if(atlas.west)$('westPins').style.display=mode!=='modern'&&layers.sites?'':'none';
   for(const key of ['areas','streams'])$(key).style.display=layers[key]&&mode!=='modern'?'':'none';
-  ['areas','cities','sites','modernCities','borders'].forEach((key,i)=>{
-    $('legend').children[i].hidden=!layers[key]||(i<3?mode==='modern'&&!(atlas.journeys&&i===2):mode==='ancient');
-  });
-  const keys=[layers.streams&&mode!=='modern',layers.wetlands&&mode!=='modern',
-    layers.coasts&&mode!=='modern',layers.coasts&&mode==='compare',layers.modernWater&&(mode!=='ancient'||layers.modernBase)];
-  keys.forEach((on,i)=>$('legend').children[5+i].hidden=!on);
+  for(const button of $('legend').children){
+    const key=button.dataset.layer;
+    button.hidden=!layerAvailable(key)||(button.id==='edgeKey'&&mode==='compare')||
+      (button.id==='gainKey'&&mode!=='compare');
+    button.setAttribute('aria-pressed',String(layers[key]));
+    button.title=(layers[key]?'隐藏':'显示')+button.textContent;
+  }
   $('legend').dataset.mode=mode;
   $('legend').hidden=Array.from($('legend').children).every(item=>item.hidden);
   redraw();
@@ -1050,7 +1091,7 @@ function pointer(e){
   return {x:e.clientX-box.left,y:e.clientY-box.top};
 }
 map.onpointerdown=e=>{
-  if(e.button!==0||e.target.closest('#tools,#switches')||pointers.size>=2)return;
+  if(e.button!==0||e.target.closest('#tools,#switches,#legend')||pointers.size>=2)return;
   if(!pointers.size){dragged=false;start=pointer(e)}
   pointers.set(e.pointerId,pointer(e));
   e.target.setPointerCapture(e.pointerId);
@@ -1070,7 +1111,7 @@ map.onpointerup=map.onpointercancel=map.onlostpointercapture=e=>{
   if(!pointers.size)map.classList.remove('panning');
 };
 map.addEventListener('click',e=>{
-  if(dragged&&e.detail&&!e.target.closest('#tools,#switches'))e.stopPropagation();
+  if(dragged&&e.detail&&!e.target.closest('#tools,#switches,#legend'))e.stopPropagation();
 },true);
 
 function applyPeriod(period,originById,records=atlas){
@@ -1332,8 +1373,7 @@ $('layers').onclick=()=>{
   if(atlas.journeys)names.sites='专题站点与连线';
   if(layers.modernBase)Object.assign(names,{streams:'先秦河道参照',coasts:'先秦岸带参照',wetlands:'先秦湖泽参照'});
   const modernKey=key=>['borders','modernCities'].includes(key)||(key==='modernWater'&&!layers.modernBase);
-  const shared=key=>key==='relief'||(key==='modernWater'&&layers.modernBase);
-  const visible=key=>layers[key]&&(atlas.journeys&&key==='sites'||(modernKey(key)?mode!=='ancient':shared(key)||mode!=='modern'));
+  const visible=key=>layers[key]&&layerAvailable(key);
   dialog('图层',Object.entries(names).map(([key,title])=>
     '<label><input type="checkbox" value="'+key+'" '+(visible(key)?'checked':'')+'>'+title+'</label>'
   ).join('')+'<p>放大可见更多地名，中原部分地区标到县区。选择史事时会自动显示对应地点。</p>');
@@ -1343,7 +1383,7 @@ $('layers').onclick=()=>{
       for(const key of Object.keys(names))if(modernKey(key))layers[key]=key===el.value;
       mode='compare';
     }
-    if(el.checked&&!(atlas.journeys&&el.value==='sites')&&!modernKey(el.value)&&!shared(el.value)&&mode==='modern'){
+    if(el.checked&&!layerAvailable(el.value)){
       mode='compare';
       for(const input of $('content').querySelectorAll('input'))input.checked=visible(input.value);
     }
@@ -1610,7 +1650,7 @@ function renderWest(){
     (place?.events?.length?'<div class="chips">'+place.events.map(e=>'<button data-key="'+e.key+'">'+westYear(e.year)+' · '+e.title+'</button>').join('')+'</div>':'')+
     (!atlas.west&&!atlas.dataset&&!place&&chapter?.original?'<p class="geography">'+chapter.how+'</p>':'')+detail+
     (!place&&chapter?(atlas.routeLinks?.[chapter.key]||[]).map(r=>'<a class="feature" href="'+r.url+'">历史专题 · '+r.title+' →</a>').join(''):'')+
-    (!place&&chapter?.key==='e25'?'<a class="feature" href="index.html">展开城濮四幕与山河变迁 →</a>':'')+
+    (!place&&chapter?.key==='e25'?'<a class="feature" href="chengpu.html">展开城濮四幕与山河变迁 →</a>':'')+
     '<div class="kingNote">'+terms+(year===922?'<br>两段纪年在这一年相接。':year===441?'<br>同年相继在位。':year<256&&!atlas.dataset?'<br>周王室已结束，此处列秦君纪年。':'')+'</div>'+
     '<h3>'+(atlas.dataset?(chapter&&!place?'相关政权与势力':'本年政权与区域'):chapter&&!place?'相关列国':'本年列国与区域')+'</h3><div class="chips">'+chips+'</div>'+
     '<details><summary>纪年与地望</summary><p>'+citation+'</p><div class="references">'+more+'</div></details>'+
