@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import time from '../src/west-period.js';
-import {chronologyAtlas} from '../tools/han-data.mjs';
-import {date,json,validateVolume} from '../tools/volume.mjs';
-import {addModern} from '../tools/medieval.mjs';
-import {journeyAtlas} from '../tools/journeys.mjs';
-import {easternAtlas} from '../tools/east-data.mjs';
-import {westernAtlas} from '../tools/west-data.mjs';
+import time from '../../src/west-period.js';
+import {chronologyAtlas} from '../../tools/han-data.mjs';
+import {date,json,validateVolume} from '../../tools/volume.mjs';
+import {addModern} from '../../tools/medieval.mjs';
+import {journeyAtlas} from '../../tools/journeys.mjs';
+import {easternAtlas} from '../../tools/east-data.mjs';
+import {westernAtlas} from '../../tools/west-data.mjs';
 
 const base=json('atlas'),geo=addModern(json('geography'));
 const h=chronologyAtlas('qin-han',base,geo);

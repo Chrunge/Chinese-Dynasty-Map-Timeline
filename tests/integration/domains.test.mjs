@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
-import {attachDomains} from '../tools/domains.mjs';
-import {json} from '../tools/volume.mjs';
-import time from '../src/west-period.js';
+import {attachDomains} from '../../tools/domains.mjs';
+import {json} from '../../tools/volume.mjs';
+import time from '../../src/west-period.js';
 
 const volume=k=>runInNewContext(readFileSync('dist/'+k+'.territory.js','utf8')+readFileSync('dist/'+k+'.data.js','utf8')+'\natlas');
 function entries(book,date){

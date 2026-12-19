@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {easternAtlas} from '../tools/east-data.mjs';
-import {westernAtlas} from '../tools/west-data.mjs';
-import {journeyAtlas} from '../tools/journeys.mjs';
+import {easternAtlas} from '../../tools/east-data.mjs';
+import {westernAtlas} from '../../tools/west-data.mjs';
+import {journeyAtlas} from '../../tools/journeys.mjs';
 
 const json=name=>JSON.parse(readFileSync('data/'+name+'.json','utf8'));
 const base=json('atlas'),geo=json('geography');

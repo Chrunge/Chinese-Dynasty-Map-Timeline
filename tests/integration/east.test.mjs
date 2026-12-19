@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-import {easternAtlas} from '../tools/east-data.mjs';
+import {easternAtlas} from '../../tools/east-data.mjs';
 const read=file=>readFileSync(file,'utf8');
 const base=JSON.parse(read('data/atlas.json')),geo=JSON.parse(read('data/geography.json'));
 const volumes=['spring','war'].map(v=>JSON.parse(JSON.stringify(easternAtlas(v,base,geo))));

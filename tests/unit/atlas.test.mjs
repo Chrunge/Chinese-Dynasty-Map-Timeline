@@ -2,8 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {validate} from '../tools/validate.mjs';
-const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
+import {validate} from '../../tools/validate.mjs';
+const read=file=>fs.readFileSync(new URL('../../'+file,import.meta.url),'utf8');
 const atlas=JSON.parse(read('data/atlas.json'));
 const {camera,project,scaleBar,curve}=vm.runInNewContext(read('src/geometry.js')+'\n;({camera,project,scaleBar,curve})');
 
