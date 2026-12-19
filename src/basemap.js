@@ -65,7 +65,7 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
     return;
   }
   ctx.beginPath();ctx.rect(-12288,-7680,26624,20480);ctx.clip();
-  ctx.fillStyle='#f5eed8';ctx.fillRect(-12288,-7680,26624,20480);
+  ctx.fillStyle='#f2eddf';ctx.fillRect(-12288,-7680,26624,20480);
   if(layers.relief){
     const wanted=new Set();
     if(z<.14||outside)wanted.add(z<.32?'national-map':'overview');
@@ -81,6 +81,10 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
       if(!img.naturalWidth||!img.complete)continue;
       ctx.drawImage(img,x,y,a,b);
     }
+  }
+  if(atlas.timeline&&!atlas.journeys){
+    ctx.fillStyle='rgba(246,239,225,.42)';
+    ctx.fillRect(-12288,-7680,26624,20480);
   }
   function stroke(path,color,pixels){
     ctx.strokeStyle=color;ctx.lineWidth=pixels/z;ctx.stroke(path);
@@ -99,8 +103,8 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
   ctx.save();
   ctx.clip(paleoshore?oldSea:sea,'evenodd');
   const seaTone=ctx.createLinearGradient(1700,0,7000,5000);
-  seaTone.addColorStop(0,'#a4cdd6');
-  seaTone.addColorStop(1,'#7faebe');
+  seaTone.addColorStop(0,'#b4cfd7');
+  seaTone.addColorStop(1,'#8db3c3');
   ctx.fillStyle=seaTone;ctx.fillRect(-12288,-7680,26624,20480);
   for(const [width,color] of [[10,'#b1d8dc'],[4,'#d0e8df']]){
     stroke(coast,color,width);

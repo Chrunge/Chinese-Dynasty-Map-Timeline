@@ -46,7 +46,7 @@ $('find').onclick=()=>{
     const b=e.target.closest('button');
     if(!b)return;
     if(b.dataset.year){modal.close();jumpYear(b);return}
-    if(b.dataset.href){location.href=b.dataset.href;return}
+    if(b.dataset.href){navigateBook(b.dataset.href);return}
     const chosen=items[b.dataset.i];
     if(chosen.aliases){
       modal.close();
@@ -67,7 +67,9 @@ $('layers').onclick=()=>{
   if(layers.modernBase)Object.assign(names,{streams:'先秦河道参照',coasts:'先秦岸带参照',wetlands:'先秦湖泽参照'});
   const modernKey=key=>['borders','modernCities'].includes(key)||(key==='modernWater'&&!layers.modernBase);
   const visible=key=>layers[key]&&layerAvailable(key);
-  dialog('图层',Object.entries(names).map(([key,title])=>
+  const choices=Object.entries(names).filter(([key])=>!atlas.timeline||atlas.journeys||
+    !Array.from($('legend').children).some(btn=>btn.dataset.layer===key&&!btn.hidden));
+  dialog('图层',choices.map(([key,title])=>
     '<label><input type="checkbox" value="'+key+'" '+(visible(key)?'checked':'')+'>'+title+'</label>'
   ).join('')+'<p>放大可见更多地名，中原部分地区标到县区。选择史事时会自动显示对应地点。</p>');
   for(const el of $('content').querySelectorAll('input'))el.onchange=()=>{

@@ -1,0 +1,67 @@
+.west header{min-height:53px;gap:9px;padding:0 23px;z-index:4;background:#faf8f1}
+.west .wordmark{font-size:22px;gap:11px;letter-spacing:3px}
+.west .wordmark svg{width:30px;height:34px}
+.west header nav{gap:19px;font-size:14px}
+.west nav button span{display:inline}
+.west nav button,.west #topicsLink{color:var(--ink);font-size:14px;white-space:nowrap}
+.west nav :is(button,a):hover{color:var(--red);text-decoration:none}
+#options{position:absolute;right:15px;top:calc(100% + 6px);border:1px solid var(--rule);border-radius:8px;background:#fffdf6;box-shadow:var(--shadow);padding:6px;width:195px}
+#options>*{display:block;font-size:14px;padding:9px 12px;text-align:left;width:100%}
+#options>*:hover{background:#f2ecdd}
+#options svg,.west #switches,.west .volume a,.west #national span{display:none}
+.west .volume{display:block;border:0;padding:0;margin-top:2px}
+.west #volumePicker{display:block;color:var(--ink);font:13px var(--serif);width:100%;height:24px;border:0;background:transparent;cursor:pointer;text-align:center}
+#readerTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+#readerTools button,#readerTools #directory{font-size:13px;padding:2px 4px;min-height:0;color:#3e695d;background:transparent}
+#readerTools button:first-child{padding-left:0}
+#readerTools #readYear{margin-left:auto;color:#8d3928}
+#readerTools button:hover{text-decoration:underline}
+.west #national{padding:0;border-radius:0}
+.west #tools button{width:39px;height:39px}
+.west #layers{background:#eeebde;border-radius:6px;min-height:33px;padding:0 10px}
+#layerHost{padding:5px 24px 0}
+#layerHost #modes{display:flex;gap:5px;background:#eeeadd;box-shadow:none}
+#layerHost #modes button{flex:1;border-radius:5px;font-size:14px;min-height:35px}
+#layerHost [aria-pressed=true]{background:#356356;color:white}
+#layerHost #legend{position:static;max-width:none;box-shadow:none;gap:8px;padding:12px 0 5px;background:none}
+#layerHost #legend button{min-height:34px;font-size:14px;padding:4px 10px}
+#layerHost #legend [aria-pressed=true]{color:#244e40;background:#e5ede3}
+#layerHost #legend [hidden],#layerHost #legend[hidden]{display:none}
+#polityLegend{position:absolute;bottom:16px;left:16px;max-width:min(416px,calc(100% - 140px));background:#fffdf4ed;padding:8px 12px;border:1px solid #c4b99f77;border-radius:7px;box-shadow:var(--shadow);z-index:8;cursor:default}
+.legendTitle,#countries:not([hidden]),#countries button{display:flex;align-items:center;gap:9px}
+.legendTitle{font-size:12px;color:var(--muted)}
+#legendFold{font:700 15px var(--serif);color:var(--ink)}
+#legendFold:after{content:' ﹀';font:12px system-ui}
+#legendFold[aria-expanded=false]:after{content:' ﹇'}
+#legendMode{font:12px system-ui;color:inherit;background:none;border:0;margin-left:auto;cursor:pointer}
+#restore{color:var(--red)}
+#countries:not([hidden]){margin-top:4px;gap:3px 8px;flex-wrap:wrap;max-height:112px;overflow-y:auto;scrollbar-width:thin}
+#countries button{font:14px/1.45 var(--serif);gap:6px;padding:1px 3px;white-space:nowrap}
+#countries .dot{width:11px;height:11px;border-radius:2px}
+#countries .muted{opacity:.46;text-decoration:line-through}
+#countries .highlight{outline:1px solid var(--red);outline-offset:-1px;border-radius:3px}
+.west #mapNote{left:72px}
+@media(max-width:780px){
+ .west header{padding:0 10px;min-height:45px}
+ .west .wordmark{font-size:17px;gap:6px;letter-spacing:1px}
+ .west .wordmark svg{width:23px;height:27px}
+ .west header nav{gap:6px}
+ .west nav button{width:29px;padding:0}
+ .west nav button span,#legendType{display:none}
+ .west .volume{margin:0}
+ .west #volumePicker{font-size:12px;height:20px}
+ .west nav #more{width:auto}
+ .west nav #more,.west #topicsLink{font-size:12px}
+ .west #layers{padding:0}
+ #polityLegend{bottom:7px;left:7px;max-width:calc(100% - 95px);padding:4px 6px}
+ #countries:not([hidden]){max-height:48px}
+ #countries button{font-size:12px}
+ #readerTools{gap:4px;margin-bottom:0;flex-wrap:nowrap}
+ #readerTools button,#readerTools #directory{font-size:12px;padding:0 2px}
+ #layerHost #legend button:not([hidden]){display:flex}
+}
+#legendType{font-size:12px}
+#labels .domainLabel.indirect:before{clip-path:polygon(50% 0,100% 100%,0 100%);width:9px;height:9px}
+#labels .domainLabel.neighbor:before{background:transparent;border:1.5px solid var(--domain)}
+#labels .domainLabel.contested:before{background:repeating-linear-gradient(135deg,var(--domain) 0 1px,transparent 1px 3px)}
+#labels .domainLabel.map:before,.domainKey{border-style:solid}

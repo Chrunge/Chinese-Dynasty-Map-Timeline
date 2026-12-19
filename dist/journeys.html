@@ -480,7 +480,7 @@ function yearOptions(query){
 }
 function jumpYear(btn){
   const y=Number(btn.dataset.year);
-  if(atlas.volume===btn.dataset.volume)showYear(y,null,null,{home:true});
+  if(atlas.timeline&&!atlas.journeys)goYear(y,btn.dataset.volume);
   else location.href=btn.dataset.volume+'.html#year='+yearParam(y);
 }
 function historicalPlace(site){
@@ -497,8 +497,12 @@ function crossPlaces(query){
 }
 
 const picker=document.getElementById('volumePicker');
-picker.onchange=()=>{location.href=picker.value};
-window.addEventListener('pageshow',()=>{picker.value=picker.querySelector('[selected]').value});
+function navigateBook(href){
+  if(atlas.timeline&&!atlas.journeys&&openVolumeLink(href))return;
+  location.href=href;
+}
+picker.onchange=()=>navigateBook(picker.value);
+window.addEventListener('pageshow',()=>{picker.value=atlas.timeline&&!atlas.journeys?atlas.volume+'.html':picker.querySelector('[selected]').value});
 
 // Web Mercator, 512-pixel tiles at zoom 7. The relief starts at tile (100, 47).
 const WORLD = 65536, WEST = -12288, EAST = 14336, NORTH = -7680, SOUTH = 12800;
@@ -530,6 +534,8 @@ function curve(points,closed=false) {
 
 function camera(western=false,frame){
   let preset='home',expanded=false;
+  // Include Liaodong, Hexi and the southern reach of Wu in the same view.
+  if(western==='three-kingdoms')frame=[110.5,31.1,7200,6300];
   const [west,north]=project([72,55]),[east,south]=project([137,2]);
   const limit=(v,lo,hi,span)=>span>hi-lo?(lo+hi)/2:clamp(v,lo+span/2,hi-span/2);
   let w=1,h=1, min=0, max=1.85, x=0,y=0,z=0;
@@ -581,7 +587,7 @@ function camera(western=false,frame){
 
 // Keep dated territorial sketches separate from the timeline's local activity areas.
 let domainRows=[],domainStamp=0,domainTable=null;
-const domainKinds={line:'局部疆界',map:'分界示意',range:'区域概略',seat:'治所与驻地',office:'军政管辖',contact:'交往'};
+const domainKinds={line:'局部疆界',map:'分界示意',range:'区域概略',seat:'治所与驻地',office:'军政管辖',contact:'交往',contested:'争夺地',neighbor:'周边势力',indirect:'羁縻'};
 function setDomains(table,period){
   const rows=(table?.entries||[]).filter(r=>r.start>=period.year&&r.end<=period.year&&(!r.state||period.active.has(r.state)));
   if(domainTable===table&&rows.length===domainRows.length&&rows.every((r,i)=>r===domainRows[i].record))return;
@@ -590,7 +596,7 @@ function setDomains(table,period){
   for(const row of domainRows)row.el.remove();
   domainRows=rows.map(record=>{
     const {xy,areas,state,kind,name}=record;
-    const color=period.active.get(state)?.color||'#35695b';
+    const color=period.active.get(state)?.color||({contested:'#944629',neighbor:'#77567d',indirect:'#986928'}[kind]||'#35695b');
     const el=document.createElement('button');
     el.className='domainLabel '+kind;el.hidden=true;
     el.textContent=name;el.title=record.note;
@@ -603,27 +609,67 @@ function setDomains(table,period){
     return {record,el,point:project(xy),rings,paths,color};
   });
 }
+// Identical edges have one stroke even if two polygons traverse them in reverse.
+function sharedEdges(rows){
+  const edges=new Map();
+  for(const {rings,record} of rows){
+    if(record.kind!=='map'||hiddenPolities.has(record.state))continue;
+    for(const points of rings)points.forEach((a,i)=>{
+      const b=points[(i+1)%points.length];
+      const key=String(a)<String(b)?a+'|'+b:b+'|'+a;
+      if(!edges.has(key))edges.set(key,{a,b,states:new Set()});
+      edges.get(key).states.add(record.state);
+    });
+  }
+  return edges;
+}
 function paintDomains(ctx,z,land){
   if(!domainRows.length)return;
   ctx.save();
-  ctx.clip(land,'evenodd');
-  ctx.lineJoin='round';
-  for(const {record,paths,color} of domainRows){
-    const sketch=['map','line'].includes(record.kind);
+  ctx.clip(land,'evenodd');ctx.lineJoin=ctx.lineCap='round';
+  for(const {record,paths,rings,color} of domainRows){
+    if(hiddenPolities.has(record.state))continue;
+    const kind=record.kind,primary=kind==='map',line=kind==='line';
+    const weight=accent&&accent!==record.state ? .3 : 1;
     ctx.fillStyle=ctx.strokeStyle=color;
-    ctx.setLineDash(sketch?[9/z,3/z]:[3/z,4/z]);
-    ctx.lineWidth=(sketch?1.85:1.3)/z;
+    ctx.setLineDash(line?[10/z,3/z,2/z,3/z]:[3/z,4/z]);
+    ctx.lineWidth=(line?1.8:1.3)/z;
     for(const path of paths){
-      if(record.kind!=='line'){ctx.globalAlpha=sketch ? .23:.14;ctx.fill(path)}
-      ctx.globalAlpha=sketch ? .96:.78;ctx.stroke(path);
+      if(!line){
+        ctx.globalAlpha=weight*(accent===record.state&&accent ? .52 : primary ? .34 : .14);
+        ctx.fill(path);
+      }
+      if(kind==='contested'){
+        ctx.save();ctx.clip(path);ctx.globalAlpha=.64;ctx.setLineDash([]);
+        const ring=ringsBounds(rings.flat());
+        for(let x=ring.left;x<ring.right+ring.height;x+=8/z){
+          ctx.beginPath();ctx.moveTo(x,ring.top);ctx.lineTo(x-ring.height,ring.top+ring.height);ctx.stroke();
+        }
+        ctx.restore();
+      }
+      if(!primary){ctx.globalAlpha=weight*.88;ctx.stroke(path)}
     }
   }
+  ctx.setLineDash([]);
+  const inside=new Path2D(),outside=new Path2D();
+  for(const {a,b,states} of sharedEdges(domainRows).values()){
+    const path=states.size>1?inside:outside;
+    path.moveTo(...a);path.lineTo(...b);
+  }
+  for(const [path,width,tone] of [[outside,1.25,'#68503a'],[inside,3.5,'#fff5d8'],[inside,1.65,'#593f31']]){
+    ctx.globalAlpha=.91;ctx.lineWidth=width/z;ctx.strokeStyle=tone;ctx.stroke(path);
+  }
   ctx.restore();
+}
+function ringsBounds(points){
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  const top=Math.min(...ys);
+  return {left:Math.min(...xs),right:Math.max(...xs),top,height:Math.max(...ys)-top};
 }
 function layoutDomains({w:width,h:height,left,top,z},fits,occupy){
   for(const {el,point,record} of domainRows){
     el.hidden=true;
-    if(mode==='modern'||!layers.domains||continental)continue;
+    if(mode==='modern'||!layers.domains||continental||hiddenPolities.has(record.state))continue;
     const x=left+point[0]*z,y=top+point[1]*z;
     if(record.kind==='map'&&layers.nations&&!nationLabels.get(record.state)?.hidden)continue;
     const w=record.name.length*13+24,h=24;
@@ -642,13 +688,13 @@ function layoutDomains({w:width,h:height,left,top,z},fits,occupy){
   }
 }
 function domainGuide(){
-  return '<h3>疆域与设治</h3><p>长虚线表示据历史形势图概绘的政权分界，原图只画出一段的地方保留开放边线，短虚线圈出资料提到的主要地区。方形标记指治所或驻地，菱形指军政管理，空心圆只标交往。点标记可查依据。</p>'+
+  return '<h3>疆域与设治</h3><p>实线是据教学形势图概绘的分界，相邻地区共用一条边。点划线只画原图所见的局部疆界，短虚线圈出大致区域，斜纹标出争夺地。方形为治所，菱形为军政管理，三角为羁縻，空心方框为周边势力，空心圆为交往。点标记可查依据。</p>'+
     '<p>底图坐标和轮廓由本项目概绘。图录的年份是本图选取的展示时段，机构存续时间见各条说明。留白处未绘，不能据此推算疆域面积。</p>';
 }
 function domainSummary(){
   if(!atlas.domains)return '';
   const title=domainRows.map(r=>r.record.name).join('、');
-  const note=domainRows.some(r=>['map','line'].includes(r.record.kind))?'长虚线 · 形势图概绘':
+  const note=domainRows.some(r=>['map','line'].includes(r.record.kind))?'实线或点划线 · 形势图概绘':
     domainRows.some(r=>r.paths.length)?'短虚线 · 地区概略':'标记 · 地望参照';
   return '<div class="domainPanel"><button id="domainDetails">疆域与设治 · '+(title?'查依据':'本卷图录')+' →</button>'+
     (title?'<button id="domainOverview">看全图</button><small>'+note+'<br>'+title+'</small>':'<small>查看本卷有资料的年份</small>')+'</div>';
@@ -665,7 +711,7 @@ function openDomains(selected){
   dialog(westYear(year)+' · 疆域与设治',domainGuide()+
     rows.map(r=>{
       const current=visible.includes(r);
-      return '<section class="domainNote"><small>'+(current?'本年 · ':'')+domainKinds[r.kind]+'　'+domainDate(r)+'</small>'+
+      return '<section class="domainNote"><small>'+(current?'本年 · ':'')+domainKinds[r.kind]+'　'+domainDate(r)+(r.basis?' · '+r.basis:'')+'</small>'+
         '<h3>'+r.name+'</h3><p>'+r.note+'</p><div class="references">'+r.sources.map(id=>{
           const [title,url]=table.references[id];
           return '<a target="_blank" rel="noopener" href="'+url+'">'+title+' ↗</a>';
@@ -763,7 +809,7 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
     return;
   }
   ctx.beginPath();ctx.rect(-12288,-7680,26624,20480);ctx.clip();
-  ctx.fillStyle='#f5eed8';ctx.fillRect(-12288,-7680,26624,20480);
+  ctx.fillStyle='#f2eddf';ctx.fillRect(-12288,-7680,26624,20480);
   if(layers.relief){
     const wanted=new Set();
     if(z<.14||outside)wanted.add(z<.32?'national-map':'overview');
@@ -779,6 +825,10 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
       if(!img.naturalWidth||!img.complete)continue;
       ctx.drawImage(img,x,y,a,b);
     }
+  }
+  if(atlas.timeline&&!atlas.journeys){
+    ctx.fillStyle='rgba(246,239,225,.42)';
+    ctx.fillRect(-12288,-7680,26624,20480);
   }
   function stroke(path,color,pixels){
     ctx.strokeStyle=color;ctx.lineWidth=pixels/z;ctx.stroke(path);
@@ -797,8 +847,8 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
   ctx.save();
   ctx.clip(paleoshore?oldSea:sea,'evenodd');
   const seaTone=ctx.createLinearGradient(1700,0,7000,5000);
-  seaTone.addColorStop(0,'#a4cdd6');
-  seaTone.addColorStop(1,'#7faebe');
+  seaTone.addColorStop(0,'#b4cfd7');
+  seaTone.addColorStop(1,'#8db3c3');
   ctx.fillStyle=seaTone;ctx.fillRect(-12288,-7680,26624,20480);
   for(const [width,color] of [[10,'#b1d8dc'],[4,'#d0e8df']]){
     stroke(coast,color,width);
@@ -870,7 +920,8 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
 
 const $=id=>document.getElementById(id);
 const places=new Map(atlas.places.map(p=>[p.id,p]));
-const view=camera(atlas.volume,atlas.home), map=$('map');
+let view=camera(atlas.volume,atlas.home);
+const map=$('map');
 let chapter=atlas.events[atlas.timeline?0:1], place=null;
 let scene=null,route=null;
 const layers={domains:true,coasts:true,wetlands:true,modernWater:true,areas:true,relief:true,streams:true,nations:true,cities:true,sites:true,land:true,borders:true,modernCities:true};
@@ -922,19 +973,26 @@ $('national').onclick=()=>{
   targetCity=null;redraw();
 };
 for(const btn of $('modes').children)btn.onclick=()=>setMode(btn.dataset.mode);
+const hiddenPolities=new Set();
+let accent=null;
 const areaPaths=new Map();
-for(const [id,points] of Object.entries(atlas.zones)){
-  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-  const extra=landscape.outliers.filter(([country])=>country===id).map(([,pts])=>curve(pts,true));
-  path.setAttribute('d',[points.length?curve(points,true):'',...extra].join(' '));
-  path.setAttribute('fill',places.get(id).color);
-  path.setAttribute('filter','url(#haze)');
-  $('areas').append(path);
-  areaPaths.set(id,path);
+function mountAreas(){
+  for(const path of areaPaths.values())path.remove();
+  areaPaths.clear();
+  for(const [id,points] of Object.entries(atlas.zones)){
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const extra=landscape.outliers.filter(([country])=>country===id).map(([,pts])=>curve(pts,true));
+    path.setAttribute('d',[points.length?curve(points,true):'',...extra].join(' '));
+    path.setAttribute('fill',places.get(id).color);
+    path.setAttribute('filter','url(#haze)');
+    $('areas').append(path);
+    areaPaths.set(id,path);
+  }
+  $('streams').innerHTML='<path d="'+geo.uplands+'" fill="none" stroke="#287f87" stroke-linejoin="round" style="stroke-width:calc(var(--weight) * 1.95px)"/>'+atlas.rivers.map(([,points,width])=>
+    '<path d="'+curve(points)+'" fill="none" stroke="#167986" opacity=".91" stroke-linecap="round" style="stroke-width:calc(var(--weight) * '+width+'px)"/>'
+  ).join('');
 }
-$('streams').innerHTML='<path d="'+geo.uplands+'" fill="none" stroke="#287f87" stroke-linejoin="round" style="stroke-width:calc(var(--weight) * 1.95px)"/>'+atlas.rivers.map(([,points,width])=>
-  '<path d="'+curve(points)+'" fill="none" stroke="#167986" opacity=".91" stroke-linecap="round" style="stroke-width:calc(var(--weight) * '+width+'px)"/>'
-).join('');
+mountAreas();
 for(const [key] of terrainTiles){
   const img=$(key);
   img.onerror=()=>$('warning').hidden=false;
@@ -959,12 +1017,15 @@ function addLabel(type,xy,text,record,angle=0){
   $('labels').append(el);
   labels.push({el,type,record,text,angle,xy:project(xy)});
 }
-for(const e of atlas.events)addLabel('site',e.xy,e.place,e);
-for(const p of places.values())addLabel('nation',p.label,p.name,p);
-for(const p of places.values())addLabel('city',p.xy,p.city,p);
-for(const [name,x,y,angle] of atlas.geo.water)addLabel('river',[x,y],name,null,angle);
-for(const [name,x,y,angle] of atlas.geo.mountains)addLabel('land',[x,y],name,null,angle);
-for(const [name,x,y] of atlas.geo.minor)addLabel('tiny',[x,y],name);
+function mountLabels(){
+  for(const e of atlas.events)addLabel('site',e.xy,e.place,e);
+  for(const p of places.values())addLabel('nation',p.label,p.name,p);
+  for(const p of places.values())addLabel('city',p.xy,p.city,p);
+  for(const [name,x,y,angle] of atlas.geo.water)addLabel('river',[x,y],name,null,angle);
+  for(const [name,x,y,angle] of atlas.geo.mountains)addLabel('land',[x,y],name,null,angle);
+  for(const [name,x,y] of atlas.geo.minor)addLabel('tiny',[x,y],name);
+
+}
 
 for(const [name,x,y] of landscape.wetlands)addLabel('wetland',[x,y],name);
 for(const [name,x,y,angle] of landscape.modernNames)addLabel('modernRiver',[x,y],name,null,angle);
@@ -981,12 +1042,38 @@ for(const city of cities){
   $('labels').append(el);
   labels.push({el,type:'today',record:city,text:city.name,xy:project(city.xy)});
 }
+const commonCount=labels.length;
+mountLabels();
+function mountMap(book){
+  const prior=view.frame;
+  for(const {el} of labels.splice(commonCount))el.remove();
+  nationLabels.clear();places.clear();
+  hiddenPolities.clear();accent=null;solo=null;
+  atlas=book;
+  for(const p of atlas.places)places.set(p.id,p);
+  chapter=place=targetCity=null;
+  waterDefaults(atlas.volume);
+  layers.fiefs=false;
+  $('fiefKey').hidden=true;
+  mountAreas();
+  mountLabels();
+  $('areas').append($('landFocus'));
+  view=camera(atlas.volume,atlas.home);
+  view.resize(prior.w,prior.h);
+  if(prior.preset==='national')view.nationwide();
+  else if(!prior.preset)view.set(prior.x,prior.y,prior.z);
+}
 function layoutLabels({w,h,left,top,z}){
   const narrow=w<580, compact=matchMedia('(max-width:780px)').matches;
   // Reserve the tools and occupied text rectangles in screen pixels.
   const used=[[0,0,narrow?43:62,narrow?68:88],compact?[w-127,0,w,55]:[w-69,0,w,158],
     [0,h-(narrow?66:96),Math.min(w-90,550),h],[w-125,h-48,w,h]];
-  if(!compact)used.push([68,0,480,72]);
+  if(atlas.timeline&&!atlas.journeys){
+    const legend=$('polityLegend'),card=$('mapNote');
+    used[2]=[0,h-legend.offsetHeight-22,legend.offsetWidth+24,h];
+    used[1]=[w-70,0,w,202];
+    if(!card.hidden&&!compact)used.push([70,8,86+card.offsetWidth,24+card.offsetHeight]);
+  }else if(!compact)used.push([68,0,480,72]);
   function fits(x,y,a,b){
     return x>=2&&y>=2&&x+a<=w-2&&y+b<=h-2&&
       !used.some(([l,t,r,d])=>x<r&&x+a>l&&y<d&&y+b>t);
@@ -1016,7 +1103,7 @@ function layoutLabels({w,h,left,top,z}){
       domainsPlaced=true;
     }
     const {el,type,record:p,text,angle,xy}=l;
-    if(atlas.timeline&&(l.inactive||(type==='site'&&p!==chapter))){el.hidden=true;continue}
+    if(atlas.timeline&&(l.inactive||((type==='nation'||type==='city')&&hiddenPolities.has(p.id))||(type==='site'&&p!==chapter))){el.hidden=true;continue}
     const active=!!chapter&&p===chapter, chosen=!!place&&p===place;
     let x=left+xy[0]*z, y=top+xy[1]*z;
     if(type==='landmark'){
@@ -1112,6 +1199,7 @@ function layoutLabels({w,h,left,top,z}){
       const b=nation?size+1:Math.abs(Math.sin(rad))*text.length*19+18;
       if(nation&&!fits(x-a/2,y-b/2,a,b)){
         const shifts=[[0,6],[0,-6],[-7,0],[7,0],[7,7],[-7,7],[7,-7],[-7,-7]];
+        if(atlas.timeline)shifts.push([0,-14],[0,14],[14,0],[-14,0]);
         const shift=shifts.find(([dx,dy])=>fits(x+dx-a/2,y+dy-b/2,a,b));
         if(shift){x+=shift[0];y+=shift[1];el.style.left=x+'px';el.style.top=y+'px'}
       }
@@ -1135,7 +1223,7 @@ function draw(){
   $('scale').style.width=bar.width+'px';
   $('minus').disabled=f.z<=f.min;
   $('plus').disabled=f.z>=f.max;
-  if(atlas.west)$('fiefKey').style.bottom=($('legend').offsetHeight+23)+'px';
+  if(atlas.west)$('fiefKey').style.bottom=($('polityLegend').offsetHeight+23)+'px';
   layoutLabels(f);
 }
 let frame=0;
@@ -1158,7 +1246,8 @@ for(const button of $('legend').children){
 function refresh(){
   if(atlas.journeys&&!route)return;
   if(atlas.west)colorFiefs();
-  for(const [id,path] of areaPaths)path.style.opacity=place?.id===id ? .62 : .36;
+  if(atlas.timeline&&!atlas.journeys)refreshPolities();
+  else for(const [id,path] of areaPaths)path.style.opacity=place?.id===id ? .62 : .36;
   for(const btn of $('modes').children)btn.setAttribute('aria-pressed',btn.dataset.mode===mode);
   if(atlas.west)$('westPins').style.display=mode!=='modern'&&layers.sites?'':'none';
   for(const key of ['areas','streams'])$(key).style.display=layers[key]&&mode!=='modern'?'':'none';
@@ -1216,7 +1305,7 @@ function pointer(e){
   return {x:e.clientX-box.left,y:e.clientY-box.top};
 }
 map.onpointerdown=e=>{
-  if(e.button!==0||e.target.closest('#tools,#switches,#legend')||pointers.size>=2)return;
+  if(e.button!==0||e.target.closest('#tools,#switches,#legend,#mapNote,#polityLegend')||pointers.size>=2)return;
   if(!pointers.size){dragged=false;start=pointer(e)}
   pointers.set(e.pointerId,pointer(e));
   e.target.setPointerCapture(e.pointerId);
@@ -1236,7 +1325,7 @@ map.onpointerup=map.onpointercancel=map.onlostpointercapture=e=>{
   if(!pointers.size)map.classList.remove('panning');
 };
 map.addEventListener('click',e=>{
-  if(dragged&&e.detail&&!e.target.closest('#tools,#switches,#legend'))e.stopPropagation();
+  if(dragged&&e.detail&&!e.target.closest('#tools,#switches,#legend,#mapNote,#polityLegend'))e.stopPropagation();
 },true);
 
 function applyPeriod(period,originById,records=atlas){
@@ -1259,7 +1348,8 @@ function applyPeriod(period,originById,records=atlas){
     const p=places.get(label.record.id),nation=label.type==='nation';
     label.inactive=!period.active.has(p.id);
     label.record=p;
-    label.xy=project(nation?p.label:p.xy);
+    const mapped=nation&&domainRows.find(row=>row.record.state===p.id&&row.record.kind==='map'&&row.record.label);
+    label.xy=project(nation?(mapped?.record.label||p.label):p.xy);
     label.text=nation?p.name:p.city;
     const el=label.el;
     el.onclick=()=>select(p);
@@ -1480,7 +1570,7 @@ $('find').onclick=()=>{
     const b=e.target.closest('button');
     if(!b)return;
     if(b.dataset.year){modal.close();jumpYear(b);return}
-    if(b.dataset.href){location.href=b.dataset.href;return}
+    if(b.dataset.href){navigateBook(b.dataset.href);return}
     const chosen=items[b.dataset.i];
     if(chosen.aliases){
       modal.close();
@@ -1501,7 +1591,9 @@ $('layers').onclick=()=>{
   if(layers.modernBase)Object.assign(names,{streams:'先秦河道参照',coasts:'先秦岸带参照',wetlands:'先秦湖泽参照'});
   const modernKey=key=>['borders','modernCities'].includes(key)||(key==='modernWater'&&!layers.modernBase);
   const visible=key=>layers[key]&&layerAvailable(key);
-  dialog('图层',Object.entries(names).map(([key,title])=>
+  const choices=Object.entries(names).filter(([key])=>!atlas.timeline||atlas.journeys||
+    !Array.from($('legend').children).some(btn=>btn.dataset.layer===key&&!btn.hidden));
+  dialog('图层',choices.map(([key,title])=>
     '<label><input type="checkbox" value="'+key+'" '+(visible(key)?'checked':'')+'>'+title+'</label>'
   ).join('')+'<p>放大可见更多地名，中原部分地区标到县区。选择史事时会自动显示对应地点。</p>');
   for(const el of $('content').querySelectorAll('input'))el.onchange=()=>{

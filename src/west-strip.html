@@ -1,16 +1,25 @@
 <section id="steps" aria-label="西周年代">
+ <div class="timeline">
   <div class="transport">
     <button id="previous" aria-label="上一件史事" title="上一件史事">‹</button>
     <button id="play" aria-label="播放史事" title="播放史事"><svg viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z"/></svg></button>
     <button id="next" aria-label="下一件史事" title="下一件史事">›</button>
-    <output id="yearReadout" for="year"></output>
+    <select id="playMode" aria-label="播放方式"><option value="events">重大事件</option><option value="years">逐年播放</option></select>
   </div>
-  <div class="scrub">
+  <div id="axis" tabindex="0" role="group" aria-label="历代时间轴，滚轮缩放，拖动平移，左右键逐年移动">
+   <div id="axisBands"></div><div id="ruler"></div><div id="needle"></div>
+  </div>
+  <div class="axisTools">
+    <form id="goDate"><input id="yearReadout" aria-label="输入年份，如前221或公元238，回车前往" title="输入年份，按回车前往" spellcheck="false"><button aria-label="前往年份">↵</button></form>
+    <div><button id="resetAxis" title="恢复全部朝代">全览</button><button id="fold" aria-expanded="false" aria-controls="subaxis">分期 ▴</button></div>
+  </div>
+ </div>
+ <div class="scrub" id="subaxis" hidden>
     <div id="reigns" aria-label="周王纪年"></div>
     <div id="track">
       <div id="ticks" aria-hidden="true"></div>
       <input id="year" aria-label="选择年份" type="range" min="0" max="276" step="1" value="0">
     </div>
     <div id="scaleYears"></div>
-  </div>
+ </div>
 </section>

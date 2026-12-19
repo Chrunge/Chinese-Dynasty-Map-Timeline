@@ -50,7 +50,7 @@ try{
  await click('#cards [data-route="B01"]');
  await ready('B01');assert.match(await loc('#date span').innerText(),/西周/);
  await click('#track [data-step="2"]');
- await click('.yearLink');await click('.feature[href*="route=B01"]');
+ await click('.yearLink');await click('#readYear');await click('.feature[href*="route=B01"]');
  await ready('B01',2);
  assert.match(page.url(),/B01&step=3/);
  await click('#topics [data-group="山河变迁"]');
@@ -67,7 +67,7 @@ try{
  await click('#playRoute');await page.waitForTimeout(6200);
  assert.equal(await loc('#progress').innerText(),'02 / 05');
  await click('#playRoute');
- await click('.yearLink');await loc('.feature[href*="route=guiling"]').waitFor();
+ await click('.yearLink');await click('#readYear');await loc('.feature[href*="route=guiling"]').waitFor();
  await click('.feature[href*="route=guiling"]');await loc('#topics').waitFor();
  await ready('guiling',1);assert.match(page.url(),/guiling&step=2/);
  for(const [width,height] of [[1440,900],[1280,720],[1024,768]]){

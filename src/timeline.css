@@ -1,0 +1,77 @@
+@media(min-width:781px){.west main{grid-template-areas:'map side' 'strip strip';grid-template-columns:minmax(0,1fr) clamp(318px,25vw,382px)}}
+.west #steps{display:block;padding:12px 20px 8px;background:var(--paper);min-width:0;box-shadow:0 -2px 9px #5449250c;z-index:2}
+.timeline{display:grid;grid-template-columns:116px minmax(0,1fr) 126px;align-items:center;gap:20px}
+#axis{--lanes:0px;position:relative;height:calc(76px + var(--lanes));cursor:ew-resize;touch-action:none;user-select:none;overflow:hidden}
+#axisBands{position:absolute;inset:5px 0 auto;height:44px}
+#axisBands button{position:absolute;overflow:hidden;white-space:nowrap;font:600 13px var(--serif);color:#fffef9;background:var(--dye);border:1px solid var(--paper);border-radius:4px;cursor:pointer}
+#axisBands button:hover,#axisBands button:focus-visible{filter:brightness(1.19);z-index:2}
+#axisBands [aria-current]{box-shadow:inset 0 0 0 2px #ffd99b}
+.concurrent{position:absolute;top:100%;width:100%;max-height:84px;overflow:auto;scrollbar-width:thin}
+#axisBands .concurrent button{font:12px system-ui;opacity:.9}
+#needle{position:absolute;pointer-events:none;width:2px;top:1px;bottom:19px;transform:translateX(-1px);background:#bd321c;box-shadow:0 0 0 1px #fff7db}
+#needle:before{content:'';position:absolute;left:-5px;border:6px solid transparent;border-top:8px solid #bd321c}
+#ruler{position:absolute;bottom:0;width:100%;height:23px;border-top:1px solid #968971}
+#ruler span{position:absolute;font:12px/21px Georgia,var(--serif);color:#605d51;transform:translateX(-50%);white-space:nowrap;top:3px}
+#ruler span:before{content:'';position:absolute;height:5px;left:50%;top:-4px;border-left:1px solid #968971}
+#playMode{grid-column:1/-1;color:var(--ink);font:13px system-ui;background:transparent;border:0;cursor:pointer}
+.axisTools{text-align:center}
+#goDate,.axisTools>div{display:flex;justify-content:center;align-items:center}
+#goDate{border:1px solid var(--rule);border-radius:5px;background:#fffdf7;padding:4px 5px;margin-bottom:3px}
+#yearReadout{font:600 15px var(--serif);background:transparent;border:0;width:100%;min-width:0;text-align:center}
+.axisTools button{font-size:13px;padding:3px 5px}
+.axisTools>div{gap:6px}
+#subaxis{padding:8px 22px 0;border-top:1px solid var(--rule);margin-top:5px}
+.west #reader{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:0;--gutter:21px}
+.west #date{padding:12px var(--gutter);flex-shrink:0;background:#f1eddf}
+.west #date strong{font:700 19px var(--serif);white-space:nowrap;color:var(--red)}
+.west #date>div{flex-wrap:nowrap;min-width:0}
+.west #date span{font-size:12px;-webkit-line-clamp:1}
+#overviewText{padding:16px var(--gutter) 8px}
+.volumeHeading,.sectionTitle{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.volumeHeading strong{font:700 27px var(--serif);letter-spacing:.06em}
+#eraDates,#eventCount,#capitals{font-size:12px;color:var(--muted)}
+#capitals{margin-top:6px;color:#80603f}
+#eraNote{font:14px/1.8 var(--serif);margin:8px 0;color:#3c4b3f}
+.sectionTitle{font:600 17px var(--serif);padding:10px var(--gutter);border-block:1px solid var(--rule)}
+#eventList{overflow-anchor:none;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cfcbbd transparent;overscroll-behavior:contain;flex:1}
+.entry{position:relative;margin:0 var(--gutter);border-bottom:1px solid #dedbd0}
+.entry>button{width:100%;display:grid;grid-template-columns:65px 1fr;text-align:left;gap:6px;align-items:baseline;padding:13px 0;font-size:14px}
+.entry time{color:#7b735f;font:13px Georgia,var(--serif)}
+.entry strong{font-weight:500}
+.entry:has([aria-current]){margin:0;background:#f4eadd;padding:0 var(--gutter);box-shadow:inset 3px 0 var(--red)}
+.entry [aria-current],.entry [aria-current] time{color:var(--red);font-weight:700}
+.entry [aria-current] strong{font:700 17px var(--serif)}
+.entry.near{border-top:2px solid #ab583f}
+.abstract{margin-top:-7px;padding-bottom:10px;color:#534435}
+.abstract p{font:14px/1.7 var(--serif);margin:4px 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.abstract button,#mapNote button{font-size:13px;color:var(--red);padding:2px 0;margin-right:17px}
+#detailPane{position:absolute;inset:0;overflow-y:auto;background:var(--paper);padding:0 var(--gutter) 20px;z-index:4;scrollbar-width:thin}
+#closeDetail{position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--rule);text-align:left;width:100%;color:var(--red);padding:11px 0}
+#mapNote{position:absolute;top:16px;left:78px;z-index:7;padding:10px 27px 7px 14px;max-width:242px;background:#fffdf4f2;border-radius:6px;box-shadow:var(--shadow);border-left:3px solid var(--red);cursor:default}
+#mapNote b{font:700 16px var(--serif)}
+#mapNote small{display:block;color:var(--muted);font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#mapNote #dismiss{position:absolute;right:7px;top:1px;color:var(--muted);font-size:18px;margin:0}
+@media(max-height:740px){#eraNote{line-height:1.55}#overviewText{padding-top:9px}.entry>button{padding:10px 0}}
+@media(max-width:780px){
+ .west #steps{padding:4px}
+ .timeline{grid-template-columns:76px minmax(0,1fr) 85px;gap:5px}
+ .west .transport{grid-template-columns:20px 34px 20px}
+ .transport button,.west #play{width:29px;height:29px}
+ #playMode,.axisTools button{font-size:11px}
+ .axisTools button{padding:2px}
+ #goDate button{display:none}
+ #mapNote{display:none}
+ #overviewText{padding:5px 12px}.volumeHeading strong{font-size:18px}
+ main:not(.expanded) :is(#eraNote,.sectionTitle,#capitals){display:none}
+ .west #reader{--gutter:13px}.west #date{padding:5px var(--gutter)}
+ .entry>button{padding:8px 0}
+ #axisBands button{font-size:11px}
+}
+#axis.compactAxis #axisBands>button{font-size:11px}
+#axis #axisBands button.tight{font-size:10px;letter-spacing:-1px;border-inline-width:0;line-height:18px}
+#axisBands button{padding-inline:0}
+#needle{background:linear-gradient(#ad321c 22%,transparent 22% 64%,#ad321c 64%);box-shadow:none;filter:drop-shadow(0 0 1px #fff)}
+.timeline{position:relative}
+#hoverYear{position:absolute;transform:translateX(-50%);bottom:calc(100% + 6px);background:#2d493fe8;color:#fffdf1;font-size:13px;border-radius:4px;white-space:nowrap;padding:4px 10px;pointer-events:none}
+#axisBands .concurrent{scrollbar-color:#99947f transparent;overscroll-behavior:contain}
+#axisBands .concurrent button{background:color-mix(in srgb,var(--dye) 88%,#242518);opacity:1}

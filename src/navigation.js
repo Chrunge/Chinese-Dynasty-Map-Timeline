@@ -12,7 +12,7 @@ function yearOptions(query){
 }
 function jumpYear(btn){
   const y=Number(btn.dataset.year);
-  if(atlas.volume===btn.dataset.volume)showYear(y,null,null,{home:true});
+  if(atlas.timeline&&!atlas.journeys)goYear(y,btn.dataset.volume);
   else location.href=btn.dataset.volume+'.html#year='+yearParam(y);
 }
 function historicalPlace(site){
@@ -29,5 +29,9 @@ function crossPlaces(query){
 }
 
 const picker=document.getElementById('volumePicker');
-picker.onchange=()=>{location.href=picker.value};
-window.addEventListener('pageshow',()=>{picker.value=picker.querySelector('[selected]').value});
+function navigateBook(href){
+  if(atlas.timeline&&!atlas.journeys&&openVolumeLink(href))return;
+  location.href=href;
+}
+picker.onchange=()=>navigateBook(picker.value);
+window.addEventListener('pageshow',()=>{picker.value=atlas.timeline&&!atlas.journeys?atlas.volume+'.html':picker.querySelector('[selected]').value});

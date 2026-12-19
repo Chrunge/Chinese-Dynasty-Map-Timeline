@@ -37,7 +37,7 @@ function transfers(){
     entries.sort(([a],[b])=>b-a).map(([year,title,land,seat])=>'<button data-date="'+year+'" data-land="'+land+'" data-seat="'+(seat||'')+'"><b>'+title+'</b><small>'+westYear(year)+'</small></button>').join('');
 }
 $('directory').insertAdjacentHTML('beforebegin','<button id="territory">'+(atlas.west?'分封关系':'版图变迁')+'</button>');
-if(atlas.west){
+{
   $('map').insertAdjacentHTML('beforeend','<div id="fiefKey" hidden>'+Object.entries(relations).map(([name,color])=>'<span><i class="dot" style="--tone:'+color+'"></i>'+name+'</span>').join('')+'</div>');
 }
 $('territory').onclick=()=>{
@@ -49,7 +49,7 @@ $('territory').onclick=()=>{
   if(atlas.west)$('groupColors').onchange=e=>{
     layers.fiefs=e.target.checked;
     if(layers.fiefs){layers.areas=layers.nations=true;if(mode==='modern')mode='compare'}
-    refresh();renderWest();
+    refresh();if(!$('detailPane').hidden)renderWest();
   };
   $('content').querySelector('.ledger').onclick=e=>{
     const btn=e.target.closest('button');

@@ -12,6 +12,7 @@ const loc=s=>p.locator(s);
 const click=s=>loc(s).click();
 async function open(volume,year){
   await p.goto(pathToFileURL(process.cwd()+'/dist/'+volume+'.html').href+'#year='+year);
+  if(await loc('#detailPane').isHidden())await click('#readYear');
   await loc('h1').waitFor();
   await p.waitForTimeout(240);
 }
@@ -22,15 +23,14 @@ try{
  await p.waitForTimeout(380);
  await p.screenshot({path:'.validation/dom238.png'});
  assert.equal(await p.evaluate(()=>domainRows.filter(r=>r.record.kind==='map').length),3);
- await click(button);await loc('.domainLabel:visible').first().waitFor({state:'hidden'});
+ await click('#layers');await click(button);await loc('.domainLabel:visible').first().waitFor({state:'hidden'});
  assert.equal(await loc('.domainLabel:visible').count(),0);
- await click('#layers');
- assert(!await loc('input[value=domains]').isChecked());
- await click('input[value=domains]');await click('#close');
+ assert.equal(await loc(button).getAttribute('aria-pressed'),'false');
+ await click(button);
  await click('[data-mode=modern]');assert(!await loc(button).isVisible());
- await click('[data-mode=ancient]');
+ await click('[data-mode=ancient]');await click('#close');
  await click('#domainDetails');await loc('.domainNote a').first().waitFor();
- await click('#close');
+ await click('#close');await click('#closeDetail');
  await click('#territory');await click('#content .domainMore');await click('.domainNote:first-of-type button');
  await open('three-kingdoms','CE239');
  assert.equal(await p.evaluate(()=>domainRows.some(r=>r.record.kind==='map')),false);
@@ -41,7 +41,7 @@ try{
   await click('#domainOverview');
   await p.waitForTimeout(330);
   await p.screenshot({path:'.validation/dom'+year+'.png'});
-  assert(await loc(button).isVisible());
+  await click('#layers');assert(await loc(button).isVisible());await click('#close');
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   if(year==='295')assert.equal(await p.evaluate(()=>domainRows.filter(r=>r.record.kind==='map').length),9);
   if(year==='CE1820'){

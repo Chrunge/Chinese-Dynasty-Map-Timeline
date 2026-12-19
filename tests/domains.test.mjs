@@ -6,7 +6,7 @@ import {attachDomains} from '../tools/domains.mjs';
 import {json} from '../tools/volume.mjs';
 import time from '../src/west-period.js';
 
-const volume=k=>runInNewContext(readFileSync('dist/'+k+'.data.js','utf8')+'\natlas');
+const volume=k=>runInNewContext(readFileSync('dist/'+k+'.territory.js','utf8')+readFileSync('dist/'+k+'.data.js','utf8')+'\natlas');
 function entries(book,date){
   const y=date<0?-date:1-date;
   return volume(book).domains.entries.filter(r=>r.start>=y&&r.end<=y);

@@ -16,11 +16,12 @@ try{
  page.on('pageerror',error=>errors.push(error.message));
  for(const [volume,count] of [['spring',56],['war',53]]){
   await page.goto(url.replace('west.html',volume+'.html'));
-  await loc('#reigns .current').waitFor();
+  await loc('#reigns .current').waitFor({state:'attached'});
   assert.equal(await page.evaluate(()=>atlas.events.length),count);
   await click('#territory');await click('#modal .ledger button:first-of-type');
+  if(await loc('#detailPane').isVisible())await click('#closeDetail');
   await click('#directory');await click(volume==='spring'?'#modal [data-key="e25"]':'#modal [data-key="e79"]');
-  await page.reload();
+  await page.reload();await click('#readYear');await click('#layers');
   assert.match(await loc('h1').innerText(),volume==='spring'?/城濮/:/巴蜀/);
   await shot(volume+'-overview');
   const areas=loc('#legend [data-layer="areas"]');
@@ -28,11 +29,9 @@ try{
   await areas.click();
   assert.equal(await areas.getAttribute('aria-pressed'),'false');
   assert(!await loc('#areas').isVisible());
-  await click('#layers');
-  assert(!await loc('input[value="areas"]').isChecked());
-  await click('input[value="areas"]');await click('#close');
+  await areas.click();
   assert.equal(await areas.getAttribute('aria-pressed'),'true');
-  await areas.press('Space');await areas.press('Enter');
+  await areas.press('Space');await areas.press('Enter');await click('#close');
   assert(await loc('#areas').isVisible());
   if(volume==='spring')assert.equal(await loc('a[href="chengpu.html"]').count(),1);
   if(volume==='war'){
@@ -42,10 +41,11 @@ try{
     assert.match(await loc('h1').innerText(),/蜀/);
     assert.match(page.url(),/year=317/);
     await page.goto(url.replace('west.html','war.html#year=316&event=e79'));
+    if(await loc('#detailPane').isHidden())await click('#readYear');
     await loc('#story [data-land="蜀地"]').waitFor();
   }
   await click('#pair');await loc('.today.primary:visible').waitFor();
-  await click('[data-mode="ancient"]');
+  await click('#layers');await click('[data-mode="ancient"]');await click('#close');
   await click('#find');await loc('#search').fill(volume==='spring'?'前529年':'前228年');await click('#results button:first-child');
   await click(volume==='spring'?'#story [data-place="chen"]':'#story [data-place="zhao"]');
   assert.match(await loc('h1').innerText(),volume==='spring'?/宛丘/:/代/);
@@ -55,7 +55,7 @@ try{
    const issues=await page.evaluate(async ()=>{
     const bad=[];
     for(const e of atlas.events){
-     select(e);
+     select(e);openDetail();focusItem();
      await new Promise(r=>requestAnimationFrame(r));
      const pin=document.querySelector('.site.here:not([hidden])');
      if(!pin||pin.lastElementChild.hidden||document.documentElement.scrollWidth>innerWidth||$('story').innerText.includes('undefined'))bad.push(e.key);
@@ -67,7 +67,7 @@ try{
   await page.setViewportSize({width:1440,height:900});
   if(volume==='war')await shot('qin-united');
  }
- await click('.volume a[href="west.html"]');
+ await loc('#volumePicker').selectOption('west.html');await loc('#eraName').getByText('西周').waitFor();
  await click('#territory');await click('#groupColors');await click('#close');
  await loc('#fiefKey:visible').waitFor();
  await page.evaluate(()=>showYear(806));await shot('fiefs');

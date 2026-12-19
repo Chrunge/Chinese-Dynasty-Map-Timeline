@@ -33,9 +33,9 @@ try{
  await click(toggle);await settle();
  assert.equal(await loc('#links g').count(),before);
  await open('qin-han.html#year=CE208&event=liu-qh-067-ce208');
- await click('a.crossRef[href^="three-kingdoms"]');
- await page.waitForURL(/three-kingdoms.*tk-event-06-chibi/);
- await click('.feature[href*="route=TK01"]');await ready('TK01');
+ await click('#readYear');await click('a.crossRef[href^="three-kingdoms"]');
+ await page.waitForURL(/tk-event-06-chibi.*volume=three-kingdoms/);
+ await click('#readYear');await click('.feature[href*="route=TK01"]');await ready('TK01');
  assert.match(page.url(),/step=2/);
  await open('west.html#library');
  await loc('#libTabs button').first().waitFor();

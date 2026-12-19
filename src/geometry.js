@@ -28,6 +28,8 @@ function curve(points,closed=false) {
 
 function camera(western=false,frame){
   let preset='home',expanded=false;
+  // Include Liaodong, Hexi and the southern reach of Wu in the same view.
+  if(western==='three-kingdoms')frame=[110.5,31.1,7200,6300];
   const [west,north]=project([72,55]),[east,south]=project([137,2]);
   const limit=(v,lo,hi,span)=>span>hi-lo?(lo+hi)/2:clamp(v,lo+span/2,hi-span/2);
   let w=1,h=1, min=0, max=1.85, x=0,y=0,z=0;

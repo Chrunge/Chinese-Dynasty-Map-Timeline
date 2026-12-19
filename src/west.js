@@ -2,9 +2,7 @@ const main=document.querySelector('main');
 const dot=p=>'<i class="dot" style="--tone:'+(layers.fiefs?relations[fiefAt(p.id)[0]]:p.color)+'"></i>';
 const link=(url,label)=>'<a href="'+url+'" target="_blank" rel="noopener">'+label+' ↗</a>';
 const indexOfYear=y=>atlas.start-y;
-const span=atlas.start-atlas.last;
-const sections=atlas.phases||atlas.royals;
-const directoryLabel=atlas.west?'王世':'时期';
+let span,sections,directoryLabel,originById,marks;
 const polityName=(id,year=period.year)=>atlas.variants.find(v=>v.state===id&&v.start>=year&&v.end<=year)?.name||originById.get(id)?.name||id;
 function viableYear(id,year){
   const s=atlas.states.find(p=>p.id===id);
@@ -15,18 +13,59 @@ function viableYear(id,year){
 }
 const percent=y=>100*indexOfYear(y)/span+'%';
 let period,clock=null;
-const originById=new Map(atlas.places.map(p=>[p.id,p]));
-const marks=atlas.sites.map(site=>{
-  addLabel('landmark',site.slice(1,3),site[0]);
-  const label=labels.at(-1);
-  if(site[5]){
-    label.major=site[6];
-    label.siteId=site[5];
-    label.el.onclick=()=>showYear(period.year,chapter?.key,label.siteId,{focus:true});
+function mountBook(){
+  span=atlas.start-atlas.last;
+  sections=atlas.phases||atlas.royals;
+  directoryLabel=atlas.west?'王世':'时期';
+  $('directory').textContent=directoryLabel+'与史事 ▾';
+  $('territory').textContent=atlas.west?'分封关系':'版图变迁';
+  $('modes').firstElementChild.textContent=atlas.title+(atlas.dataset?'形势':'列国');
+  $('legend').firstElementChild.lastChild.textContent=atlas.west?'封国与王畿':'主要势力范围';
+  for(const [key,word] of [['streams','河道'],['wetlands','湖泽'],['coasts','岸带']]){
+    $('legend').querySelector('[data-layer="'+key+'"]').lastChild.textContent=atlas.last<1?'先秦'+word+'参照':'古'+word;
   }
-  return {site,label};
-});
+  $('map').setAttribute('aria-label',atlas.title+'地图，方向键平移，加减键缩放，Home 恢复全图');
+  $('steps').setAttribute('aria-label','西周至清 · 当前为'+atlas.title+'卷');
+  $('reigns').setAttribute('aria-label',atlas.west?'周王纪年':'历史分期');
+  picker.value=atlas.volume+'.html';
+  for(const a of document.querySelectorAll('.volume a')){
+    if(a.getAttribute('href')===picker.value)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  for(const key of ['scaleYears','ticks','reigns'])$(key).replaceChildren();
+  originById=new Map(atlas.places.map(p=>[p.id,p]));
+  marks=atlas.sites.map(site=>{
+    addLabel('landmark',site.slice(1,3),site[0]);
+    const label=labels.at(-1);
+    if(site[5]){
+      label.major=site[6];
+      label.siteId=site[5];
+      label.el.onclick=()=>showYear(period.year,chapter?.key,label.siteId,{focus:true});
+    }
+    return {site,label};
+  });
 
+  $('year').max=span;
+  $('year').oninput=()=>showYear(atlas.start-Number($('year').value),null,place?.id,{replace:true});
+  for(const year of atlas.scale){
+    const b=document.createElement('button');
+    b.textContent=yearLabel(year);b.style.left=percent(year);
+    b.onclick=()=>showYear(year);
+    $('scaleYears').append(b);
+  }
+  for(const year of new Set(atlas.events.map(e=>e.year))){
+    const tick=document.createElement('i');tick.style.left=percent(year);tick.title=westYear(year);$('ticks').append(tick);
+  }
+  for(const [i,r] of sections.entries()){
+    const btn=document.createElement('button');
+    btn.textContent=r.name.replace(/^周/,'').replace('行政','');
+    btn.dataset.index=i;
+    btn.title=r.name+' · '+westRange(r);
+    btn.setAttribute('aria-label',btn.title);
+    btn.onclick=()=>showYear(r.start);
+    $('reigns').append(btn);
+  }
+}
 function updateMap(){
   $('landFocus').removeAttribute('d');
   applyPeriod(period,originById);
@@ -48,11 +87,12 @@ function nearby(direction){
   return direction>0?atlas.events.find(e=>e.year<period.year):atlas.events.findLast(e=>e.year>period.year);
 }
 function stop(){
-  clearInterval(clock);clock=null;
+  clearTimeout(clock);clock=null;
   $('play').setAttribute('aria-label','播放史事');$('play').title='播放史事';
   $('play').querySelector('path').setAttribute('d','M7 4L20 12L7 20Z');
 }
 function showYear(year,key,id,options={}){
+  cancelNavigation();
   if(!options.play)stop();
   if(period?.year!==year)$('status').textContent='';
   period=westPeriod(atlas,year);
@@ -60,57 +100,42 @@ function showYear(year,key,id,options={}){
   const historic=atlas.register?.find(g=>g.id===id&&year<=g.start&&year>=g.end);
   place=period.active.get(id)||(historic?historicalPlace(historic):null);
   targetCity=null;
+  if(place&&hiddenPolities.delete(place.id)){
+    if(solo){solo=null;hiddenPolities.clear()}
+    domainStamp++;
+  }
   updateMap();
   if(historic)layers.cities=true;
   if(place&&!layers.nations&&!layers.cities)layers.nations=true;
   if(chapter&&options.home)layers.sites=true;
   if(mode==='modern'&&(place||options.home||options.play))mode='compare';
-  if(place&&(options.focus||options.replace))focusOn(place);
-  else if(options.home)view.home();
-  else if(chapter&&view.frame.preset!=='national'){
-    const {w,h,z,left,top}=view.frame;
-    const [cx,cy]=project(chapter.xy);
-    if(cx*z+left<60||cx*z+left>w-70||cy*z+top<86||cy*z+top>h-88)view.home();
-  }
-  if(chapter&&!place&&view.frame.preset==='home'){
-    const f=view.frame,[cx,cy]=project(chapter.xy);
-    const x=cx*f.z+f.left,y=cy*f.z+f.top;
-    if(x<58||x>f.w-90||y<105||y>f.h-118)view.set(cx,cy,f.z);
-  }
+  if(place&&options.focus)focusOn(place);
   const kings=period.kings.map(r=>r.name).join('、');
   $('year').value=indexOfYear(year);
   $('year').setAttribute('aria-valuetext',westYear(year)+' '+kings);
   $('track').style.setProperty('--pos',percent(year));
-  $('yearReadout').textContent=westYear(year);
+  $('yearReadout').value=westYear(year);
   $('date').querySelector('strong').textContent=(chapter?.original?.approx&&year<=841?'约':'')+westYear(year);
   $('date').querySelector('span').textContent=kings;
   $('date').querySelector('span').title=kings;
-  $('previous').disabled=!nearby(-1);$('next').disabled=!nearby(1);
+  updateControls();drawAxis(true);
   for(const btn of $('reigns').children){
     const section=sections[+btn.dataset.index];
     const active=year<=section.start&&year>=section.end;
     btn.classList.toggle('current',active);
     btn.setAttribute('aria-current',String(active));
   }
-  renderWest();refresh();
-  const hash='#year='+yearParam(year)+(chapter?'&event='+chapter.key:'')+(place?'&place='+place.id:'');
-  if(!options.fromHash&&hash!==location.hash)history[options.replace?'replaceState':'pushState'](null,'',hash);
+  renderEvents();refresh();
+  if(!options.fromHash)saveLocation(currentHash(),options.replace);
+}
+function currentHash(){
+  return '#year='+yearParam(period.year)+(chapter?'&event='+chapter.key:'')+(place?'&place='+place.id:'');
 }
 function select(item){
   modal.close();
   if(item.key)showYear(item.year,item.key,null,{home:true});
   else showYear(period.year,chapter?.key,item.id,{focus:true});
 }
-function readWest(){
-  const q=new URLSearchParams(location.hash.slice(1));
-  const y=parseYear(q.get('year'),'BCE');
-  const year=Number.isInteger(y)&&y<=atlas.start&&y>=atlas.last?y:atlas.start;
-  showYear(year,q.get('event'),q.get('place'),{fromHash:true,focus:true,home:true});
-  if(q.has('person'))showPerson(q.get('person'));
-  else if(q.has('library'))openLibrary(q.get('library'));
-  else if(modal.open)modal.close();
-}
-window.addEventListener('hashchange',readWest);
 function westSearchTerms(id){
   const p=originById.get(id);
   return [p.name,p.city,...(atlas.fiefs?.[id]||[]),id==='jin'?'晋国':null,...atlas.variants.filter(c=>c.state===id).flatMap(c=>[c.city,c.name]),
@@ -176,7 +201,7 @@ function renderWest(){
     '<details><summary>纪年与地望</summary><p>'+citation+'</p><div class="references">'+more+'</div></details>'+
     '<div class="actions">'+link(url,'中国朝代时间线')+'<button id="copy">复制此页链接</button></div>'+
     (next?'<button class="follow" data-key="'+next.key+'">'+(next.year===year?'同年':westYear(next.year))+'　'+next.title+' →</button>':after);
-  $('reader').scrollTop=0;
+  $('detailPane').scrollTop=0;
   document.title=label+' · '+westYear(year)+' | 山河纪年';
 }
 
@@ -185,7 +210,7 @@ $('story').onclick=async e=>{
   const btn=e.target.closest('button');if(!btn)return;stop();
   if(btn.id==='domainDetails')openDomains();
   if(btn.id==='domainOverview')fitDomains();
-  if(btn.hasAttribute('data-return'))showYear(period.year,chapter?.key,null,{home:true});
+  if(btn.hasAttribute('data-return')){closeDetail();showYear(period.year,chapter?.key)}
   if(btn.dataset.key)openEvent(btn.dataset.key);
   if(btn.dataset.land)locateLand(btn.dataset.land);
   if(btn.dataset.start)showYear(+btn.dataset.start,null,null,{home:true});
@@ -196,49 +221,26 @@ $('story').onclick=async e=>{
   }
   if(btn.id==='pair')comparePair();
   if(btn.id==='locate'){if(mode==='modern')setMode('compare');focusOn(place||chapter,true)}
-  if(btn.id==='copy'){
-    try{
-      await navigator.clipboard.writeText(location.href);
-      $('status').textContent=location.protocol==='file:'?'已复制本机链接':'已复制链接';
-      setTimeout(()=>$('status').textContent='',2300);
-    }catch{window.prompt('复制此页链接',location.href)}
-  }
+  if(btn.id==='copy')copyPage();
 };
-$('year').max=span;
-$('year').oninput=()=>showYear(atlas.start-Number($('year').value),null,place?.id,{replace:true});
-for(const year of atlas.scale){
-  const b=document.createElement('button');
-  b.textContent=yearLabel(year);b.style.left=percent(year);
-  b.onclick=()=>showYear(year);
-  $('scaleYears').append(b);
-}
-for(const year of new Set(atlas.events.map(e=>e.year))){
-  const tick=document.createElement('i');tick.style.left=percent(year);tick.title=westYear(year);$('ticks').append(tick);
-}
-for(const [i,r] of sections.entries()){
-  const btn=document.createElement('button');
-  btn.textContent=r.name.replace(/^周/,'').replace('行政','');
-  btn.dataset.index=i;
-  btn.title=r.name+' · '+westRange(r);
-  btn.setAttribute('aria-label',btn.title);
-  btn.onclick=()=>showYear(r.start);
-  $('reigns').append(btn);
-}
-$('previous').onclick=()=>select(nearby(-1));
-$('next').onclick=()=>select(nearby(1));
-$('play').onclick=()=>{
+mountBook();
+$('previous').onclick=()=>stepTime(-1);
+$('next').onclick=()=>stepTime(1);
+$('play').onclick=async()=>{
   if(clock)return stop();
-  if(!nearby(1))showYear(atlas.start,null,null,{home:true});
-  else if(place||view.frame.preset!=='home')showYear(period.year,chapter?.key,null,{home:true});
+  closeDetail();
   if(mode==='modern')setMode('compare');
+  const annual=$('playMode').value==='years';
+  if(!stepTarget(1,annual))await goYear(eraStart);
   $('play').setAttribute('aria-label','暂停播放');$('play').title='暂停播放';
   $('play').querySelector('path').setAttribute('d','M6 4h4v16H6zM14 4h4v16h-4z');
-  clock=setInterval(()=>{
-    const e=nearby(1);
-    if(!e)return stop();
-    showYear(e.year,e.key,null,{play:true,replace:true,home:true});
-    if(!nearby(1))stop();
-  },4600);
+  const tick=async()=>{
+    const token=clock;
+    if(!await stepTime(1,true)||clock!==token)return;
+    if(!stepTarget(1,annual))return stop();
+    clock=setTimeout(tick,annual?750:3700);
+  };
+  clock=setTimeout(tick,annual?750:3700);
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 for(const el of [map,document.querySelector('header'),$('reader')]){
@@ -256,10 +258,11 @@ $('directory').onclick=()=>{
   };
 };
 $('sources').onclick=()=>dialog('读图与史源',
-  (atlas.reading?atlas.reading:atlas.west?'<h3>西周 · 约前1046年至前771年</h3><p>拖动下方时间线逐年查看，选中滑块后按左右键逐年移动。两侧箭头切换史事，播放键依次展示18个节点。西周止于前771年，末尾附前770年平王东迁，接入东周。</p>'+
+  '<h3>时间轴</h3><p>点彩条进入一卷，点刻度选年。滚轮放大后拖动横移，按住 Shift 滚动可查看同一时期的更多政权。点政权条可在地图上突出显示。右下角输入前221或238后按回车跳转。</p>'+
+  (atlas.reading?atlas.reading:atlas.west?'<h3>西周 · 约前1046年至前771年</h3><p>点下方朝代切换分卷，点刻度选年。滚轮缩放，拖动平移，方向键逐年查看。西周卷列出18项史事。西周止于前771年，末尾附前770年平王东迁，接入东周。</p>'+
   '<h3>纪年与取舍</h3><p>王世、列国起点与10项史事来自'+link('https://chrunge.github.io/Chinese-Dynasty-Timeline/#v=1&year=1046','中国朝代时间线')+'。前841年以前沿用断代工程一系的约年。前922年同时列出穆王与共王，前841年至前828年为共和行政。伯禽就鲁、营洛、熊绎封楚、昭王南征、齐都临淄等为地图补入的节点。邢、应以成康之际为起点，南申取宣王时，均示意时期。崤函、汾水下游和西垂等色块按阶段表示经营方向。</p>'+
   '<p>封国出现时间随原轨道起点。吴、越是区域参照。唐与晋在图上按早期世系和晋靖侯纪年分段。图上保留西周旧郑地，东周后续迁徙另述。</p>':
-  '<h3>'+atlas.title+' · 前'+atlas.start+'年至前'+atlas.last+'年</h3><p>可以逐年拖动，点上排分期跳至一段历史的开头。播放键按顺序展示'+atlas.events.length+'项史事。「版图变迁」可查主要都邑迁移和地区易手。</p>'+
+  '<h3>'+atlas.title+' · 前'+atlas.start+'年至前'+atlas.last+'年</h3><p>点分期可展开本卷滑块，选中后用方向键逐年查看。本卷共'+atlas.events.length+'项史事。「版图变迁」可查主要都邑迁移和地区易手。</p>'+
   '<h3>怎样读版图</h3><p>按当年变化后的格局着色，点击“旧地”可回看此前的国都。色块只画较有把握的活动区，留白处也可能有人居住或受诸侯控制。大致分期的年份包括郑人东迁、晋据汾水上游、齐在莒地和燕在辽东的发展。</p>'+
   '<p>君主与史事沿用《中国朝代时间线》。春秋参照《春秋》《左传》，战国参照《史记·六国年表》及各国世家。晋从前453年起与三家并列，前376年后不再单绘。前256年周王室结束，此后以秦君纪年作参照，卫君在秦统一后仍存。</p>')+
   (atlas.domains?domainGuide():'')+

@@ -65,7 +65,7 @@ test('行程和关联分开校验，拒绝倒序、重复和无出处的路径',
 });
 
 const read=file=>readFileSync('dist/'+file+'.js','utf8');
-const atlas=k=>runInNewContext(read(k+'.data')+'\natlas');
+const atlas=k=>runInNewContext((k==='journeys'?'':read(k+'.territory'))+read(k+'.data')+'\natlas');
 const files=new Set();
 const pack=k=>runInNewContext(read('packs/'+k),{registerPack:(id,data)=>{
   assert.equal(k,id);files.add(k+'.js');return data;
