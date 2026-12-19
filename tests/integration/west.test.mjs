@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-import {westernAtlas} from '../../tools/west-data.mjs';
+import {westernAtlas} from '../../tools/build/west-data.mjs';
 const read=file=>readFileSync(file,'utf8');
 const west=JSON.parse(JSON.stringify(westernAtlas(JSON.parse(read('data/topics/atlas.json')),JSON.parse(read('data/geography/geography.json')))));
-const {westPeriod,westYear}=vm.runInNewContext(read('src/west-period.js')+'\n;({westPeriod,westYear})');
+const {westPeriod,westYear}=vm.runInNewContext(read('src/domain/period.js')+'\n;({westPeriod,westYear})');
 const at=year=>westPeriod(west,year);
 test('从克商到东迁逐年都有对应王世，封国按资料起点出现',()=>{
   for(let year=1046;year>=770;year--){

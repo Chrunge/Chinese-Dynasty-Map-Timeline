@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {json} from './volume.mjs';
-import time from '../src/west-period.js';
+import time from '../../src/domain/period.js';
 
 // The source table uses signed historical years without a year zero.
 const axis=y=>time.toAxis({era:y<0?'BCE':'CE',year:Math.abs(y)});

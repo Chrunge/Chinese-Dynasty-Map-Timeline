@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {json} from './volume.mjs';
 import {interval,orderEvents} from './chronology.mjs';
-import time from '../src/west-period.js';
+import time from '../../src/domain/period.js';
 
 export function identities(snapshot=json('people'),local=json('identities')){
   const {people,activities,sources}=snapshot;

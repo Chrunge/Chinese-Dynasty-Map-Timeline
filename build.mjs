@@ -1,16 +1,16 @@
-import {historyCenter,kinds} from './tools/history.mjs';
-import {packPath,unpackPath} from './tools/paths.mjs';
-import {attachDomains} from './tools/domains.mjs';
-import {identities,connectEvents,library,splitJourneys} from './tools/library.mjs';
-import {medievalAtlas,addModern} from './tools/medieval.mjs';
-import {chronologyAtlas} from './tools/han-data.mjs';
-import {validateVolume} from './tools/volume.mjs';
-import time from './src/west-period.js';
-import {journeyAtlas} from './tools/journeys.mjs';
-import {easternAtlas} from './tools/east-data.mjs';
-import {westernAtlas} from './tools/west-data.mjs';
+import {historyCenter,kinds} from './tools/build/history.mjs';
+import {packPath,unpackPath} from './tools/build/paths.mjs';
+import {attachDomains} from './tools/build/domains.mjs';
+import {identities,connectEvents,library,splitJourneys} from './tools/build/library.mjs';
+import {medievalAtlas,addModern} from './tools/build/medieval.mjs';
+import {chronologyAtlas} from './tools/build/han-data.mjs';
+import {validateVolume} from './tools/build/volume.mjs';
+import time from './src/domain/period.js';
+import {journeyAtlas} from './tools/build/journeys.mjs';
+import {easternAtlas} from './tools/build/east-data.mjs';
+import {westernAtlas} from './tools/build/west-data.mjs';
 import {readFileSync,writeFileSync,copyFileSync,mkdirSync} from 'node:fs';
-import {validate} from './tools/validate.mjs';
+import {validate} from './tools/validate/validate.mjs';
 const read=file=>readFileSync(file,'utf8').replaceAll('\r\n','\n');
 const data=JSON.parse(read('data/topics/atlas.json'));
 const landscape=JSON.parse(read('data/geography/landscape.json'));
@@ -44,15 +44,15 @@ for(const kind of kinds){
   emit('history/'+kind+'.js','registerPack("db-'+kind+'",'+JSON.stringify([...center[kind].values()])+');\n');
 }
 if(process.argv.includes('--sqlite')){
-  const {exportDatabases}=await import('./tools/sqlite.mjs');
+  const {exportDatabases}=await import('./tools/build/sqlite.mjs');
   exportDatabases(center,process.argv.includes('--check'));
 }
 const volumes=[...Object.entries(periods),['journeys',journeys]];
 function render(atlas){
  const timed=!!atlas.timeline;
 
- const viewScripts=atlas.journeys?['catalog','journeys']:timed?['runtime','territory','axis','events','workspace','timeline/sections','app/playback','search/volume','reader/detail','app/controller']:['reader'];
- const parts=['west-period','navigation','geometry','state/store','domain/selection','repository/history','repository/scripts','app/session','domains','basemap','map','library','dialogs',...viewScripts];
+ const viewScripts=atlas.journeys?['topics/catalog','topics/stops','topics/routes']:timed?['app/routing','reader/territory','domain/sequence','timeline/axis','reader/events','reader/workspace','timeline/sections','app/playback','search/volume','reader/detail','app/controller']:['topics/chengpu'];
+ const parts=['shared/dom','domain/period','domain/cartography','app/navigation','map/geometry','state/store','domain/selection','repository/history','repository/scripts','app/session','app/reader-host','map/domains','map/basemap','map/labels','map/renderer','map/gestures','reader/domains','search/library','reader/dialogs',...viewScripts];
  let html=read('src/index.html');
  const current=atlas===data?journeys:atlas;
  const picker='<select id="volumePicker" aria-label="朝代与专题">'+volumes.map(([id,v])=>
@@ -69,26 +69,26 @@ function render(atlas){
     .replace('查找地名</span>','查找专题</span>').replace('aria-label="查找地名"','aria-label="查找专题"')
     .replace('史事</button>','站点</button>').replace('活动中心示意','主要势力范围')
     .replace('<main>','<div id="topics" role="group" aria-label="专题分类"></div><main>')
-    .replace(/<section id="steps".*?<\/section>/,()=>read('src/journeys-strip.html'))
+    .replace(/<section id="steps".*?<\/section>/,()=>read('src/topics/strip.html'))
     .replace('前632年','').replace('周襄王二十年','');
  }else if(timed){
    if(atlas.last<1)html=html.replace('古河道</button>','先秦河道参照</button>').replace('古湖泽</button>','湖泽参照</button>').replace('古岸带</button>','岸带参照</button>');
    html=html.replace('<body>','<body class="west">')
-     .replace('<article id="story"></article>',()=>read('src/events.html'))
+     .replace('<article id="story"></article>',()=>read('src/reader/events.html'))
      .replace('<button id="layers"', '<a id="topicsLink" href="journeys.html#catalog">历史专题</a><button id="layers"')
      .replace('</nav>', '<button id="more" aria-expanded="false" aria-controls="options">更多 ▾</button></nav><div id="options" hidden><button id="database">历史资料库</button><button id="sharePage">复制链接</button><a href="https://chrunge.github.io/Chinese-Dynasty-Timeline/">中国朝代时间线 ↗</a></div>')
      .replace('城濮之战 · 前632年',atlas.title+'地图时间线')
      .replaceAll('查找地名','查找年份与地名')
      .replace('春秋列国地图',atlas.title+'地图').replace('>春秋列国<','>'+atlas.title+(atlas.dataset?'形势':'列国')+'<')
      .replace(/<button id="landscapes".*?<\/button>/, '<button id="directory">'+(atlas.west?'王世':'时期')+'与史事 ▾</button>')
-     .replace(/<section id="steps".*?<\/section>/,()=>read('src/west-strip.html').replace('西周',atlas.title).replace('周王纪年',atlas.west?'周王纪年':'历史分期'))
+     .replace(/<section id="steps".*?<\/section>/,()=>read('src/timeline/strip.html').replace('西周',atlas.title).replace('周王纪年',atlas.west?'周王纪年':'历史分期'))
      .replace('前632年',time.westYear(atlas.start)).replace('周襄王二十年',atlas.royals[0].name).replace('活动中心示意',atlas.west?'封国与王畿':'主要势力范围');
  }
  if(timed&&!atlas.journeys){
    html=html.replace('<link rel="preload" href="VOLUME.data.js"', '<link rel="preload" href="'+atlas.volume+'.territory.js" as="script">\n<link rel="preload" href="VOLUME.data.js"')
     .replace('<script src="VOLUME.data.js">','<script src="'+atlas.volume+'.territory.js"></script>\n<script src="VOLUME.data.js">');
  }
- return html.replace('/* STYLE */',()=>read('src/map.css')+read('src/library.css')+(atlas.journeys?read('src/journeys.css'):timed?read('src/west.css')+read('src/timeline.css')+read('src/workspace.css'):''))
+ return html.replace('/* STYLE */',()=>read('src/styles/map.css')+read('src/styles/library.css')+(atlas.journeys?read('src/styles/journeys.css'):timed?read('src/styles/volumes.css')+read('src/styles/timeline.css')+read('src/styles/workspace.css'):''))
  .replaceAll('VOLUME.data.js',(atlas.volume||'index')+'.data.js')
  .replace('/* APP */',()=>parts.map(file=>read('src/'+file+'.js')).join('\n'));
 }

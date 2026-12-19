@@ -76,16 +76,19 @@ for(const [i,e] of reading.book.events.entries()){
 function select(item){
   reading.targetCity=null;
   if(reading.mode==='modern')reading.mode='compare';
-  store.commit('selection',item.key?{chapter:item,place:null}:{place:item});
+  store.commit('selection',item.key?{chapter:item,place:null}:{place:item},{item});
+}
+store.on('selection',(_,{item})=>{
   if(reading.place&&!layers.nations&&!layers.cities)layers.nations=true;
   if(!reading.place)layers.sites=true;
   modal.close();
   expand(false);
   focusOn(item);
-  renderStory();refresh();
+  renderStory();
+  refresh();
   const hash='#chapter='+reading.chapter.key+(reading.place?'&place='+reading.place.id:'');
   if(location.hash!==hash)history.pushState(null,'',hash);
-}
+});
 function readHash(){
   reading.targetCity=null;
   const params=new URLSearchParams(location.hash.slice(1));
@@ -97,7 +100,6 @@ function readHash(){
   else reading.view.home();
   renderStory();refresh();
 }
-window.addEventListener('hashchange',readHash);
 function expand(open){
   main.classList.toggle('expanded',open);
   $('expand').setAttribute('aria-expanded',open);
@@ -133,4 +135,4 @@ $('sources').onclick=()=>dialog('读图与史源',
   '<h3>古地理复原</h3><p>古岸带重点覆盖渤海西南岸、江淮沿岸、杭州湾南岸及珠江口部分低地，其余海岸沿用现代底图。河水即黄河，江水即长江。黄河下游选取经大陆泽附近北流的一种解释。古岸线、湖泽范围和河道是约前600年的示意。黄河至潼关、长江至宜昌的上游段沿现代山谷示意。现代河流以 Natural Earth 为底，补绘下游及入海水道。</p>'+
   '<h3>地形数据</h3><p>晕渲由 '+link('https://registry.opendata.aws/terrain-tiles/','AWS Terrain Tiles / Mapzen')+' 高程数据计算。'+link('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','数据署名')+'</p>'+
   '<small>Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data courtesy of the U.S. National Oceanic and Atmospheric Administration.</small>');
-readHash();
+readerHost.mount({select,read:readHash});

@@ -1,8 +1,7 @@
 // Each entry opens the corresponding view without moving away from this time volume.
 const relations={王畿:'#ad3822',同姓:'#326c80',异姓:'#a37324',先代之后:'#6b5289',附庸:'#71782f',区域参照:'#76736a'};
 function fiefAt(id){
-  if(id==='qin'&&reading.period.year===770)return ['异姓','嬴姓 · 秦襄公','护送平王东迁后，秦由附庸列为诸侯。'];
-  return reading.book.fiefs[id];
+  return fiefRelation(reading.book,reading.period.year,id);
 }
 function colorFiefs(){
   if(!reading.book.west)return;

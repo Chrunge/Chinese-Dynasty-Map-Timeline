@@ -26,10 +26,8 @@ function curve(points,closed=false) {
   return d+(closed?' Z':'');
 }
 
-function camera(western=false,frame){
+function camera(frame){
   let preset='home',expanded=false;
-  // Include Liaodong, Hexi and the southern reach of Wu in the same view.
-  if(western==='three-kingdoms')frame=[110.5,31.1,7200,6300];
   const [west,north]=project([72,55]),[east,south]=project([137,2]);
   const limit=(v,lo,hi,span)=>span>hi-lo?(lo+hi)/2:clamp(v,lo+span/2,hi-span/2);
   let w=1,h=1, min=0, max=1.85, x=0,y=0,z=0;
@@ -44,14 +42,6 @@ function camera(western=false,frame){
       const [lon,lat,width,height]=frame;
       set(...project([lon,lat]),Math.min(w/width,h/height));
       preset="home";return;
-    }
-    if(western==='war'){
-      set(...project([113.46,35.52]),Math.min(w/3950,h/3220));
-      preset='home';return;
-    }
-    if(western){
-      set(...project([112.98,34.9]),Math.min(w/3050,h/2520));
-      preset='home';return;
     }
     const portrait=w/h<1.12;
     const center=project(portrait?[114.5,34.26]:[113.18,34.02]);

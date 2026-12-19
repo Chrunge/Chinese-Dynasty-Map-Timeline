@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import time from '../src/west-period.js';
+import time from '../../src/domain/period.js';
 import {json} from './files.mjs';
 export {json};
 export function date(value){

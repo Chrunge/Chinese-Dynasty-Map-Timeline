@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {runInNewContext,Script} from 'node:vm';
-import {parseStamp,interval,orderEvents} from '../../tools/chronology.mjs';
-import {connectEvents,identities,placeDirectory} from '../../tools/library.mjs';
-import {compilePaths} from '../../tools/journeys.mjs';
-import time from '../../src/west-period.js';
+import {parseStamp,interval,orderEvents} from '../../tools/build/chronology.mjs';
+import {connectEvents,identities,placeDirectory} from '../../tools/build/library.mjs';
+import {compilePaths} from '../../tools/build/journeys.mjs';
+import time from '../../src/domain/period.js';
 
 const stamp=(from,to)=>interval({from,to,calendar:'gregorian'},parseStamp(from).axis);
 test('公历不设零年，保留年月精度，校验闰日和跨年区间',()=>{

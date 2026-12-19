@@ -3,7 +3,7 @@ from pathlib import Path
 import concurrent.futures, urllib.request, time, hashlib, json
 cache = Path('.validation/dem')
 cache.mkdir(exist_ok=True, parents=True)
-manifest = Path('tools/elevations.json')
+manifest = Path('tools/geography/elevations.json')
 known = json.loads(manifest.read_text()) if manifest.exists() else {}
 
 def fetch(item):

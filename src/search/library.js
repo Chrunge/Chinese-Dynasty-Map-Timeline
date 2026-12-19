@@ -1,6 +1,3 @@
-function safe(value){
-  return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-}
 function personChips(ids){
   return ids?.length?'<div class="peopleLinks">'+ids.map(id=>'<button data-person="'+id+'">'+safe(reading.book.personNames[id])+' ↗</button>').join('')+'</div>':'';
 }

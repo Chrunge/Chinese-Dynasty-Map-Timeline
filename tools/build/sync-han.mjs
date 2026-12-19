@@ -1,7 +1,7 @@
 // Only refresh uses the neighbouring timeline. Offline builds read the local snapshot.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
-import time from '../src/west-period.js';
+import time from '../../src/domain/period.js';
 const args=process.argv.slice(2);
 const path=args.find(a=>a!=='--check')||'../02-中国朝代时间线/data/qin-han.json';
 const db=JSON.parse(readFileSync(path,'utf8'));

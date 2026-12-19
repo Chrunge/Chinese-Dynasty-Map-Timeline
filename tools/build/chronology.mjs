@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import time from '../src/west-period.js';
+import time from '../../src/domain/period.js';
 
 // Partial dates retain their precision. A missing month/day is never displayed as 1.
 export function parseStamp(value){

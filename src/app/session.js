@@ -1,3 +1,3 @@
-const store=createReadingStore(atlas,camera(atlas.volume,atlas.home));
+const store=createReadingStore(atlas,camera(homeFrame(atlas)));
 const reading=store.current;
 const {layers,hiddenPolities}=reading;

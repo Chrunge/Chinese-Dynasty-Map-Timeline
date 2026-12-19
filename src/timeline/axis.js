@@ -4,28 +4,14 @@ const allYears=eraStart-eraEnd+1;
 const axis=$('axis');
 let offset=0,windowYears=allYears,dragAxis,axisKey;
 const eraColors=['#865337','#57765e','#985339','#59748a','#996b30','#706483','#ad5942','#477e76','#506986','#7e704b','#a44637','#396b68'];
-const eventsById=new Map();
-for(const {events,volume} of volumes){
-  for(const [year,key,id] of events){
-    if(!eventsById.has(id))eventsById.set(id,[]);
-    eventsById.get(id).push({year,key,id,volume});
-  }
-}
-const chronology=[...eventsById.values()].sort((a,b)=>b[0].year-a[0].year);
+const sequence=createSequence(volumes,volumeFor);
+const {chronology}=sequence;
+const stepTarget=(dir,annual)=>sequence.target(reading,dir,annual);
 const shortYear=y=>y>0?'前'+y:String(1-y);
-function stepTarget(dir,annual=false){
-  if(annual){
-    const year=reading.period.year-dir;
-    return volumeFor(volumes,year,reading.book.volume)&&{year};
-  }
-  const index=reading.chapter?chronology.findIndex(group=>group.some(e=>e.volume===reading.book.volume&&e.key===reading.chapter.key)):-1;
-  const target=index>=0?chronology[index+dir]:dir===1?chronology.find(g=>g[0].year<reading.period.year):chronology.findLast(g=>g[0].year>reading.period.year);
-  return target?.find(e=>e.volume===reading.book.volume)||target?.[0];
-}
 function stepTime(dir,play=false){
   const target=stepTarget(dir,$('playMode').value==='years');
   if(!target)return false;
-  return goYear(target.year,target.volume,target.key,null,{replace:play,play});
+  return readerHost.navigate(target.year,target.volume,target.key,null,{replace:play,play});
 }
 function updateControls(){
   const years=$('playMode').value==='years';
@@ -127,7 +113,7 @@ axis.onpointerleave=()=>{hoverYear.hidden=true};
 axis.onpointerdown=e=>{
   if(e.button!==0)return;
   if(e.target.matches('.concurrent'))return;
-  stop();axis.focus({preventScroll:true});
+  readerHost.stop();axis.focus({preventScroll:true});
   dragAxis={x:e.clientX,left:offset,btn:e.target.closest('button'),moved:false,scrub:windowYears===allYears||!!e.target.closest('#ruler')};
   axis.setPointerCapture(e.pointerId);
 };
@@ -144,28 +130,25 @@ axis.onpointermove=e=>{
 async function chooseBand(btn){
   const {volume,from,to,polity}=btn.dataset;
   const year=clamp(reading.period.year,+to,+from);
-  if(await goYear(reading.period.year===year?year:+from,volume)&&polity&&reading.period.active.has(polity)){
-    $('legendMode').value='accent';
-    hiddenPolities.clear();reading.accent=polity;domainStamp++;refresh();
-  }
+  await readerHost.band(reading.period.year===year?year:+from,volume,polity);
 }
 axis.onpointerup=e=>{
   if(!dragAxis)return;
   const {moved,btn,scrub}=dragAxis;dragAxis=null;
   hoverYear.hidden=true;
-  if(moved){if(scrub)goYear(yearAt(e.clientX));return}
+  if(moved){if(scrub)readerHost.navigate(yearAt(e.clientX));return}
   if(btn)return chooseBand(btn);
-  goYear(yearAt(e.clientX));
+  readerHost.navigate(yearAt(e.clientX));
 };
 axis.onlostpointercapture=axis.onpointercancel=()=>{dragAxis=null};
 axis.onclick=e=>{if(!e.detail&&e.target.closest('button'))chooseBand(e.target.closest('button'))};
 axis.onkeydown=e=>{
   const direction={ArrowRight:1,ArrowLeft:-1}[e.key];
-  if(direction)goYear(reading.period.year-direction);
+  if(direction)readerHost.navigate(reading.period.year-direction);
   else if(e.key==='+'||e.key==='=')zoomAxis(.65,.5);
   else if(e.key==='-')zoomAxis(1.5,.5);
-  else if(e.key==='Home')goYear(eraStart);
-  else if(e.key==='End')goYear(eraEnd);
+  else if(e.key==='Home')readerHost.navigate(eraStart);
+  else if(e.key==='End')readerHost.navigate(eraEnd);
   else return;
   e.preventDefault();
 };
@@ -183,10 +166,10 @@ $('goDate').onsubmit=e=>{
     input.setCustomValidity('请输入前1046年至公元1912年间的年份，如前221或238');
     input.reportValidity();return;
   }
-  input.blur();goYear(y);
+  input.blur();readerHost.navigate(y);
 };
 $('yearReadout').oninput=e=>e.target.setCustomValidity('');
 $('yearReadout').onfocus=e=>e.target.select();
 $('yearReadout').onblur=e=>{e.target.setCustomValidity('');e.target.value=westYear(reading.period.year)};
-$('playMode').onchange=()=>{stop();updateControls()};
+$('playMode').onchange=()=>{readerHost.stop();updateControls()};
 new ResizeObserver(()=>{if(reading.period)drawAxis()}).observe(axis);

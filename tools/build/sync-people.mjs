@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-import time from '../src/west-period.js';
+import time from '../../src/domain/period.js';
 import {json} from './volume.mjs';
 
 const args=process.argv.slice(2);

@@ -2,10 +2,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {validate} from '../../tools/validate.mjs';
+import {validate} from '../../tools/validate/validate.mjs';
 const read=file=>fs.readFileSync(new URL('../../'+file,import.meta.url),'utf8');
 const atlas=JSON.parse(read('data/topics/atlas.json'));
-const {camera,project,scaleBar,curve}=vm.runInNewContext(read('src/geometry.js')+'\n;({camera,project,scaleBar,curve})');
+const {camera,project,scaleBar,curve}=vm.runInNewContext(read('src/map/geometry.js')+'\n;({camera,project,scaleBar,curve})');
 
 test('四幕按时间排列，相关诸侯可回查，陶丘共用一个坐标',()=>{
   validate(atlas);

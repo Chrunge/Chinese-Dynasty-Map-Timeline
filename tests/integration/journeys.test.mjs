@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {easternAtlas} from '../../tools/east-data.mjs';
-import {westernAtlas} from '../../tools/west-data.mjs';
-import {journeyAtlas} from '../../tools/journeys.mjs';
+import {easternAtlas} from '../../tools/build/east-data.mjs';
+import {westernAtlas} from '../../tools/build/west-data.mjs';
+import {journeyAtlas} from '../../tools/build/journeys.mjs';
 
-import {json} from '../../tools/files.mjs';
+import {json} from '../../tools/build/files.mjs';
 const base=json('atlas'),geo=json('geography');
 const periods=['spring','war'].map(v=>easternAtlas(v,base,geo));
 const {topics,categories}=journeyAtlas({west:westernAtlas(base,geo),spring:periods[0],war:periods[1]},geo,json('landscape'));

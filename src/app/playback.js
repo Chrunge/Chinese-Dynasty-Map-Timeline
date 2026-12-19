@@ -21,9 +21,3 @@ $('play').onclick=async()=>{
   };
   reading.clock=setTimeout(tick,annual?750:3700);
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-for(const el of [map,document.querySelector('header'),$('reader')]){
-  el.addEventListener('pointerdown',stop);
-  el.addEventListener('keydown',stop);
-}
-map.addEventListener('wheel',stop);

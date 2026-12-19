@@ -82,7 +82,7 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
       ctx.drawImage(img,x,y,a,b);
     }
   }
-  if(atlas.timeline&&!atlas.journeys){
+  if(readerHost.hasLegend){
     ctx.fillStyle='rgba(246,239,225,.42)';
     ctx.fillRect(-12288,-7680,26624,20480);
   }

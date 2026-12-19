@@ -7,7 +7,7 @@ from PIL import Image
 from download import cache
 import json, hashlib
 
-manifest = json.loads(Path('tools/elevations.json').read_text())
+manifest = json.loads(Path('tools/geography/elevations.json').read_text())
 def heights(x,y):
     tile=cache/f'{x}-{y}.tif'
     if hashlib.sha256(tile.read_bytes()).hexdigest()!=manifest[tile.name]:

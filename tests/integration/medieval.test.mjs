@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {json,validateVolume} from '../../tools/volume.mjs';
-import {medievalAtlas,addModern} from '../../tools/medieval.mjs';
-import {journeyAtlas} from '../../tools/journeys.mjs';
-import {chronologyAtlas} from '../../tools/han-data.mjs';
-import {easternAtlas} from '../../tools/east-data.mjs';
-import {westernAtlas} from '../../tools/west-data.mjs';
-import time from '../../src/west-period.js';
+import {json,validateVolume} from '../../tools/build/volume.mjs';
+import {medievalAtlas,addModern} from '../../tools/build/medieval.mjs';
+import {journeyAtlas} from '../../tools/build/journeys.mjs';
+import {chronologyAtlas} from '../../tools/build/han-data.mjs';
+import {easternAtlas} from '../../tools/build/east-data.mjs';
+import {westernAtlas} from '../../tools/build/west-data.mjs';
+import time from '../../src/domain/period.js';
 
 const base=json('atlas'),geo=addModern(json('geography'));
 const books=json('volumes').filter(v=>v.adapter==='medieval').map(({volume})=>medievalAtlas(volume,base,geo));

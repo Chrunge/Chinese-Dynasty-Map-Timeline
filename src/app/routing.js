@@ -40,7 +40,9 @@ async function goYear(year,id,key,placeId,options={}){
     if(request!==navigation)return false;
     if(options.play&&!reading.clock){cancelNavigation();return false;}
     closeDetail();
-    mountMap(next);
+    const prior=reading.view.frame;
+    store.switchBook(next,camera(homeFrame(next)));
+    mountMap(prior);
     mountBook();
   }
   if(modal.open)modal.close();
@@ -75,11 +77,4 @@ document.addEventListener('click',event=>{
   const a=event.target.closest('a[href]');
   if(!a||a.target||event.defaultPrevented||event.ctrlKey||event.shiftKey||event.altKey||event.metaKey||event.button)return;
   if(openVolumeLink(a.href))event.preventDefault();
-});
-// popstate also covers history entries with the same hash on different paths.
-let restored;
-addEventListener('popstate',()=>{restored=location.href;readWest()});
-addEventListener('hashchange',()=>{
-  if(restored!==location.href)readWest();
-  restored=null;
 });

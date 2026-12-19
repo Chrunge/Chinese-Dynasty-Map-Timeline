@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {kinds,validateHistory} from '../../tools/history.mjs';
+import {kinds,validateHistory} from '../../tools/build/history.mjs';
 
 const tables={};
 for(const kind of kinds){

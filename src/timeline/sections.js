@@ -1,13 +1,13 @@
 const indexOfYear=y=>reading.book.start-y;
-let span,sections,directoryLabel,originById,marks;
+let span,sections;
 const percent=y=>100*indexOfYear(y)/span+'%';
 function mountSections(){
   $('year').max=span;
-  $('year').oninput=()=>showYear(reading.book.start-Number($('year').value),null,reading.place?.id,{replace:true});
+  $('year').oninput=()=>readerHost.year(reading.book.start-Number($('year').value),null,reading.place?.id,{replace:true});
   for(const year of reading.book.scale){
     const b=document.createElement('button');
     b.textContent=yearLabel(year);b.style.left=percent(year);
-    b.onclick=()=>showYear(year);
+    b.onclick=()=>readerHost.year(year);
     $('scaleYears').append(b);
   }
   for(const year of new Set(reading.book.events.map(e=>e.year))){
@@ -19,7 +19,7 @@ function mountSections(){
     btn.dataset.index=i;
     btn.title=r.name+' · '+westRange(r);
     btn.setAttribute('aria-label',btn.title);
-    btn.onclick=()=>showYear(r.start);
+    btn.onclick=()=>readerHost.year(r.start);
     $('reigns').append(btn);
   }
 }

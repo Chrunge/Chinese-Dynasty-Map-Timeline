@@ -10,7 +10,7 @@ from shapely.geometry import box, shape
 from shapely.ops import unary_union
 
 cache = Path('.validation/dem')
-hashes = json.loads(Path('tools/elevations.json').read_text())
+hashes = json.loads(Path('tools/geography/elevations.json').read_text())
 bounds = box(-5, -22, 180, 67)
 
 def features(name):

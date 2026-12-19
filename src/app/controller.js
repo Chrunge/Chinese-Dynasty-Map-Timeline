@@ -1,3 +1,4 @@
+let directoryLabel,originById,marks;
 function mountBook(){
   span=reading.book.start-reading.book.last;
   sections=reading.book.phases||reading.book.royals;
@@ -34,13 +35,12 @@ function mountBook(){
 }
 function updateMap(){
   $('landFocus').removeAttribute('d');
-  applyPeriod(reading.period,originById);
+  paintPeriod(periodModel(reading.book,reading.period,originById));
   for(const {site,label} of marks)label.inactive=!reading.period.sites.includes(site);
   // The highlight is an association between places, not a reconstructed route.
-  const capital=places.get('zhou');
-  const pins=!reading.book.west?[]:reading.chapter?.key==='e9'?[[108.76,34.18],reading.chapter.xy]:[capital.xy,reading.chapter?.xy];
+  const pins=associationPoints(reading);
   const arc=$('association');
-  if(pins[1]&&Math.hypot(pins[0][0]-pins[1][0],pins[0][1]-pins[1][1])>1.2&&!reading.place){
+  if(pins.length){
     const [a,b]=pins.map(project);
     arc.setAttribute('d','M'+a+' Q'+[(a[0]+b[0])/2,(a[1]+b[1])/2-125]+' '+b);
   }else arc.setAttribute('d','');
@@ -78,5 +78,24 @@ function select(item){
   if(item.key)showYear(item.year,item.key,null,{home:true});
   else showYear(reading.period.year,reading.chapter?.key,item.id,{focus:true});
 }
-mountBook();
-readWest();
+readerHost.mount({
+  start:mountBook,read:readWest,paths:true,select,stop,inspect:openDomains,year:showYear,navigate:goYear,
+  async band(year,volume,polity){
+    if(await goYear(year,volume)&&polity&&reading.period.active.has(polity)){
+      $('legendMode').value='accent';
+      hiddenPolities.clear();
+      store.commit('legend',{accent:polity,solo:null});
+      domainStamp++;refresh();
+    }
+  },
+  refresh(){
+    if(reading.book.west){
+      colorFiefs();
+      $('westPins').style.display=reading.mode!=='modern'&&layers.sites?'':'none';
+    }
+    refreshPolities();
+  },
+  resizeLegend(){
+    if(reading.book.west)$('fiefKey').style.bottom=($('polityLegend').offsetHeight+23)+'px';
+  }
+});

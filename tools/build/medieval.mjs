@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {json,references} from './volume.mjs';
-import time from '../src/west-period.js';
+import time from '../../src/domain/period.js';
 
 const towns=json('medieval-places');
 const groups=json('medieval-states');
