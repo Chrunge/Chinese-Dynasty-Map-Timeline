@@ -1,3 +1,4 @@
+import {historyCenter,kinds} from './tools/history.mjs';
 import {packPath,unpackPath} from './tools/paths.mjs';
 import {attachDomains} from './tools/domains.mjs';
 import {identities,connectEvents,library,splitJourneys} from './tools/library.mjs';
@@ -11,11 +12,11 @@ import {westernAtlas} from './tools/west-data.mjs';
 import {readFileSync,writeFileSync,copyFileSync,mkdirSync} from 'node:fs';
 import {validate} from './tools/validate.mjs';
 const read=file=>readFileSync(file,'utf8').replaceAll('\r\n','\n');
-const data=JSON.parse(read('data/atlas.json'));
-const landscape=JSON.parse(read('data/landscape.json'));
-const water=JSON.parse(read('data/hydrology.json'));
+const data=JSON.parse(read('data/topics/atlas.json'));
+const landscape=JSON.parse(read('data/geography/landscape.json'));
+const water=JSON.parse(read('data/geography/hydrology.json'));
 validate(data,landscape,water);
-const geo=addModern(JSON.parse(read('data/geography.json')));
+const geo=addModern(JSON.parse(read('data/geography/geography.json')));
 if(geo.provinces.length!==34||geo.cities.length<340||!geo.coast||!geo.divisions)throw Error('地理数据不完整');
 const files=['national-map.webp','region.webp','overview.webp','relief.webp','central.webp'];
 const adapters={
@@ -25,7 +26,7 @@ const adapters={
  medieval:id=>medievalAtlas(id,data,geo)
 };
 const periods={};
-for(const {volume,adapter} of JSON.parse(read('data/volumes.json'))){
+for(const {volume,adapter} of JSON.parse(read('data/polities/volumes.json'))){
  if(!/^[a-z][a-z-]*$/.test(volume)||periods[volume]||!Object.hasOwn(adapters,adapter))throw Error('分卷配置错误 '+volume);
  const v=validateVolume(adapters[adapter](volume));
  const prior=Object.values(periods).at(-1);
@@ -37,12 +38,21 @@ const persons=identities();
 const events=connectEvents(periods,persons.people);
 const journeys=journeyAtlas(periods,geo,landscape);
 const {directory:libraryIndex,profiles,places}=library(periods,journeys,events,persons);
+const center=historyCenter(periods,persons,events,journeys,places);
+if(!process.argv.includes('--check'))mkdirSync('dist/history',{recursive:true});
+for(const kind of kinds){
+  emit('history/'+kind+'.js','registerPack("db-'+kind+'",'+JSON.stringify([...center[kind].values()])+');\n');
+}
+if(process.argv.includes('--sqlite')){
+  const {exportDatabases}=await import('./tools/sqlite.mjs');
+  exportDatabases(center,process.argv.includes('--check'));
+}
 const volumes=[...Object.entries(periods),['journeys',journeys]];
 function render(atlas){
  const timed=!!atlas.timeline;
 
  const viewScripts=atlas.journeys?['catalog','journeys']:timed?['runtime','territory','axis','events','workspace','timeline/sections','app/playback','search/volume','reader/detail','app/controller']:['reader'];
- const parts=['west-period','navigation','geometry','state/store','domain/selection','app/session','domains','basemap','map','library','dialogs',...viewScripts];
+ const parts=['west-period','navigation','geometry','state/store','domain/selection','repository/history','repository/scripts','app/session','domains','basemap','map','library','dialogs',...viewScripts];
  let html=read('src/index.html');
  const current=atlas===data?journeys:atlas;
  const picker='<select id="volumePicker" aria-label="朝代与专题">'+volumes.map(([id,v])=>
@@ -162,7 +172,7 @@ for(const [name,atlas] of [...volumes,['index',data]]){
 }
 for(const f of files){
  if(process.argv.includes('--check')){
-   if(!readFileSync('data/'+f).equals(readFileSync('dist/'+f)))throw Error('请重新生成 '+f);
- }else copyFileSync('data/'+f,'dist/'+f);
+   if(!readFileSync('data/geography/'+f).equals(readFileSync('dist/'+f)))throw Error('请重新生成 '+f);
+ }else copyFileSync('data/geography/'+f,'dist/'+f);
 }
 console.log(volumes.map(([name,v])=>name+' '+(v.journeys?v.topics.length+' 篇':v.events.length+' 项')).join(' · '));

@@ -16,7 +16,7 @@ const events=db.events.map(({id,name,kind,year,yearRef,sourceIds})=>{
 const used=new Set([...events,...rulers].flatMap(e=>e.sourceIds));
 const sources=db.sources.filter(s=>used.has(s.id)).map(({id,title,url})=>({id,title,url}));
 assert.equal(sources.length,used.size);
-const file='data/qin-han-timeline.json',contents=JSON.stringify({rulers,events,sources},null,2)+'\n';
+const file='data/events/snapshots/qin-han-timeline.json',contents=JSON.stringify({rulers,events,sources},null,2)+'\n';
 if(args.includes('--check'))assert.equal(readFileSync(file,'utf8').replaceAll('\r\n','\n'),contents,'秦汉纪年快照需要更新');
 else writeFileSync(file,contents);
 console.log('秦汉纪年 · '+rulers.length+' 条任期、'+events.length+' 项史事、'+sources.length+' 条史源');

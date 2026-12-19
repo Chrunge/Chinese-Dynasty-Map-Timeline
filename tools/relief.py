@@ -37,14 +37,14 @@ def render(x0,x1,y0,y1,scale,name):
         v+=sh*[92,87,81][i]
         rgb[:,:,i]=np.clip(v+noise,0,255)
     
-    out=Path('data')/name
+    out=Path('data/geography')/name
     Image.fromarray(rgb).save(out,quality=83 if scale==4 else 87,method=4)
     print(out,width,height,out.stat().st_size,flush=True)
 
 def previews():
     for name, target, size in [('overview','national-map',(2496,1920)),('relief','region',(2016,1792))]:
-        with Image.open(Path('data')/(name+'.webp')) as source:
-            out=Path('data')/(target+'.webp')
+        with Image.open(Path('data/geography')/(name+'.webp')) as source:
+            out=Path('data/geography')/(target+'.webp')
             source.resize(size,Image.Resampling.LANCZOS).save(out,quality=79,method=5)
             print(out,*size,out.stat().st_size)
 

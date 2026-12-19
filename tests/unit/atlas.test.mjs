@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {validate} from '../../tools/validate.mjs';
 const read=file=>fs.readFileSync(new URL('../../'+file,import.meta.url),'utf8');
-const atlas=JSON.parse(read('data/atlas.json'));
+const atlas=JSON.parse(read('data/topics/atlas.json'));
 const {camera,project,scaleBar,curve}=vm.runInNewContext(read('src/geometry.js')+'\n;({camera,project,scaleBar,curve})');
 
 test('四幕按时间排列，相关诸侯可回查，陶丘共用一个坐标',()=>{
@@ -62,7 +62,7 @@ test('全国视野容纳最西、最东、最北和南海，改变尺寸后保�
   c.home();assert.equal(c.frame.preset,'home');
 });
 test('区划、县市和海岸路径可供离线显示',()=>{
-  const geo=JSON.parse(read('data/geography.json'));
+  const geo=JSON.parse(read('data/geography/geography.json'));
   assert.equal(new Set(geo.provinces.map(p=>p[0])).size,34);
   for(const key of ['country','maritime','frontier','divisions','lakes','coast']){
     assert.match(geo[key],/^M[0-9 ,MZ-]+$/);
@@ -72,13 +72,13 @@ test('区划、县市和海岸路径可供离线显示',()=>{
   }
 });
 
-const landscape=JSON.parse(read('data/landscape.json'));
-const water=JSON.parse(read('data/hydrology.json'));
+const landscape=JSON.parse(read('data/geography/landscape.json'));
+const water=JSON.parse(read('data/geography/hydrology.json'));
 test('河口、泽地和八个专题具备可回查的资料',()=>{
   validate(atlas,landscape,water);
   assert.equal(landscape.scenes.length,8);
   assert.equal(landscape.wetlands.length,10);
-  assert.notEqual(water.oldCoast,JSON.parse(read('data/geography.json')).coast);
+  assert.notEqual(water.oldCoast,JSON.parse(read('data/geography/geography.json')).coast);
   const copy=structuredClone(landscape);
   delete copy.sources.yu;
   assert.throws(()=>validate(atlas,copy,water));

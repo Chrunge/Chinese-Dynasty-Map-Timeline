@@ -7,12 +7,12 @@ function source(key){
 }
 function topicMatch(topic,step,q){
   const site=reading.book.sites[step.site];
-  return [topic.id,topic.title,topic.tag,...topic.categories,...(step.people||[]).map(id=>reading.book.personNames[id]),step.actor,step.heading,topic.intro,packs.get('text')?.[topic.id]?.[topic.steps.indexOf(step)],site.name,site.modern,site.now,when(step),step.date]
+  return [topic.id,topic.title,topic.tag,...topic.categories,...(step.people||[]).map(id=>reading.book.personNames[id]),step.actor,step.heading,topic.intro,repository.peek('text')?.[topic.id]?.[topic.steps.indexOf(step)],site.name,site.modern,site.now,when(step),step.date]
     .some(t=>t?.toLowerCase().includes(q.toLowerCase()));
 }
 function textLookup(input,refresh){
-  if(!input.value.trim()||packs.has('text'))return;
-  loadPack('text').then(()=>{if(input.isConnected)refresh()}).catch(err=>{if(input.isConnected)$('quickLibrary').textContent=err.message});
+  if(!input.value.trim()||repository.peek('text'))return;
+  repository.pack('text').then(()=>{if(input.isConnected)refresh()}).catch(err=>{if(input.isConnected)$('quickLibrary').textContent=err.message});
 }
 function pickTopic(event){
   const btn=event.target.closest('[data-route]');

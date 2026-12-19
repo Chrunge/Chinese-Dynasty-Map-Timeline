@@ -1,25 +1,7 @@
 // The same entry points work on Pages and when the downloaded folder is opened locally.
 const entryVolume=reading.book.volume;
 const bookById=id=>volumes.find(v=>v.volume===id);
-const pending=new Map();
 let navigation=0;
-function loadHalf(id,table,kind){
-  if(table.has(id))return Promise.resolve();
-  const file=id+'.'+kind+'.js';
-  if(pending.has(file))return pending.get(file);
-  const ready=new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src=file;
-    script.onerror=script.onload=()=>{
-      script.remove();
-      if(table.has(id))resolve();
-      else reject(Error('未能读取 '+file+'，请重试。'));
-    };
-    document.head.append(script);
-  }).finally(()=>pending.delete(file));
-  pending.set(file,ready);
-  return ready;
-}
 function cancelNavigation(){
   navigation++;
   if(map.hasAttribute('aria-busy')){
@@ -44,8 +26,9 @@ async function goYear(year,id,key,placeId,options={}){
   if(name!==reading.book.volume){
     map.setAttribute('aria-busy','true');
     $('status').textContent='正在打开'+book.title+'卷…';
+    let next;
     try{
-      await Promise.all([loadHalf(name,books,'data'),loadHalf(name,territories,'territory')]);
+      next=await repository.volume(name);
     }catch(error){
       if(request===navigation){
         cancelNavigation();stop();picker.value=reading.book.volume+'.html';
@@ -57,7 +40,7 @@ async function goYear(year,id,key,placeId,options={}){
     if(request!==navigation)return false;
     if(options.play&&!reading.clock){cancelNavigation();return false;}
     closeDetail();
-    mountMap({...books.get(name),...territories.get(name)});
+    mountMap(next);
     mountBook();
   }
   if(modal.open)modal.close();

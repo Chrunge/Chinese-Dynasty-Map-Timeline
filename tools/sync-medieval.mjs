@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import time from '../src/west-period.js';
 const args=process.argv.slice(2);
 const dir=args.find(a=>a!=='--check')||'../02-中国朝代时间线/data';
-const files=JSON.parse(readFileSync('data/volumes.json','utf8')).filter(v=>v.adapter==='medieval').map(v=>v.volume);
+const files=JSON.parse(readFileSync('data/polities/volumes.json','utf8')).filter(v=>v.adapter==='medieval').map(v=>v.volume);
 for(const id of files){
   const db=JSON.parse(readFileSync(join(dir,id+'.json'),'utf8'));
   const year=time.toAxis;
@@ -17,7 +17,7 @@ for(const id of files){
   const sources=db.sources.filter(s=>used.has(s.id)).map(({id,title,url})=>({id,title,url}));
   assert.equal(used.size,sources.length,id);
   const book={start:year(db.timeline.start),last:year(db.timeline.end),rulers,events,sources};
-  const path='data/'+id+'-timeline.json';
+  const path='data/events/snapshots/'+id+'-timeline.json';
   const content=JSON.stringify(book,null,2)+'\n';
   if(args.includes('--check'))assert.equal(readFileSync(path,'utf8').replaceAll('\r\n','\n'),content,id+' 纪年快照需要更新');
   else writeFileSync(path,content);

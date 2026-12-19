@@ -1,11 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {easternAtlas} from '../../tools/east-data.mjs';
 import {westernAtlas} from '../../tools/west-data.mjs';
 import {journeyAtlas} from '../../tools/journeys.mjs';
 
-const json=name=>JSON.parse(readFileSync('data/'+name+'.json','utf8'));
+import {json} from '../../tools/files.mjs';
 const base=json('atlas'),geo=json('geography');
 const periods=['spring','war'].map(v=>easternAtlas(v,base,geo));
 const {topics,categories}=journeyAtlas({west:westernAtlas(base,geo),spring:periods[0],war:periods[1]},geo,json('landscape'));

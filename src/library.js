@@ -1,23 +1,3 @@
-// Classic scripts work under both file:// and HTTP. Only names from compiled indices are used.
-const packs=new Map(),requests=new Map();
-function registerPack(id,value){packs.set(id,value)}
-function loadPack(id){
-  if(!/^[a-zA-Z0-9-]+$/.test(id))return Promise.reject(Error('无效资料编号'));
-  if(packs.has(id))return Promise.resolve(packs.get(id));
-  if(requests.has(id))return requests.get(id);
-  const request=new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src='packs/'+id+'.js';
-    script.onload=script.onerror=()=>{
-      script.remove();
-      if(packs.has(id))resolve(packs.get(id));
-      else reject(Error('没有读到 packs/'+id+'.js，请检查离线包是否完整。'));
-    };
-    document.head.append(script);
-  }).finally(()=>requests.delete(id));
-  requests.set(id,request);
-  return request;
-}
 function safe(value){
   return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 }
@@ -37,7 +17,7 @@ async function quickLookup(input){
   dest.innerHTML='';
   if(!q||parseYear(q)!=null)return;
   try{
-    const db=await loadPack('library');
+    const db=await repository.pack('library');
     if(!dest.isConnected||q!==input.value.trim())return;
     const people=db.names.filter(p=>[p.name,...p.aliases].includes(q));
     dest.innerHTML=people.map(personButton).join('')+Object.values(db.events).flatMap(e=>e.entries)
@@ -100,7 +80,7 @@ async function openLibrary(query=libState.q,tab='全部'){
   const input=$('libQuery');
   input.value=query;input.focus();
   try{
-    const db=await loadPack('library');
+    const db=await repository.pack('library');
     if(view!==libraryView||!input.isConnected)return;
     const update=()=>{libState.q=input.value;libraryResults(db);modal.scrollTop=0};
     input.oninput=()=>{libState.limit=30;update()};
@@ -117,9 +97,9 @@ async function showPerson(id){
   dialog('人物资料','<div id="libProfile">正在读取人物资料…</div>');
   const el=$('libProfile');
   try{
-    const db=await loadPack('library'),item=db.names.find(p=>p.id===id);
+    const db=await repository.pack('library'),item=db.names.find(p=>p.id===id);
     if(!item)throw Error('人物编号未收录');
-    const pack=await loadPack('people-'+item.book);
+    const pack=await repository.pack('people-'+item.book);
     if(view!==libraryView||!el.isConnected)return;
     const p=pack.people[id];
     $('heading').textContent=p.name;

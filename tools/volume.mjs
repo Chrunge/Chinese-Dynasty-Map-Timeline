@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import time from '../src/west-period.js';
-export const json=file=>JSON.parse(readFileSync('data/'+file+'.json','utf8'));
+import {json} from './files.mjs';
+export {json};
 export function date(value){
   assert(/^(前|公元)[1-9]\d*年?$/.test(value),'缺少纪年 '+value);
   const axis=time.parseYear(value);

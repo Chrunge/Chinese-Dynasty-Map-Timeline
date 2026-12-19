@@ -172,7 +172,7 @@ async function go(id,step,{read=false,auto=false}={}){
   if(!read&&location.hash!==hash)history[auto?'replaceState':'pushState'](null,'',hash);
   let next,records;
   try{
-    [next,records]=await Promise.all([loadPack('topic-'+entry.id),loadPack('period-'+entry.steps[number].volume)]);
+    [next,records]=await Promise.all([repository.pack('topic-'+entry.id),repository.pack('period-'+entry.steps[number].volume)]);
   }catch(err){
     if(task!==requestVersion)return;
     pause();

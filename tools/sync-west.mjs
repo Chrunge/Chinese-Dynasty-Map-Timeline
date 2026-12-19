@@ -17,7 +17,7 @@ assert.ok(events.every(e=>e.sourceIds.every(s=>sources.some(t=>t.id===s))));
 assert.ok(rulers.some(r=>r.id==='zhou-r10'&&r.name==='共和行政'));
 function save(name,data){
   const snapshot=JSON.stringify(data,null,2)+'\n';
-  const path='data/'+name+'-timeline.json';
+  const path='data/events/snapshots/'+name+'-timeline.json';
   if(process.argv.includes('--check')){
     assert.equal(readFileSync(path,'utf8').replaceAll('\r\n','\n'),snapshot);
   }else writeFileSync(path,snapshot);

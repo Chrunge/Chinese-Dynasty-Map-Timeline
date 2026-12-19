@@ -88,6 +88,15 @@ try{
  assert.match(p.url(),/index.html#year=CE238.*volume=three-kingdoms/);
  await p.reload();await waitYear(-237);
  assert.equal(await p.textContent('#eraName'),'三国');
+ assert(!loads.some(url=>url.includes('/history/')));
+ const evidence=await p.evaluate(async()=>{
+   const [person]=await repository.search('people','孔子');
+   const routes=await repository.related('people',person.id,'topics');
+   const places=await repository.related('topics','confucius','places');
+   return [person.id,routes.some(r=>r.id==='confucius'),places[0].title];
+ });
+ assert.deepEqual(evidence,['person-099',true,'曲阜']);
+ assert.equal(loads.filter(url=>url.includes('/history/')).length,3);
  assert.deepEqual(errors,[]);
  console.log('十二卷 HTTP 与离线切换、保留视野、年份输入、缩放拖动、图例、后退、竞态与失败重试通过。');
 }finally{await b.close()}

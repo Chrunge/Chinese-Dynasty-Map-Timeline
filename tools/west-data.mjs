@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-function json(name){return JSON.parse(readFileSync('data/'+name+'.json','utf8'))}
+import {json} from './files.mjs';
 export function westernAtlas(base,geo){
   const records=json('west-timeline');
   const local=json('west');

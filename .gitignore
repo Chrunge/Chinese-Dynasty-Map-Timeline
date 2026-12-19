@@ -1,3 +1,5 @@
 .validation/
 node_modules/
 __pycache__/
+# Reproducible local databases
+data/*/index.sqlite*

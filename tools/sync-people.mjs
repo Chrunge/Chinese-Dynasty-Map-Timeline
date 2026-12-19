@@ -42,7 +42,7 @@ for(const book of books){
       year:year??null,approx:!!a.approx,entry:a.eventId,reference,polity:a.polityId||a.stateId,sources:references(a)});
   }
 }
-const file='data/people.json',content=JSON.stringify({people,activities,sources},null,2)+'\n';
+const file='data/people/people.json',content=JSON.stringify({people,activities,sources},null,2)+'\n';
 if(args.includes('--check'))assert(readFileSync(file,'utf8').replaceAll('\r\n','\n')===content,'人物快照需要更新');
 else writeFileSync(file,content);
 console.log(Object.keys(people).length+' 个人物编号，'+activities.length+' 条履历');

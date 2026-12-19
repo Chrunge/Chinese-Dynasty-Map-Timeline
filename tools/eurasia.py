@@ -49,4 +49,4 @@ def make(name):
     return ''.join(p for g in shapes for p in paths(g.simplify(.055, preserve_topology=False)))
 
 out = {name: make(name) for name in ['land', 'lakes', 'rivers']}
-Path('data/eurasia.json').write_text(json.dumps(out, separators=(',', ':')) + '\n', encoding='utf8')
+Path('data/geography/eurasia.json').write_text(json.dumps(out, separators=(',', ':')) + '\n', encoding='utf8')

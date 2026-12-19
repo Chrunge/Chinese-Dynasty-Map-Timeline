@@ -6,7 +6,7 @@ from geography import land, path, cache, shapefile, shapely, Polygon, unary_unio
 data={}
 # Interpretive estuary envelopes are clipped against actual land. Keep all
 # other stretches identical so a view change does not move unrelated coasts.
-envelopes=json.loads(Path('data/coast.json').read_text(encoding='utf8'))
+envelopes=json.loads(Path('data/geography/coast.json').read_text(encoding='utf8'))
 polygons=[]
 for name,vertices in envelopes.items():
     poly=Polygon(vertices)
@@ -36,5 +36,5 @@ with shapefile.Reader(str(cache/'rivers.zip')) as rivers:
     data['tributaries']=river_paths(['淮河','汉水','渭河','汾河','泾河','沁河','湘江','沅水','赣江','岷江','嘉陵江','漳河','海河','永定河','富春江','颍河','北江','東江','西江'])
 
 assert all(data.values())
-Path('data/hydrology.json').write_text(json.dumps(data,separators=(',',':'))+'\n',encoding='utf8')
+Path('data/geography/hydrology.json').write_text(json.dumps(data,separators=(',',':'))+'\n',encoding='utf8')
 print('Water layers:', {k:len(v) for k,v in data.items()})

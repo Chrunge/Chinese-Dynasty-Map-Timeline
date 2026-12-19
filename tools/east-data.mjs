@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-const json=name=>JSON.parse(readFileSync('data/'+name+'.json','utf8'));
+import {json} from './files.mjs';
 const snapshot=json('east-timeline');
 const sites=json('east-events');
 const {capitals,areas}=json('east-lands');

@@ -123,4 +123,4 @@ for filename in json.loads(manifest.read_text()):
                 city(p['name'],unshift(*p['center']),provinces[int(filename[:2])],3)
 data['cities']=sorted(cities,key=lambda c:c[-1])
 for k,v in data.items():print(k,len(v))
-Path('data/geography.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
+Path('data/geography/geography.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')

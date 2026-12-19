@@ -626,6 +626,68 @@ function chooseYear(book,year,eventKey,placeId,resolvePlace){
   return {period,chapter,place,targetCity:null};
 }
 
+// Pure repository. The browser supplies the classic-script transport for file://.
+function createHistoryRepository({load,packs,bookTable,territoryTable,directory}){
+  const databases=new Set(['territories','polities','people','events','topics','places','sources']);
+  const inFlight=new Map(),indices=new Map();
+  function request(file,table,key){
+    if(table.has(key))return Promise.resolve(table.get(key));
+    if(!inFlight.has(file)){
+      const promise=Promise.resolve().then(()=>load(file)).then(()=>{
+        if(!table.has(key))throw Error('没有读到 '+file+'，请检查资料包。');
+        return table.get(key);
+      }).finally(()=>inFlight.delete(file));
+      inFlight.set(file,promise);
+    }
+    return inFlight.get(file);
+  }
+  async function volume(id){
+    if(!directory.some(v=>v.volume===id))throw Error('未知分卷 '+id);
+    const [book,land]=await Promise.all([request(id+'.data.js',bookTable,id),
+      request(id+'.territory.js',territoryTable,id)]);
+    if(book.volume!==id)throw Error('分卷编号不匹配');
+    return {...book,...land};
+  }
+  async function pack(id){
+    if(!/^[a-zA-Z0-9-]+$/.test(id)||id.startsWith('db-'))throw Error('无效资料编号');
+    return request('packs/'+id+'.js',packs,id);
+  }
+  async function collection(kind){
+    if(!databases.has(kind))throw Error('未知资料库 '+kind);
+    if(!indices.has(kind)){
+      const rows=await request('history/'+kind+'.js',packs,'db-'+kind);
+      if(!indices.has(kind))indices.set(kind,new Map(rows.map(r=>[r.id,r])));
+    }
+    return indices.get(kind);
+  }
+  async function get(kind,id){return (await collection(kind)).get(id)}
+  async function search(kind,query){
+    return [...(await collection(kind)).values()].filter(r=>[r.id,r.title,...(r.aliases||[])].some(t=>t.includes(query)));
+  }
+  async function related(kind,id,target){
+    const row=await get(kind,id);
+    return Promise.all((row?.links||[]).filter(([k])=>!target||k===target).map(([k,key])=>get(k,key)));
+  }
+  return Object.freeze({volume,pack,get,search,related,peek:id=>packs.get(id)});
+}
+if(typeof module!=='undefined')module.exports={createHistoryRepository};
+
+const packs=new Map();
+function registerPack(id,value){packs.set(id,value)}
+function loadScript(file){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=file;
+    script.onload=()=>{script.remove();resolve()};
+    script.onerror=()=>{script.remove();reject(Error('未能读取 '+file+'，请重试。'))};
+    document.head.append(script);
+  });
+}
+const repository=createHistoryRepository({
+  load:loadScript,packs,directory:volumes,
+  bookTable:globalThis.books||new Map(),territoryTable:globalThis.territories||new Map()
+});
+
 const store=createReadingStore(atlas,camera(atlas.volume,atlas.home));
 const reading=store.current;
 const {layers,hiddenPolities}=reading;
@@ -1400,26 +1462,6 @@ function applyPeriod(period,originById,records=reading.book){
   }
 }
 
-// Classic scripts work under both file:// and HTTP. Only names from compiled indices are used.
-const packs=new Map(),requests=new Map();
-function registerPack(id,value){packs.set(id,value)}
-function loadPack(id){
-  if(!/^[a-zA-Z0-9-]+$/.test(id))return Promise.reject(Error('无效资料编号'));
-  if(packs.has(id))return Promise.resolve(packs.get(id));
-  if(requests.has(id))return requests.get(id);
-  const request=new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src='packs/'+id+'.js';
-    script.onload=script.onerror=()=>{
-      script.remove();
-      if(packs.has(id))resolve(packs.get(id));
-      else reject(Error('没有读到 packs/'+id+'.js，请检查离线包是否完整。'));
-    };
-    document.head.append(script);
-  }).finally(()=>requests.delete(id));
-  requests.set(id,request);
-  return request;
-}
 function safe(value){
   return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 }
@@ -1439,7 +1481,7 @@ async function quickLookup(input){
   dest.innerHTML='';
   if(!q||parseYear(q)!=null)return;
   try{
-    const db=await loadPack('library');
+    const db=await repository.pack('library');
     if(!dest.isConnected||q!==input.value.trim())return;
     const people=db.names.filter(p=>[p.name,...p.aliases].includes(q));
     dest.innerHTML=people.map(personButton).join('')+Object.values(db.events).flatMap(e=>e.entries)
@@ -1502,7 +1544,7 @@ async function openLibrary(query=libState.q,tab='全部'){
   const input=$('libQuery');
   input.value=query;input.focus();
   try{
-    const db=await loadPack('library');
+    const db=await repository.pack('library');
     if(view!==libraryView||!input.isConnected)return;
     const update=()=>{libState.q=input.value;libraryResults(db);modal.scrollTop=0};
     input.oninput=()=>{libState.limit=30;update()};
@@ -1519,9 +1561,9 @@ async function showPerson(id){
   dialog('人物资料','<div id="libProfile">正在读取人物资料…</div>');
   const el=$('libProfile');
   try{
-    const db=await loadPack('library'),item=db.names.find(p=>p.id===id);
+    const db=await repository.pack('library'),item=db.names.find(p=>p.id===id);
     if(!item)throw Error('人物编号未收录');
-    const pack=await loadPack('people-'+item.book);
+    const pack=await repository.pack('people-'+item.book);
     if(view!==libraryView||!el.isConnected)return;
     const p=pack.people[id];
     $('heading').textContent=p.name;
@@ -1654,12 +1696,12 @@ function source(key){
 }
 function topicMatch(topic,step,q){
   const site=reading.book.sites[step.site];
-  return [topic.id,topic.title,topic.tag,...topic.categories,...(step.people||[]).map(id=>reading.book.personNames[id]),step.actor,step.heading,topic.intro,packs.get('text')?.[topic.id]?.[topic.steps.indexOf(step)],site.name,site.modern,site.now,when(step),step.date]
+  return [topic.id,topic.title,topic.tag,...topic.categories,...(step.people||[]).map(id=>reading.book.personNames[id]),step.actor,step.heading,topic.intro,repository.peek('text')?.[topic.id]?.[topic.steps.indexOf(step)],site.name,site.modern,site.now,when(step),step.date]
     .some(t=>t?.toLowerCase().includes(q.toLowerCase()));
 }
 function textLookup(input,refresh){
-  if(!input.value.trim()||packs.has('text'))return;
-  loadPack('text').then(()=>{if(input.isConnected)refresh()}).catch(err=>{if(input.isConnected)$('quickLibrary').textContent=err.message});
+  if(!input.value.trim()||repository.peek('text'))return;
+  repository.pack('text').then(()=>{if(input.isConnected)refresh()}).catch(err=>{if(input.isConnected)$('quickLibrary').textContent=err.message});
 }
 function pickTopic(event){
   const btn=event.target.closest('[data-route]');
@@ -1912,7 +1954,7 @@ async function go(id,step,{read=false,auto=false}={}){
   if(!read&&location.hash!==hash)history[auto?'replaceState':'pushState'](null,'',hash);
   let next,records;
   try{
-    [next,records]=await Promise.all([loadPack('topic-'+entry.id),loadPack('period-'+entry.steps[number].volume)]);
+    [next,records]=await Promise.all([repository.pack('topic-'+entry.id),repository.pack('period-'+entry.steps[number].volume)]);
   }catch(err){
     if(task!==requestVersion)return;
     pause();

@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 
-const json=path=>JSON.parse(readFileSync('data/'+path+'.json','utf8'));
+import {json} from './files.mjs';
 const kinds=['文献记载','学术推定','地望有异','后世传说'];
 function readingPeriods({domains,start,last,places,states,royals,rulers,areas,variants,west,outposts,zones,title,overrides}){
   return {domains,start,last,places,states,royals,rulers,areas,variants,west,outposts,title,overrides,

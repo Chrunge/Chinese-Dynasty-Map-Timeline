@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {easternAtlas} from '../../tools/east-data.mjs';
 const read=file=>readFileSync(file,'utf8');
-const base=JSON.parse(read('data/atlas.json')),geo=JSON.parse(read('data/geography.json'));
+const base=JSON.parse(read('data/topics/atlas.json')),geo=JSON.parse(read('data/geography/geography.json'));
 const volumes=['spring','war'].map(v=>JSON.parse(JSON.stringify(easternAtlas(v,base,geo))));
 const atYear=vm.runInNewContext(read('src/west-period.js')+'\nwestPeriod');
 const at=y=>atYear(volumes[y>=476?0:1],y);
