@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1030" viewBox="0 0 1280 1030" role="img" aria-labelledby="title desc">
+<title id="title">山河纪年 · 七层架构</title>
+<desc id="desc">前六层支撑离线与在线阅读。第七层在运行前完成构建、校验和静态交付。历史数据中心包括疆域、政权、人物、事件、专题、地名、史源七库。</desc>
+<style>
+text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#1a3d3c}
+.number{font:700 22px Georgia,serif;fill:#9f4b34}
+.name{font-size:25px;font-weight:700}
+.detail{font-size:19px}
+.path{font-family:Consolas,"Microsoft YaHei",monospace;font-size:15px;fill:#526765}
+.dark text{fill:#fff9e7}
+.dark .number{fill:#f5cb90}
+.dark .path{fill:#c7ded5}
+</style>
+<rect width="1280" height="1030" fill="#f8f6ef"/>
+<path d="M56 36H1224" stroke="#bdbfb1"/>
+<text x="56" y="99" font-size="44" font-weight="700">山河纪年</text>
+<text x="263" y="97" font-size="30" fill="#a34a35">七层架构</text>
+<text x="1222" y="94" text-anchor="end" font-size="18">十二卷　／　历史专题　／　七库检索</text>
+<text x="60" y="150" font-size="16" letter-spacing="2">浏览器运行时</text>
+<text x="1220" y="150" font-size="16" text-anchor="end">阅读操作向下传递　·　数据和状态驱动界面更新</text>
+<g transform="translate(56 170)" class="row">
+<rect width="1168" height="86" rx="7" fill="#fffefa" stroke="#d4d6c9"/>
+<text x="26" y="50" class="number">01</text>
+<text x="92" y="52" class="name">阅读界面</text>
+<path d="M306 20V66" stroke="#acbbad"/>
+<text x="336" y="51" class="detail">历代地图　 ·　 专题与城濮　 ·　 历史资料库</text>
+<text x="1144" y="49" text-anchor="end" class="path">src/index.html　 styles/</text>
+<path d="M39 88V105m-5-5 5 5 5-5M61 105V88m-5 5 5-5 5 5" fill="none" stroke="#52807a" stroke-width="1.7"/>
+</g>
+<g transform="translate(56 278)" class="row">
+<rect width="1168" height="86" rx="7" fill="#fffefa" stroke="#d4d6c9"/>
+<text x="26" y="50" class="number">02</text>
+<text x="92" y="52" class="name">渲染与交互</text>
+<path d="M306 20V66" stroke="#acbbad"/>
+<text x="336" y="51" class="detail">地图标注　 ·　 时间轴　 ·　 史事详情　 ·　 搜索</text>
+<text x="1144" y="49" text-anchor="end" class="path">map/　timeline/　reader/　search/　topics/</text>
+<path d="M39 88V105m-5-5 5 5 5-5M61 105V88m-5 5 5-5 5 5" fill="none" stroke="#52807a" stroke-width="1.7"/>
+</g>
+<g transform="translate(56 386)" class="row">
+<rect width="1168" height="86" rx="7" fill="#fffefa" stroke="#d4d6c9"/>
+<text x="26" y="50" class="number">03</text>
+<text x="92" y="52" class="name">应用协调与状态</text>
+<path d="M306 20V66" stroke="#acbbad"/>
+<text x="336" y="51" class="detail">选年与切卷　 ·　 视野与图层　 ·　 播放与分享</text>
+<text x="1144" y="49" text-anchor="end" class="path">app/　state/</text>
+<path d="M39 88V105m-5-5 5 5 5-5M61 105V88m-5 5 5-5 5 5" fill="none" stroke="#52807a" stroke-width="1.7"/>
+</g>
+<g transform="translate(56 494)" class="row">
+<rect width="1168" height="86" rx="7" fill="#fffefa" stroke="#d4d6c9"/>
+<text x="26" y="50" class="number">04</text>
+<text x="92" y="52" class="name">历史业务</text>
+<path d="M306 20V66" stroke="#acbbad"/>
+<text x="336" y="51" class="detail">纪年换算　 ·　 政权变迁　 ·　 疆域筛选　 ·　 事件顺序</text>
+<text x="1144" y="49" text-anchor="end" class="path">domain/</text>
+<path d="M39 88V105m-5-5 5 5 5-5M61 105V88m-5 5 5-5 5 5" fill="none" stroke="#52807a" stroke-width="1.7"/>
+</g>
+<g transform="translate(56 602)" class="row">
+<rect width="1168" height="86" rx="7" fill="#fffefa" stroke="#d4d6c9"/>
+<text x="26" y="50" class="number">05</text>
+<text x="92" y="52" class="name">数据访问</text>
+<path d="M306 20V66" stroke="#acbbad"/>
+<text x="336" y="51" class="detail">分卷加载　 ·　 请求合并　 ·　 缓存　 ·　 关联查询</text>
+<text x="1144" y="49" text-anchor="end" class="path">repository/</text>
+<path d="M39 88V105m-5-5 5 5 5-5M61 105V88m-5 5 5-5 5 5" fill="none" stroke="#52807a" stroke-width="1.7"/>
+</g>
+<g transform="translate(56 710)" class="dark">
+<rect width="1168" height="86" rx="7" fill="#174c49" stroke="#174c49"/>
+<text x="26" y="50" class="number">06</text>
+<text x="92" y="52" class="name">历史数据中心</text>
+<path d="M306 20V66" stroke="#acbbad"/>
+<text x="336" y="51" class="detail">疆域　　政权　　人物　　事件　　专题　　地名　　史源</text>
+<text x="1144" y="49" text-anchor="end" class="path">data/　 →　 dist/history/</text>
+
+</g>
+<g transform="translate(56 868)" class="row">
+<rect width="1168" height="86" rx="7" fill="#f3e5d5" stroke="#d4d6c9"/>
+<text x="26" y="50" class="number">07</text>
+<text x="92" y="52" class="name">基础设施</text>
+<path d="M306 20V66" stroke="#acbbad"/>
+<text x="336" y="51" class="detail">构建与分包　 ·　 资料校验　 ·　 自动化测试　 ·　 发布</text>
+<text x="1144" y="49" text-anchor="end" class="path">tools/　tests/　.github/</text>
+
+</g>
+<text x="60" y="840" font-size="16" letter-spacing="2">构建与交付</text>
+<path d="M217 834H1220" stroke="#bdbfb1" stroke-dasharray="5 5"/>
+<text x="60" y="998" font-size="17">原始资料统一生成两套产物　·　网站按需加载静态分包　·　本地使用 SQLite 查询</text>
+<text x="1220" y="998" text-anchor="end" class="path">docs/ARCHITECTURE.md</text>
+</svg>

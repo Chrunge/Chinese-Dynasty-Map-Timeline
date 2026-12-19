@@ -78,8 +78,9 @@ export function historyCenter(periods,persons,events,journeys,places){
     }
     for(const s of v.states){
       const id=polity(s.id);
-      const row=tables.polities.get(id)||add('polities',id,s.name,{spans:[]});
+      const row=tables.polities.get(id)||add('polities',id,s.name,{spans:[],aliases:[]});
       const seats=v.variants.filter(p=>p.state===s.id);
+      row.aliases=[...new Set([...row.aliases,s.name,...seats.map(seat=>seat.name)].filter(name=>name&&name!==row.title))];
       const rulers=v.rulers.filter(r=>r.stateId===s.id);
       row.spans.push({volume,localId:s.id,name:s.name,start:Math.min(v.start,s.start),
         end:Math.max(v.last,(s.fall??v.last-1)+1),interruptions:s.interruptions||[],seats,rulers});
@@ -100,7 +101,7 @@ export function historyCenter(periods,persons,events,journeys,places){
       const siteId=e.site||volume+'/event/'+e.key;
       site(siteId,{name:e.site?tables.places.get(siteId)?.title||e.place:e.place,modern:e.modern,xy:e.xy});
       const polityIds=e.ids.map(polity);
-      event.accounts.push({volume,key:e.key,title:e.title,siteId,polityIds,date:e.date,paragraphs:e.paragraphs});
+      event.accounts.push({volume,key:e.key,title:e.title,siteId,polityIds,date:e.date,paragraphs:e.paragraphs,basis:e.how});
       link(event,'places',siteId);
       for(const id of polityIds)link(event,'polities',id);
       for(const id of e.people)link(event,'people',id);
@@ -116,13 +117,19 @@ export function historyCenter(periods,persons,events,journeys,places){
     }
     // Local activity areas have their own record type. They are never promoted to boundaries.
     for(const area of v.areas||[]){
-      const row=add('territories',volume+'/area/'+area.name,area.name,{volume,kind:'activity',shapes:[area.points],
-        owners:area.owners.map(([year,id])=>[year,id==='-'?null:polity(id)])});
-      for(const [,id] of area.owners)if(v.states.some(s=>s.id===id))link(row,'polities',polity(id));
+      // The shared Eastern Zhou table includes changes outside this volume.
+      // Carry forward only its initial owner and the changes within the displayed interval.
+      const initial=area.owners.findLastIndex(([year])=>year>=v.start);
+      const owners=area.owners.slice(Math.max(initial,0)).filter(([year])=>year>=v.last)
+        .map(([year,id])=>[Math.min(v.start,year),id==='-'?null:polity(id)]);
+      if(!owners.some(([,id])=>id))continue;
+      const row=add('territories',volume+'/area/'+area.name,area.name,{volume,kind:'activity',shapes:[area.points],owners});
+      for(const [,id] of owners)if(id)link(row,'polities',id);
       for(const ref of area.sources||[])link(row,'sources',volume+'/'+ref);
     }
     if(v.west)for(const [key,points] of Object.entries(v.zones)){
-      const row=add('territories',volume+'/fief/'+key,v.places.find(p=>p.id===key).name,{volume,kind:'fief',shapes:[points],
+      const {start,end}=tables.polities.get(polity(key)).spans.find(s=>s.volume===volume);
+      const row=add('territories',volume+'/fief/'+key,v.places.find(p=>p.id===key).name,{volume,start,end,kind:'fief',shapes:[points],
         outposts:v.outposts.filter(([id])=>id===key),relation:v.fiefs[key]});
       link(row,'polities',polity(key));
     }
@@ -138,6 +145,9 @@ export function validateHistory(tables){
       assert.equal(r.id,id);
       if(kind==='places')assert(r.xy?.length===2&&r.xy.every(Number.isFinite),id);
       if(kind==='polities')assert(r.spans.every(s=>s.start>=s.end),id);
+      if(kind==='territories')for(const [,owner] of r.owners||[]){
+        if(owner)assert(r.links.some(([k,key])=>k==='polities'&&key===owner),id+' 归属没有政权关联 '+owner);
+      }
       for(const [target,key] of r.links)assert(tables[target]?.has(key),kind+'/'+id+' 缺少关联 '+target+'/'+key);
     }
   }

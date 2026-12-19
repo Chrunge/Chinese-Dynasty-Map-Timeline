@@ -21,8 +21,7 @@ function mountBook(){
   for(const key of ['scaleYears','ticks','reigns'])$(key).replaceChildren();
   originById=new Map(reading.book.places.map(p=>[p.id,p]));
   marks=reading.book.sites.map(site=>{
-    addLabel('landmark',site.slice(1,3),site[0]);
-    const label=labels.at(-1);
+    const label=addLabel('landmark',site.slice(1,3),site[0]);
     if(site[5]){
       label.major=site[6];
       label.siteId=site[5];
@@ -56,7 +55,7 @@ function showYear(year,key,id,options={}){
 store.on('year',(_,options)=>{
   if(reading.place&&hiddenPolities.delete(reading.place.id)){
     if(reading.solo){reading.solo=null;hiddenPolities.clear()}
-    domainStamp++;
+    mapLayers.invalidate();
   }
   updateMap();
   if(reading.place?.historical)layers.cities=true;
@@ -85,7 +84,7 @@ readerHost.mount({
       $('legendMode').value='accent';
       hiddenPolities.clear();
       store.commit('legend',{accent:polity,solo:null});
-      domainStamp++;refresh();
+      mapLayers.invalidate();refresh();
     }
   },
   refresh(){

@@ -2,7 +2,9 @@
 
 [在线地图](https://chrunge.github.io/Chinese-Dynasty-Map-Timeline/) · [西周至清](https://chrunge.github.io/Chinese-Dynasty-Map-Timeline/west.html) · [历史专题](https://chrunge.github.io/Chinese-Dynasty-Map-Timeline/journeys.html#catalog) · [下载离线版](https://github.com/Chrunge/Chinese-Dynasty-Map-Timeline/releases/latest)
 
-按年份查看约前1046年至1912年2月12日的政权与地理变化。解压离线包或复制完整的 `dist` 目录，双击任一 HTML。请保留根目录的 HTML、JS、WebP 和完整的 `packs/` 子目录。地图阅读不需要联网，外部文献和《中国朝代时间线》链接需要联网。
+[七层架构图](docs/architecture.svg) · [架构说明](docs/ARCHITECTURE.md) · [七库与资料维护](docs/DATA.md) · [开发、测试与部署](docs/DEVELOPMENT.md)
+
+按年份查看约前1046年至1912年2月12日的政权与地理变化。解压离线包或复制完整的 `dist` 目录，双击任一 HTML。请保留根目录的 HTML、JS、WebP 和`packs/`、`history/` 两个完整子目录。地图阅读不需要联网，外部文献和《中国朝代时间线》链接需要联网。
 
 | 地图 | 时间 | 阅读入口 |
 | --- | --- | --- |
@@ -37,7 +39,7 @@
 - 短虚线圈出资料提及的主要地区。参见[西汉西域都护](dist/qin-han.html#year=60)、[盛唐边防](dist/sui-tang.html#year=CE742)、[明代西部卫所](dist/ming.html#year=CE1420)和[清代分区](dist/qing.html#year=CE1820)。方形代表治所，菱形代表军政管理，三角代表羁縻或宗属，空心方框代表周边势力，空心圆代表交往，斜纹代表争夺地。
 - 图录列明中国国家博物馆、国务院新闻办公室、教育部统编教材和香港特区政府教育局教学资料的具体出处。地图坐标和轮廓由项目概绘，未逐年复原全部边界。展示时段用于选图，留白不表示归属。战国七雄形势图取赵灭中山后、前290年河东等地易手前为阅读窗口。清代只列主要分区，东北、西北未据简图补画完整外缘。
 
-[疆域表](data/domains.json)与[分期补充表](data/frontiers.json)共101条。来源、范围、依据时段和地点分开维护。教材、博物馆和白皮书的说明各有侧重，条目所附国博分期介绍可供了解背景，具体事件另见本年详情。公元前年份用负数，公元后用正数，无公元零年。[构建校验](tools/domains.mjs) 负责转为项目纪年，检查政权存续、来源与坐标。用 `node tools/domains-browser.mjs` 检查图层、分期、出处和定位。
+[疆域表](data/territories/domains.json)与[分期补充表](data/territories/frontiers.json)共101条。来源、范围、依据时段和地点分开维护。教材、博物馆和白皮书的说明各有侧重，条目所附国博分期介绍可供了解背景，具体事件另见本年详情。公元前年份用负数，公元后用正数，无公元零年。[构建校验](tools/build/domains.mjs) 负责转为项目纪年，检查政权存续、来源与坐标。用 `node tests/browser/domains-browser.mjs` 检查图层、分期、出处和定位。
 
 ### 历史资料库
 
@@ -46,6 +48,7 @@
 - 搜“孔明”打开[诸葛亮](dist/west.html#person=tk-person-zhuge-liang)，沿相关专题进入五丈原，或从相关史事转到年表。人物链接可单独保存。
 - 搜“赤壁之战”，一张卡片可读秦汉与三国两卷，点专题会到[刘备专题第二站](dist/journeys.html#route=TK01&step=2)。
 - 搜“武昌”，在“地名”里区分今鄂州和今武汉。每张卡片下方可选分卷。年份表示该卷能定位的时段。
+- 搜“后凉”或“后梁”，从“政权”进入相应分卷。搜“魏地”，点“疆域”里三国卷的记录，可查看公元 238 年的形势图与出处。“史源”按卷别和用途区分引用。
 - 搜“1912年”查看史事与相关专题。查公元前年份时加“前”，例如“前632年”。
 
 ### 从通史进入一个年份
@@ -265,109 +268,10 @@
 
 ## 现代地图数据
 
-- 现代省级区划与城市点位据[阿里云 DataV 地理小工具](https://datav.aliyun.com/portal/school/atlas/area_selector)的公开数据整理。含 34 个省级行政区和 650 个中国现代地点，其中 278 个县级点集中在中原及周边 30 个地级市。台北、台中、高雄另补市区参考点。[补充地名表](data/medieval-modern.json)另收台南、马公和 9 个境外对照点，供三国至清各卷使用。采用近似坐标转换，统一投影后绘制。小岛礁以点示意。
+- 现代省级区划与城市点位据[阿里云 DataV 地理小工具](https://datav.aliyun.com/portal/school/atlas/area_selector)的公开数据整理。含 34 个省级行政区和 650 个中国现代地点，其中 278 个县级点集中在中原及周边 30 个地级市。台北、台中、高雄另补市区参考点。[补充地名表](data/places/medieval-modern.json)另收台南、马公和 9 个境外对照点，供三国至清各卷使用。采用近似坐标转换，统一投影后绘制。小岛礁以点示意。
 - 海岸与主要湖泊取自 Natural Earth 1:10m [陆地](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/)和[湖泊](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/)。古图沿用现代山地高程，复原区域内另绘海岸与水系。
 - 现代地名与界线为本地数据快照，供古今位置对读。公开发布前应核对区划时效、数据使用条件和地图审图要求。
 
-## 分卷架构与资料维护
+## 本地维护
 
-[分卷目录](data/volumes.json) 控制先后顺序和数据读取方式。修改后在构建时检查衔接、逐年任期和地块归属。各地图页面加载共用的 `map-data.js`，内部含全卷目录和[无损编码的底图路径](tools/paths.mjs)。时间卷分别加载本卷的 `*.data.js` 和 `*.territory.js`。[分卷切换](src/runtime.js) 缓存已读分卷，等两部分到齐后更新地图，重复请求只采用最后一次选卷。在线链接仍以分卷文件名定位，本地跨卷用 `#year=CE238&volume=three-kingdoms` 记录。两种方式都可刷新或后退。
-
-[时间轴](src/axis.js) 管理选年和跨卷播放，[大事记](src/events.js) 负责右栏和地点提示，[图例与菜单](src/workspace.js) 管理政权显示。[疆域绘制](src/domains.js) 根据时间段筛选记录，政权显隐同时作用于色块、边线和标注。
-
-专题目录先读站点摘要。打开一站时才读取该篇正文和当站分卷的底图。目录查词按需读取全文检索包，查全库和看人物分别读取索引与人物分包。目录不加载地形图。地图根据视野选用 `national-map.webp` 或 `region.webp`，放大后按需载入高清地形和中原局部图。
-
-| 环节 | 资料与职责 |
-| --- | --- |
-| 纪年 | [秦汉快照](data/qin-han-timeline.json) 保存 38 条任期、26 项史事和对应书目。同步时解析实际承位日期引用 |
-| 分期和政权 | [秦汉卷](data/qin-han.json) 指定起止、阶段、年表主体、政权与驻地变动。每条政权的起止都包含当年 |
-| 地理资料 | [地名库](data/gazetteer.json) 用稳定编号连接异名、今地、坐标、显示时段与[参考书目](data/historical-sources.json) |
-| 版图 | [地区与归属](data/qin-han-lands.json) 按时间先后记录变化，地区可共用一组变化。归属为 `-` 时留白 |
-| 史事与专题 | [史事](data/qin-han-events.json) 用地名编号定位，`entry` 引用时间线编号，地图补入事件填写 `source`。秦汉专题按站引用史事，参考 [H02](data/topics/H02.json) |
-| 校验与渲染 | [数据装配](tools/han-data.mjs) 连接各表，[分卷校验](tools/volume.mjs) 核对时间、地名、归属与引用。[年份与政权计算](src/west-period.js) 由地图、专题和测试共用，[跨卷导航](src/navigation.js) 管理年份与地点跳转 |
-
-三国至清采用 `medieval`，由 [八卷数据装配](tools/medieval.mjs) 读取各卷的分期、史事及同名的 `-timeline.json` 纪年快照。以[宋辽金](data/liao-jin-song.json)为例，`events` 使用公元年份，专题保存在独立的 [topics](data/topics) 目录。调整地点或年代后，年表与专题一起更新。八卷共有 344 条任期记录。上游将多件史事合为一条时，地图选其中一件按年定位，同组其他节点另行编写。专题用 `source` 指定站点书目，见 [Q08](data/topics/Q08.json)。
-
-- [地名](data/medieval-places.json)记录时段、异名、今地和坐标。[政权](data/medieval-states.json)按年份列出名称和代表驻地。
-- [地区](data/medieval-lands.json)记录色块和历次归属，按公元年份递增。修改共用地区会影响所有覆盖该年的分卷。补充书目见[参考文献](data/medieval-references.json)。
-
-若采取单卷独立维护，可参照秦汉，在分卷目录登记 `chronology` 并提供同名的分卷、纪年快照、地区和事件文件。书写年份时显式使用“前221”或“公元25”。上游快照与内部计算沿用《中国朝代时间线》的连续坐标，前1年为 1，公元1年为 0，公元2年为 -1。链接中的正整数仍指公元前，公元年份使用 `CE` 前缀。旧三卷的原件保留原格式，经适配后共用计算和渲染。
-
-### 资料库如何连接地图
-
-```mermaid
-flowchart TD
-  A[中国朝代时间线] -->|按需同步| B[纪年与人物快照]
-  B --> C[分卷装配与人物索引]
-  D[地名与异名、分期、政权和史事] --> C
-  C --> E[统一事件编号与日期]
-  F[专题目录及每篇站点和路径] --> G[装配专题与核对史源]
-  E --> G
-  G --> H[生成地图、人物、史事与专题的双向引用]
-  H --> I[十二卷年表与专题目录]
-  H --> J[资料库索引、人物、专题、分卷底图和检索包]
-  I -->|按需加载| J
-```
-
-| 编辑内容 | 维护位置和规则 |
-| --- | --- |
-| 人物 | [人物快照](data/people.json) 从十套资料同步，750 条人物记录按编号合并为 707 项。[人物补充](data/identities.json) 保存异名及地图独立收录的 8 人，包括徐霞客、马谡、拔都、旭烈兀和张巡。履历中的 `reference` 单列相关年表条目和年份，人物在场须另有依据。 |
-| 史事 | [史事对照](data/events.json) 的 `groups` 明列同一事件的各卷地址，`id` 须为其中之一。分卷原有链接保持独立。`details` 可加人物编号和日期。 |
-| 时间 | [日期处理](tools/chronology.mjs) 支持公历年、月、日及区间。用 `calendar: "gregorian"`、`from`、可选的 `to` 和 `approx`。15 件史事标到月或日。只有年份的条目保留编辑位置，旧历原文留在叙述里。 |
-| 地名 | [地名对照](data/locations.json) 以 12 组地点编号串联各卷的相关地名。先秦都邑从当年有效的政权驻地生成。异地同名分别保存，迁都时在对应分卷调整驻地与时段。 |
-| 检索 | [资料装配](tools/library.mjs) 编译双向引用和离线分包。[资料库界面](src/library.js) 负责检索、人物详情与分包读取。 |
-
-### 新增或校订专题
-
-1. 在[篇目清单](data/topics/index.json) 的 `files` 登记编号，新建同名 JSON。可参照[柏举之战](data/topics/B15.json)或[辛亥革命](data/topics/Q08.json)。填写 `id`、`title`、`tag`、`intro`、`categories`、`people`、`tracks`、`steps` 和 `paths`。无对应资料的列表用空数组。
-2. 每站写明分卷 `volume`、主体 `actor`、出处 `source` 和史料标记 `kind`。用 `event` 引用本卷史事，可继承年份、标题、正文、地点和相关人物。先秦地点与书目见[共用资料](data/journeys.json)。缺少默认值时补齐 `year`、`site`、`heading`、`story`。站点年份使用内部连续坐标，从早到晚递减，同年可重复。
-3. 站点 `people` 引用人物编号。`approx` 表示约年，`date` 可写阶段。`evidence` 可分别说明 `time`、`place` 与 `presence`。人物参与、指挥与本人抵达分别判断。
-4. 在 `paths` 中用 `from`、`to` 指定站号，从 1 起算。`track` 是线索序号，从 0 起算。`type` 选 `journey`、`military` 或 `association`。前两类的 `certainty` 取 `inferred` 或 `documented`，关联取 `context`。每段 `sources` 引用篇内书目。没有关系的站点可不连，同地重访共用地点编号。
-5. [专题地名和书目](data/topic-atlas.json) 收录分卷地名库之外的站点。每个地点需要坐标、今地说明和可供对照的现代城市。境外城市见[现代地点补充](data/medieval-modern.json)。仅见于专题的地名会从资料库直接打开该站。
-6. 选读专题用 `tag` 指定分组，`related` 列出对读篇号，构建时生成反向链接。路径可用 `via` 记录依次经过的地点，每项为地点名、经度、纬度。例见[玄奘西行](data/topics/ST06.json)。采用欧亚底图的专题设置 `map` 为 `eurasia`。[欧亚河湖数据](data/eurasia.json) 随该专题加载。准备好 Natural Earth 缓存后可运行 `python tools/eurasia.py` 重新生成。
-7. [专题装配](tools/journeys.mjs) 核对地点、时序、文献、路径和史事。[目录](src/catalog.js) 负责筛选与搜索，[阅读页](src/journeys.js) 负责站点、图层和播放。更改站序后核对已有链接，并按下节验证。
-
-## 修改与验证
-
-使用 Node.js 22 或更高版本，在项目根目录运行以下命令。普通构建不需要安装依赖。
-
-```sh
-node build.mjs
-node --test
-node build.mjs --check
-```
-
-有相邻的《中国朝代时间线》项目时，用 `node tools/sync-han.mjs --check` 对照其 `data/qin-han.json`。更新时运行 `node tools/sync-han.mjs`，核对快照后重新构建和测试。两条命令都可在末尾传入其他路径。
-
-三国至清运行 `node tools/sync-medieval.mjs --check`，核对相邻项目的八卷资料。更新时运行 `node tools/sync-medieval.mjs`，再复查各卷史事编号、年份与专题引用。两个命令都可在末尾传入上游数据目录。
-
-西周纪年快照保存在 [data/west-timeline.json](data/west-timeline.json)，含 15 条轨道和 83 个在位或执政区间。东周快照保存在 [data/east-timeline.json](data/east-timeline.json)。普通构建只用本项目内的资料。核对上游时间线时运行 `node tools/sync-west.mjs --check`。更新快照时运行 `node tools/sync-west.mjs`，再重新构建和测试。两条命令默认只读相邻的 `../02-中国朝代时间线/data/atlas.json`，也可在命令末尾传入其他来源文件路径。
-
-运行 `node tools/sync-people.mjs --check` 核对人物、履历与出处。更新时运行 `node tools/sync-people.mjs`，可在末尾传入上游数据目录。保留手工维护的异名和对照表，再重新构建并运行测试。
-
-### 其他数据与界面
-
-- [data/west.json](data/west.json) 保存西周图的史事叙述、地望、王世说明和分期变化。`tools/west-data.mjs` 在构建时把它与纪年快照合并。
-- [data/west-fiefs.json](data/west-fiefs.json) 记录分封关系与补绘地区。[data/east-lands.json](data/east-lands.json) 记录都邑与地区归属，按公元前年份从大到小排列，归属值 `-` 表示暂停着色。[data/east-events.json](data/east-events.json) 按原史事编号定位。[data/chapters.json](data/chapters.json) 保存分期与补入节点。
-- [data/atlas.json](data/atlas.json) 保存史事、列国、活动区域、水道和山名。坐标按经度、纬度排列。`xy` 表示地点，`label` 只调整国名排版。修改资料请保留现有标识，以便旧链接继续使用。
-- [data/landscape.json](data/landscape.json) 管理专题、史源、古湖泽、晋在河内的地块和现代水道补线。修改 [data/coast.json](data/coast.json) 的岸带后，运行 `python tools/hydrology.py` 重新裁切现代陆地并生成 `data/hydrology.json`。该流程同时执行 `tools/geography.py`。
-- [src](src) 中的 HTML 和 CSS 负责版面，`geometry.js` 负责投影及视野，`basemap.js` 绘制多级地形、海岸与区划，`map.js` 负责图层、标注和手势，`dialogs.js` 共用查找和弹窗。`reader.js` 管理春秋四幕，`west-period.js` 按年份筛选十二卷资料，`territory.js` 管理分封与版图查阅，`west.js` 联动时间线与地图。
-- [build.mjs](build.mjs) 校验资料并生成 [dist](dist)。请修改源文件后重新构建。
-- [tests](tests) 检查史事关联、投影、缩放、比例尺、分卷一致性及全时段纪年。`node tools/runtime-browser.mjs` 在本机模拟网站并直接打开离线版，检查跨卷、前进后退、时间轴、图例、网络失败及重试。已安装 Chrome 与 Playwright 的开发环境可另运行 `node tools/browser.mjs`，复查城濮专题的桌面和窄屏操作，运行 `node tools/west-browser.mjs`、`node tools/east-browser.mjs`、`node tools/han-browser.mjs` 及 `node tools/medieval-browser.mjs` 复查十二卷时间线的 1440×900、1280×720、1024×768 三种桌面视口。运行 `node tools/journeys-browser.mjs` 复查 69 篇专题的 496 站、分类与时期筛选、播放、链接和年表往返。运行 `node tools/library-browser.mjs` 检查人物异名、同名地望、跨卷跳转、检索、路线开关和按需加载。截图在 `.validation`，该目录也可存放离线包与备份。
-
-## 地形和地理数据重建
-
-[AWS Terrain Tiles / Mapzen](https://registry.opendata.aws/terrain-tiles/) 的 237 块高程栅格分三级绘制，使用 Web Mercator 投影。全国底图 `overview.webp` 为 6656 × 5120，列国图 `relief.webp` 为 4608 × 4096，中原局部 `central.webp` 为 3584 × 2560。`tools/relief.py` 还生成全国和区域两张预览图。海岸线、省级界线及地名由 [tools/geography.py](tools/geography.py) 转换成 `data/geography.json`，构建时写入网页。
-
-日常修改无需重建地形。重建时准备 Python、NumPy、Pillow、Shapely、pyshp，按顺序执行以下命令。下载文件按 [SHA-256 清单](tools/elevations.json) 校验。
-
-```sh
-python tools/download.py
-python tools/relief.py
-python tools/hydrology.py
-node build.mjs
-```
-
-[地形数据署名](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
-
-Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data courtesy of the U.S. National Oceanic and Atmospheric Administration.
+在项目根目录运行 `node build.mjs` 生成网页，`node --test` 运行测试。要同时生成七份本地 SQLite 文件，使用 Node.js 24 运行 `node build.mjs --sqlite`。详见[开发手册](docs/DEVELOPMENT.md)。

@@ -40,7 +40,7 @@ for(const [width,height] of [[1440,900],[390,844],[320,568]]){
    const coastView=await transform();
    const onLand=()=>p.evaluate(()=>{
      const [x,y]=project([121.5,31.24]),ctx=document.createElement('canvas').getContext('2d');
-     return [shapes.coast,shapes.oldCoast,shapes.changed].map(path=>ctx.isPointInPath(path,x,y,'evenodd'));
+     return [geo.coast,geo.oldCoast,geo.changed].map(path=>ctx.isPointInPath(new Path2D(path),x,y,'evenodd'));
    });
    assert.deepEqual(await onLand(),[true,false,true]);
    for(const id of ['ancient','modern','compare']){
@@ -87,7 +87,7 @@ for(const [width,height] of [[1440,900],[390,844],[320,568]]){
    await tap('#results button >> nth=0');
    await get('.today.primary:visible').waitFor();
    assert.equal(await get('.today.primary:visible').innerText(),'乌鲁木齐');
-   assert.ok(await p.evaluate(()=>[...places.values(),...atlas.events].every(item=>cities.some(c=>c.name===reference[item.id||item.key]))));
+   assert.ok(await p.evaluate(()=>[...places.values(),...atlas.events].every(item=>cities.some(c=>c.name===referenceCity({book:atlas,place:item.id?item:null,chapter:item})))));
    await tap('#home');await tap('[data-mode="ancient"]');
  }
  for(const [i,key] of ['taoqiu','chengpu','jiantu','wen'].entries()){

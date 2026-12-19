@@ -7,8 +7,7 @@ function colorFiefs(){
   if(!reading.book.west)return;
   for(const [id,p] of places){
     const tone=layers.fiefs?relations[fiefAt(id)[0]]:p.color;
-    areaPaths.get(id)?.setAttribute('fill',tone);
-    nationLabels.get(id).style.setProperty('--tone','color-mix(in srgb,'+tone+' 74%, #111 26%)');
+    mapLayers.color(id,tone);
   }
   $('fiefKey').hidden=!layers.fiefs||reading.mode==='modern';
 }

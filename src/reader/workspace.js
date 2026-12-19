@@ -53,7 +53,7 @@ $('legendFold').onclick=()=>{
 };
 function resetPolities(){
   reading.solo=null;
-  hiddenPolities.clear();reading.accent=null;domainStamp++;
+  hiddenPolities.clear();reading.accent=null;mapLayers.invalidate();
   refresh();
 }
 $('restore').onclick=resetPolities;
@@ -70,7 +70,7 @@ $('countries').onclick=e=>{
     case 'accent':reading.accent=reading.accent===id?null:id;break;
     default:if(!hiddenPolities.delete(id))hiddenPolities.add(id);
   }
-  domainStamp++;refresh();
+  mapLayers.invalidate();refresh();
 };
 let legendKey='';
 function refreshPolities(){
@@ -78,34 +78,30 @@ function refreshPolities(){
   $('polityLegend').hidden=reading.mode==='modern';
   const current=[...reading.period.active.values()];
   if(reading.solo&&(!reading.period.active.has(reading.solo)||$('legendMode').value!=='solo')){
-    reading.solo=null;hiddenPolities.clear();domainStamp++;
+    reading.solo=null;hiddenPolities.clear();mapLayers.invalidate();
   }
   if(reading.solo){
     hiddenPolities.clear();
     for(const p of current)if(p.id!==reading.solo)hiddenPolities.add(p.id);
   }
-  if(reading.accent&&!reading.period.active.has(reading.accent)){reading.accent=null;domainStamp++}
+  if(reading.accent&&!reading.period.active.has(reading.accent)){reading.accent=null;mapLayers.invalidate()}
   const key=current.map(p=>p.id+p.name+p.color).join('/')+layers.fiefs+(reading.book.west&&reading.period.year===770);
   if(legendKey!==key){
     legendKey=key;
     $('countries').innerHTML=current.map(p=>'<button data-id="'+p.id+'">'+dot(p)+p.name+'</button>').join('');
   }
   $('legendFold').textContent=reading.period.phase?.name||reading.book.title;
-  const outlines=layers.domains?domainRows.filter(r=>r.record.kind==='map'):[];
-  const keyRow=outlines[0]||domainRows.find(r=>r.record.kind==='line'||r.record.kind==='contested');
-  $('legendType').textContent=layers.domains&&keyRow?domainDate(keyRow.record)+' · '+domainKinds[keyRow.record.kind]+' ↗':reading.book.domains?'疆域图录 ↗':'分封关系 ↗';
+  const outlines=layers.domains?mapLayers.entries.filter(r=>r.kind==='map'):[];
+  const keyRow=outlines[0]||mapLayers.entries.find(r=>r.kind==='line'||r.kind==='contested');
+  $('legendType').textContent=layers.domains&&keyRow?domainDate(keyRow)+' · '+domainKinds[keyRow.kind]+' ↗':reading.book.domains?'疆域图录 ↗':'分封关系 ↗';
   for(const btn of $('countries').children){
     const id=btn.dataset.id,visible=!hiddenPolities.has(id);
     const picked=reading.accent===id;
     btn.setAttribute('aria-pressed',$('legendMode').value==='accent'?picked:visible);
     btn.classList.toggle('muted',!visible);
     btn.classList.toggle('highlight',picked);
-    const path=areaPaths.get(id),name=nationLabels.get(id);
-    if(path){
-      path.style.display=visible?'':'none';
-      path.style.opacity=picked ? .72 : reading.accent ? .1 : outlines.some(row=>row.record.state===id) ? .06 : reading.place?.id===id ? .55 : .33;
-    }
-    name.style.opacity=!reading.accent||picked?'1':'.42';
+    const opacity=picked ? .72 : reading.accent ? .1 : outlines.some(row=>row.state===id) ? .06 : reading.place?.id===id ? .55 : .33;
+    mapLayers.emphasis(id,visible,opacity,reading.accent&&!picked);
   }
   $('association').style.display=hiddenPolities.has('zhou')?'none':'';
 }

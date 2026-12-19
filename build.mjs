@@ -1,3 +1,5 @@
+import {validateArchitecture} from './tools/validate/architecture.mjs';
+import {scriptsFor} from './tools/build/scripts.mjs';
 import {historyCenter,kinds} from './tools/build/history.mjs';
 import {packPath,unpackPath} from './tools/build/paths.mjs';
 import {attachDomains} from './tools/build/domains.mjs';
@@ -11,6 +13,7 @@ import {easternAtlas} from './tools/build/east-data.mjs';
 import {westernAtlas} from './tools/build/west-data.mjs';
 import {readFileSync,writeFileSync,copyFileSync,mkdirSync} from 'node:fs';
 import {validate} from './tools/validate/validate.mjs';
+validateArchitecture();
 const read=file=>readFileSync(file,'utf8').replaceAll('\r\n','\n');
 const data=JSON.parse(read('data/topics/atlas.json'));
 const landscape=JSON.parse(read('data/geography/landscape.json'));
@@ -51,8 +54,7 @@ const volumes=[...Object.entries(periods),['journeys',journeys]];
 function render(atlas){
  const timed=!!atlas.timeline;
 
- const viewScripts=atlas.journeys?['topics/catalog','topics/stops','topics/routes']:timed?['app/routing','reader/territory','domain/sequence','timeline/axis','reader/events','reader/workspace','timeline/sections','app/playback','search/volume','reader/detail','app/controller']:['topics/chengpu'];
- const parts=['shared/dom','domain/period','domain/cartography','app/navigation','map/geometry','state/store','domain/selection','repository/history','repository/scripts','app/session','app/reader-host','map/domains','map/basemap','map/labels','map/renderer','map/gestures','reader/domains','search/library','reader/dialogs',...viewScripts];
+ const page=atlas.journeys?'routes':timed?'timeline':'chengpu';
  let html=read('src/index.html');
  const current=atlas===data?journeys:atlas;
  const picker='<select id="volumePicker" aria-label="朝代与专题">'+volumes.map(([id,v])=>
@@ -90,7 +92,7 @@ function render(atlas){
  }
  return html.replace('/* STYLE */',()=>read('src/styles/map.css')+read('src/styles/library.css')+(atlas.journeys?read('src/styles/journeys.css'):timed?read('src/styles/volumes.css')+read('src/styles/timeline.css')+read('src/styles/workspace.css'):''))
  .replaceAll('VOLUME.data.js',(atlas.volume||'index')+'.data.js')
- .replace('/* APP */',()=>parts.map(file=>read('src/'+file+'.js')).join('\n'));
+ .replace('/* APP */',()=>scriptsFor(page,read));
 }
 if(!process.argv.includes('--check'))mkdirSync('dist/packs',{recursive:true});
 function pack(id,payload){
@@ -126,6 +128,10 @@ const directory=Object.values(periods).map(book=>{
  const {volume,title,start,last,events}=book;
  return {volume,title,start,last,bands:bandsFor(book),events:events.map(({year,key,eventId})=>[year,key,eventNumber.get(eventId)])};
 });
+// Keep the seven-way search directory small. Load a full record only when opened.
+libraryIndex.lookup=Object.fromEntries(['polities','territories','sources'].map(kind=>[
+  kind,[...center[kind].values()].map(({id,title,aliases})=>[id,title,...(aliases||[])])
+]));
 pack('library',libraryIndex);
 for(const [book,payload] of Object.entries(profiles))pack('people-'+book,payload);
 const placeIndex=places.rows;

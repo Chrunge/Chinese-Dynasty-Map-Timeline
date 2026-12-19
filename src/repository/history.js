@@ -40,6 +40,6 @@ function createHistoryRepository({load,packs,bookTable,territoryTable,directory}
     const row=await get(kind,id);
     return Promise.all((row?.links||[]).filter(([k])=>!target||k===target).map(([k,key])=>get(k,key)));
   }
-  return Object.freeze({volume,pack,get,search,related,peek:id=>packs.get(id)});
+  return Object.freeze({volume,pack,get,search,related,loaded:()=>[...packs.keys()],peek:id=>packs.get(id)});
 }
 if(typeof module!=='undefined')module.exports={createHistoryRepository};

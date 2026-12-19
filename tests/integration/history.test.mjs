@@ -14,9 +14,11 @@ for(const kind of kinds){
 }
 test('七库可独立加载，全部关联有目标，区域与疆界分开计数',()=>{
   validateHistory(tables);
-  assert.deepEqual(kinds.map(k=>tables[k].size),[682,125,715,458,69,769,1542]);
+  assert.deepEqual(kinds.map(k=>tables[k].size),[668,126,715,458,69,769,1542]);
   const sketches=[...tables.territories.values()].filter(r=>!['activity','fief'].includes(r.kind));
   assert.equal(sketches.length,101);
+  assert(!tables.territories.has('spring/area/中山'));
+  assert(tables.territories.has('war/area/中山'));
   const missing=new Map(tables.people);
   missing.delete('person-099');
   assert.throws(()=>validateHistory({...tables,people:missing}),/people\/person-099/);
@@ -26,6 +28,9 @@ test('跨卷同号分开、同一事件合并，保留卷内地址',()=>{
     ['chengjia',['qin-han']],['shu-han',['three-kingdoms']]]){
     assert.deepEqual(tables.polities.get(id).spans.map(s=>s.volume),volumes);
   }
+  assert.equal(tables.polities.get('later-liang-lu').title,'后凉');
+  assert.equal(tables.polities.get('later-liang').title,'后梁');
+  assert.equal(tables.territories.get('war/area/曹地').owners[0][1],'song');
   const battle=tables.events.get('qin-han/liu-qh-067-ce208');
   assert.equal(battle.title,'赤壁之战');
   assert.deepEqual(battle.accounts.map(a=>a.volume),['qin-han','three-kingdoms']);

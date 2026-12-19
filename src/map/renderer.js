@@ -84,7 +84,9 @@ function addLabel(type,xy,text,record,angle=0){
     if(type==='nation')el.style.setProperty('--tone','color-mix(in srgb,'+record.color+' 68%, #111 32%)');
   }else if(type!=='landmark')el.style.setProperty('--angle',angle+'deg');
   $('labels').append(el);
-  labels.push({el,type,record,text,angle,xy:project(xy)});
+  const label={el,type,record,text,angle,xy:project(xy)};
+  labels.push(label);
+  return label;
 }
 function mountLabels(){
   for(const e of readerHost.data.events)addLabel('site',e.xy,e.place,e);
@@ -212,3 +214,22 @@ function paintPeriod({table,entries,regions}){
     }
   }
 }
+
+const mapLayers=Object.freeze({
+  get entries(){return domainRows.map(row=>row.record)},
+  get table(){return domainTable},
+  get continental(){return !!continental},
+  invalidate(){domainStamp++},
+  color(id,tone){
+    areaPaths.get(id)?.setAttribute('fill',tone);
+    nationLabels.get(id).style.setProperty('--tone','color-mix(in srgb,'+tone+' 74%, #111 26%)');
+  },
+  emphasis(id,visible,opacity,dim){
+    const path=areaPaths.get(id);
+    if(path){
+      path.style.display=visible?'':'none';
+      path.style.opacity=opacity;
+    }
+    nationLabels.get(id).style.opacity=dim?'.42':'1';
+  }
+});

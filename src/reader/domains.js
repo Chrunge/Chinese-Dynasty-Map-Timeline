@@ -4,9 +4,9 @@ function domainGuide(){
 }
 function domainSummary(){
   if(!reading.book.domains)return '';
-  const title=domainRows.map(r=>r.record.name).join('、');
-  const note=domainRows.some(r=>['map','line'].includes(r.record.kind))?'实线或点划线 · 形势图概绘':
-    domainRows.some(r=>r.paths.length)?'短虚线 · 地区概略':'标记 · 地望参照';
+  const title=mapLayers.entries.map(r=>r.name).join('、');
+  const note=mapLayers.entries.some(r=>['map','line'].includes(r.kind))?'实线或点划线 · 形势图概绘':
+    mapLayers.entries.some(r=>r.areas.length)?'短虚线 · 地区概略':'标记 · 地望参照';
   return '<div class="domainPanel"><button id="domainDetails">疆域与设治 · '+(title?'查依据':'本卷图录')+' →</button>'+
     (title?'<button id="domainOverview">看全图</button><small>'+note+'<br>'+title+'</small>':'<small>查看本卷有资料的年份</small>')+'</div>';
 }
@@ -15,8 +15,8 @@ function domainDate(r){
 }
 function openDomains(selected){
   readerHost.stop();
-  const table=domainTable||reading.book.domains;
-  const visible=domainRows.map(r=>r.record);
+  const table=mapLayers.table||reading.book.domains;
+  const visible=mapLayers.entries;
   const rows=selected?[selected]:[...visible,...table.entries.filter(r=>!visible.includes(r))];
   const year=reading.book.journeys?reading.route.steps[reading.index].year:reading.period.year;
   dialog(westYear(year)+' · 疆域与设治',domainGuide()+

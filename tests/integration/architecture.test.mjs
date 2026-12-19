@@ -1,3 +1,4 @@
+import {validateSource,validateArchitecture} from '../../tools/validate/architecture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
@@ -20,13 +21,12 @@ test('兼容十二卷、首页、城濮与专题入口，离线脚本路径全�
  assert.equal(packs.filter(n=>n.startsWith('topic-')).length,69);
  assert.equal(packs.filter(n=>n.startsWith('period-')).length,12);
 });
-test('历史计算与数据访问不能反向引用界面，领域层不执行 I/O',()=>{
- const files=readdirSync('src',{recursive:true}).map(f=>f.replaceAll('\\','/'));
- for(const path of files.filter(f=>/^(domain|repository|state)\/.*\.js$/.test(f))){
-   const code=read('src/'+path).replace(/^\s*\/\/.*$/gm,'');
-   assert.doesNotMatch(code,/from ['"][^'"]*(?:reader|map|app|timeline|topics|search)\//,path);
-   if(!path.startsWith('repository/'))assert.doesNotMatch(code,/\b(document|window|fetch|loadPack|localStorage|history|location)\b|\$\('/,path);
- }
+test('所有脚本都有入口且三种页面分别通过语法与层级校验',validateArchitecture);
+test('拒绝反向依赖和绕开仓库直接加载资料',()=>{
+  for(const [file,code] of [['map/bad','goYear(1)'],['domain/bad','document.body'],['state/bad','repository.get(id)'],
+    ['reader/bad',"document.createElement('script')"],['timeline/bad','reading.book.west'],['repository/bad','showYear(1)']]){
+    assert.throws(()=>validateSource(file,code));
+  }
 });
 test('旧分享记录中的事件编号、地名和关联目标可用',()=>{
  const ids=new Set();

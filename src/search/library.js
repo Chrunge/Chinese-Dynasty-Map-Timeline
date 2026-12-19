@@ -6,7 +6,7 @@ function bookLink(entry){
   return '<a class="libRow" href="'+entry.url+'">'+safe(entry.title)+'<small>'+safe(entry.place)+' · '+volumes.find(v=>v.volume===entry.volume).title+' ↗</small></a>';
 }
 function libraryEntry(){
-  return '<button class="openLibrary" data-library>查全库 · 人物、史事、专题与历代地名 →</button><div id="quickLibrary"></div>';
+  return '<button class="openLibrary" data-library>查全库 · 人物、史事、地名等七类资料 →</button><div id="quickLibrary"></div>';
 }
 async function quickLookup(input){
   const dest=$('quickLibrary'),q=input.value.trim();
@@ -63,6 +63,13 @@ function libraryResults(db){
   for(const g of placeGroups)if(match(g.label))relatedNames.add(g.id);
   const locations=[...direct,...placeIndex.filter(p=>relatedNames.has(p.lineage)&&!direct.includes(p))];
   sections.地名=placeCards(locations,year);
+  for(const [tab,kind] of Object.entries(extraCollections)){
+    const list=db.lookup[kind].filter(terms=>terms.some(match));
+    sections[tab]=list.map(([id,title,...aliases])=>{
+      const hint=kind==='polities'?aliases.join('、'):sourceScope(id);
+      return '<button class="libRow" data-kind="'+kind+'" data-record="'+safe(id)+'">'+safe(title)+'<small>'+safe(hint)+' →</small></button>';
+    });
+  }
   const all=libState.tab==='全部';
   $('libTabs').innerHTML=['全部',...Object.keys(sections)].map(k=>'<button data-tab="'+k+'" aria-pressed="'+(k===libState.tab)+'">'+k+(all||!sections[k]?'':' '+sections[k].length)+'</button>').join('');
   $('libList').innerHTML=Object.entries(sections).filter(([k,rows])=>(all||k===libState.tab)&&rows.length)
@@ -83,6 +90,8 @@ async function openLibrary(query=libState.q,tab='全部'){
     input.oninput=()=>{libState.limit=30;update()};
     $('libTabs').onclick=e=>{if(e.target.dataset.tab){libState.tab=e.target.dataset.tab;libState.limit=30;update()}};
     $('libList').onclick=e=>{
+      const button=e.target.closest('[data-record]');
+      if(button)return showRecord(button.dataset.kind,button.dataset.record);
       const k=e.target.dataset.more;
       if(k){libState.limit=libState.tab===k?libState.limit+30:30;libState.tab=k;libraryResults(db)}
     };

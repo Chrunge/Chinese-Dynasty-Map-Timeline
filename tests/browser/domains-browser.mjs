@@ -22,7 +22,7 @@ try{
  await click('#domainOverview');
  await p.waitForTimeout(380);
  await p.screenshot({path:'.validation/dom238.png'});
- assert.equal(await p.evaluate(()=>domainRows.filter(r=>r.record.kind==='map').length),3);
+ assert.equal(await p.evaluate(()=>mapLayers.entries.filter(r=>r.kind==='map').length),3);
  await click('#layers');await click(button);await loc('.domainLabel:visible').first().waitFor({state:'hidden'});
  assert.equal(await loc('.domainLabel:visible').count(),0);
  assert.equal(await loc(button).getAttribute('aria-pressed'),'false');
@@ -33,9 +33,9 @@ try{
  await click('#close');await click('#closeDetail');
  await click('#territory');await click('#content .domainMore');await click('.domainNote:first-of-type button');
  await open('three-kingdoms','CE239');
- assert.equal(await p.evaluate(()=>domainRows.some(r=>r.record.kind==='map')),false);
+ assert.equal(await p.evaluate(()=>mapLayers.entries.some(r=>r.kind==='map')),false);
  await open('three-kingdoms','CE238');
- assert.equal(await p.evaluate(()=>domainRows.filter(r=>r.record.kind==='map').length),3);
+ assert.equal(await p.evaluate(()=>mapLayers.entries.filter(r=>r.kind==='map').length),3);
  for(const [volume,year] of [['war','295'],['qin-han','60'],['qin-han','CE180'],['wei-jin-nan-bei','CE280'],['sui-tang','CE742'],['liao-jin-song','CE1070'],['ming','CE1420'],['qing','CE1820']]){
   await open(volume,year);
   await click('#domainOverview');
@@ -43,7 +43,7 @@ try{
   await p.screenshot({path:'.validation/dom'+year+'.png'});
   await click('#layers');assert(await loc(button).isVisible());await click('#close');
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-  if(year==='295')assert.equal(await p.evaluate(()=>domainRows.filter(r=>r.record.kind==='map').length),9);
+  if(year==='295')assert.equal(await p.evaluate(()=>mapLayers.entries.filter(r=>r.kind==='map').length),9);
   if(year==='CE1820'){
     await loc('.domainLabel:visible').first().click();
     assert((await loc('.domainNote a').first().getAttribute('href')).startsWith('https://'));
