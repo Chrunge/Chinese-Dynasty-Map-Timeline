@@ -75,7 +75,7 @@ test('离线专题目录、全部资料包、人物、站点、史事与分卷�
   const books=Object.fromEntries(Object.keys(j.periods).map(k=>[k,atlas(k)]));
   assert.equal(Object.keys(books).length,12);
   assert.equal(j.topics.length,69);
-  assert.equal(db.names.length,715);
+  assert.equal(db.names.length,721);
   const places=runInNewContext(read('map-data')+'\nplaceIndex');
   for(const r of places){
     const v=books[r.volume],url=new URL(r.href,'https://example.org');
@@ -140,7 +140,7 @@ test('离线专题目录、全部资料包、人物、站点、史事与分卷�
       }
     }
   }
-  let activities=0;
+  let activities=0,stages=0;
   const profiles=new Map();
   for(const n of db.names){
     if(!profiles.has(n.book))profiles.set(n.book,pack('people-'+n.book));
@@ -148,13 +148,13 @@ test('离线专题目录、全部资料包、人物、站点、史事与分卷�
     assert.equal(p.name,n.name);
     for(const t of p.topics)assert(topics.get(t.id).steps[t.step-1]);
     for(const id of p.events)assert(db.events[id]);
-    for(const r of [...p.records,...p.activities]){
+    for(const r of [...p.records,...p.activities,...p.stages]){
       if(r.eventId)assert(db.events[r.eventId]);
       assert(r.sources.length&&r.sources.every(k=>bundle.sources[k].url));
     }
-    activities+=p.activities.length;
+    activities+=p.activities.length;stages+=p.stages.length;
   }
-  assert.equal(activities,259);
+  assert.equal(activities,259);assert.equal(stages,263);
   const qin=profiles.get('qin-han').people['qh-person-ying-zheng'].activities[0];
   assert.equal(qin.reference.year,247);
   assert.equal(qin.year,null);

@@ -76,9 +76,7 @@
     },
     {
       "key": "wd-event-01-yang-wu-zhu-wen-liang",
-      "year": 907,
       "entry": "wd-event-01-yang-wu-zhu-wen-liang",
-      "site": "开封",
       "polities": [
         "ly",
         "t"
@@ -132,9 +130,7 @@
     },
     {
       "key": "wd-event-02-liang-jin-war-later-tang",
-      "year": 923,
       "entry": "wd-event-02-liang-jin-war-later-tang",
-      "site": "魏州",
       "polities": [
         "lt",
         "ly"
@@ -167,9 +163,7 @@
     },
     {
       "key": "wd-event-03-mingzong-tiancheng-jiujing",
-      "year": 932,
       "entry": "wd-event-03-mingzong-tiancheng-jiujing",
-      "site": "洛阳东",
       "polities": [
         "lt"
       ],
@@ -189,9 +183,7 @@
     },
     {
       "key": "wd-event-04-yanyun-later-jin-khitan",
-      "year": 936,
       "entry": "wd-event-04-yanyun-later-jin-khitan",
-      "site": "晋阳",
       "polities": [
         "lj",
         "lt",
@@ -202,9 +194,7 @@
     },
     {
       "key": "wd-event-05-southern-tang-later-shu-wuyue",
-      "year": 937,
       "entry": "wd-event-05-southern-tang-later-shu-wuyue",
-      "site": "江宁",
       "polities": [
         "st",
         "wy"
@@ -263,9 +253,7 @@
     },
     {
       "key": "wd-event-06-later-han-zhou-chai-rong",
-      "year": 954,
       "entry": "wd-event-06-later-han-zhou-chai-rong",
-      "site": "高平晋",
       "polities": [
         "lp",
         "bh"
@@ -359,9 +347,7 @@
     },
     {
       "key": "wd-event-07-chenqiao-song-end-ten-kingdoms",
-      "year": 979,
       "entry": "wd-event-07-chenqiao-song-end-ten-kingdoms",
-      "site": "晋阳",
       "polities": [
         "bs",
         "bh"

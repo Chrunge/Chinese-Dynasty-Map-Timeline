@@ -1,3 +1,4 @@
+import {core,sharedSite,polityKey} from './foundation.mjs';
 import assert from 'node:assert/strict';
 import {json,references} from './volume.mjs';
 import time from '../../src/domain/period.js';
@@ -26,7 +27,8 @@ const labels={
   tb:[91.2,30.8],l:[117.6,42.5],bs:[113.7,33.4],ns:[116.6,29.9],jl:[116,37.8],
   my:[110,39],xs:[104.2,38.2],dl:[100.1,24.7],bo:[128.1,44.9]
 };
-const interruptions={t:[[690,704]],xq:[[400,408]]};
+// The map shows the year-end situation, including the year of displacement.
+const interruptions=new Map(core.extensions.gaps.map(g=>[g.id,[{start:axis(g.lost),end:axis(g.restored-1)}]]));
 const pretty=(k,name)=>({洛阳东:'洛阳',唐长安:'长安',上京临潢:'上京',上京会宁:'会宁府',渤海上京:'上京',羊苴咩城:'羊苴咩',高平晋:'高平',契丹故地:'潢水',辽西营:'营州'})[k]||name;
 function location(k,year){
   const p=towns[k];
@@ -54,7 +56,7 @@ export function medievalAtlas(volume,base,geo){
     if(!within(g.from,g.to))continue;
     assert(refs[g.source]&&g.seats[0].year===g.from,code);
     const id=g.id;
-    const spans=(interruptions[code]||[]).map(([a,b])=>({start:axis(a),end:axis(b)}));
+    const spans=interruptions.get(g.id)||[];
     states.push({id,name:g.seats[0].name,start:axis(Math.max(first,g.from)),fall:axis(g.to)-1,interruptions:spans});
     zones[id]=[];
     g.seats.forEach(({year,site,name},i)=>{
@@ -82,17 +84,20 @@ export function medievalAtlas(volume,base,geo){
   }
   const sources=[...up.sources,...Object.values(refs)];
   const events=book.events.map(row=>{
-    const p=location(row.site,row.year);
     const original=up.events.find(e=>e.id===row.entry);
-    assert(row.entry?original&&original.year===axis(row.year):refs[row.source],row.title);
+    assert(row.entry?original&&row.year==null&&row.site==null:refs[row.source],row.title);
+    const year=original?.year??axis(row.year);
+    const p=location(original?sharedSite(original).key:row.site,1-year);
     const sourceIds=original?.sourceIds||[row.source];
-    return {key:row.key,site:p.id,year:axis(row.year),title:row.title,short:original?.name||row.title,
+    return {key:row.key,site:p.id,year,title:row.title,short:original?.name||row.title,
       place:p.name,xy:p.xy,now:p.now,modern:p.modern,ids:row.polities.map(keyFor),tag:original?.kind||'史事',
       paragraphs:[row.story],how:p.now+'。',original,sourceIds};
   });
   assert(up.events.every(e=>events.some(row=>row.key===e.id)),volume+' 史事遗漏');
-  const rulers=up.rulers.map(r=>({...r,
-    stateId:volume==='qing'&&r.stateId==='wu-zhou'?'wu-sangui':r.name.startsWith('明郑')?'zheng-taiwan':r.stateId,
+  // Ming and Qing use the Southern Ming track for these Zheng tenures.
+  const zheng=new Set(['ming-tenure-zheng-chenggong','ming-tenure-zheng-jing','ming-tenure-zheng-keshuang']);
+  const rulers=up.rulers.map(r=>({...r,timelineId:r.stateId,
+    stateId:zheng.has(r.id)?'zheng-taiwan':states.some(s=>s.id===r.stateId)?r.stateId:polityKey(volume,r.stateId),
     name:r.name.replace(/（.*?）/g,'')}));
   // Overlapping volumes share the earlier rulers until the Five Dynasties begin.
   if(volume==='five-dynasties'){

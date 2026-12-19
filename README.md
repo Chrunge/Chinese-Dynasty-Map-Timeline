@@ -43,7 +43,7 @@
 
 ### 历史资料库
 
-打开[历史资料库](dist/west.html#library)，也可从年表的“查找年份与地名”或专题目录点“查全库”。十二卷共有 495 条史事记录，37 组跨卷记录归到同一事件，共 458 件。人物库含 715 个编号、259 条履历。96 个人物编号已与专题建立联系。其余人物可阅读现有资料与书目。
+打开[历史资料库](dist/west.html#library)，也可从年表的“查找年份与地名”或专题目录点“查全库”。十二卷共有 495 条史事记录，37 组跨卷记录归到同一事件，共 458 件。人物库收录 721 人、259 条履历和 263 段传记，其中 218 人关联专题。其余人物可阅读现有资料与书目。
 
 - 搜“孔明”打开[诸葛亮](dist/west.html#person=tk-person-zhuge-liang)，沿相关专题进入五丈原，或从相关史事转到年表。人物链接可单独保存。
 - 搜“赤壁之战”，一张卡片可读秦汉与三国两卷，点专题会到[刘备专题第二站](dist/journeys.html#route=TK01&step=2)。
@@ -268,10 +268,12 @@
 
 ## 现代地图数据
 
-- 现代省级区划与城市点位据[阿里云 DataV 地理小工具](https://datav.aliyun.com/portal/school/atlas/area_selector)的公开数据整理。含 34 个省级行政区和 650 个中国现代地点，其中 278 个县级点集中在中原及周边 30 个地级市。台北、台中、高雄另补市区参考点。[补充地名表](data/places/medieval-modern.json)另收台南、马公和 9 个境外对照点，供三国至清各卷使用。采用近似坐标转换，统一投影后绘制。小岛礁以点示意。
+- 现代省级区划与城市点位据[阿里云 DataV 地理小工具](https://datav.aliyun.com/portal/school/atlas/area_selector)的公开数据整理。含 34 个省级行政区和 650 个中国现代地点，其中 278 个县级点集中在中原及周边 30 个地级市。台北、台中、高雄另补市区参考点。[补充地名表](https://github.com/Chrunge/Chinese-Dynasty-Timeline/blob/master/data/shared/places/medieval-modern.json)另收台南、马公和 9 个境外对照点，供三国至清各卷使用。采用近似坐标转换，统一投影后绘制。小岛礁以点示意。
 - 海岸与主要湖泊取自 Natural Earth 1:10m [陆地](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/)和[湖泊](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/)。古图沿用现代山地高程，复原区域内另绘海岸与水系。
 - 现代地名与界线为本地数据快照，供古今位置对读。公开发布前应核对区划时效、数据使用条件和地图审图要求。
 
 ## 本地维护
 
-在项目根目录运行 `node build.mjs` 生成网页，`node --test` 运行测试。要同时生成七份本地 SQLite 文件，使用 Node.js 24 运行 `node build.mjs --sqlite`。详见[开发手册](docs/DEVELOPMENT.md)。
+政权、人物、事件、地名与史源以[中国朝代时间线](https://github.com/Chrunge/Chinese-Dynasty-Timeline/tree/master/data/shared)为主库。地图另管疆域、专题、分卷叙事与选图范围。只阅读网页时，保留本项目的完整 `dist/` 即可。
+
+从源码构建时，先在相邻的 `02-中国朝代时间线` 目录运行 `node build.mjs`，也可用 `DYNASTY_HISTORY_ROOT` 指向已构建的年表仓库。再在本项目根目录运行 `node build.mjs` 生成网页，`node --test` 运行测试。要同时生成七份本地 SQLite 文件，使用 Node.js 24 运行 `node build.mjs --sqlite`。详见[开发手册](docs/DEVELOPMENT.md)。

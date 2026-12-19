@@ -137,9 +137,7 @@
     },
     {
       "key": "qing-event-01-nurhaci-hongtaiji-founding",
-      "year": 1636,
       "entry": "qing-event-01-nurhaci-hongtaiji-founding",
-      "site": "沈阳",
       "polities": [
         "q"
       ],
@@ -160,9 +158,7 @@
     },
     {
       "key": "qing-event-02-shanhaiguan-conquest",
-      "year": 1644,
       "entry": "qing-event-02-shanhaiguan-conquest",
-      "site": "山海关",
       "polities": [
         "q",
         "ds",
@@ -267,9 +263,7 @@
     },
     {
       "key": "qing-event-03-kangxi-sanfan-taiwan-nerchinsk",
-      "year": 1683,
       "entry": "qing-event-03-kangxi-sanfan-taiwan-nerchinsk",
-      "site": "澎湖",
       "polities": [
         "q",
         "zt"
@@ -370,9 +364,7 @@
     },
     {
       "key": "qing-event-04-yongzheng-junjichu-tandingerumu",
-      "year": 1729,
       "entry": "qing-event-04-yongzheng-junjichu-tandingerumu",
-      "site": "北京",
       "polities": [
         "q"
       ],
@@ -404,9 +396,7 @@
     },
     {
       "key": "qing-event-05-qianlong-xinjiang-tibet-siku",
-      "year": 1759,
       "entry": "qing-event-05-qianlong-xinjiang-tibet-siku",
-      "site": "喀什",
       "polities": [
         "q"
       ],
@@ -470,9 +460,7 @@
     },
     {
       "key": "qing-event-06-opium-war-nanjing-treaty",
-      "year": 1840,
       "entry": "qing-event-06-opium-war-nanjing-treaty",
-      "site": "定海",
       "polities": [
         "q"
       ],
@@ -514,9 +502,7 @@
     },
     {
       "key": "qing-event-07-taiping-second-opium-war-xinyou",
-      "year": 1851,
       "entry": "qing-event-07-taiping-second-opium-war-xinyou",
-      "site": "金田",
       "polities": [
         "tp",
         "q"
@@ -675,9 +661,7 @@
     },
     {
       "key": "qing-event-08-yangwu-recover-xinjiang",
-      "year": 1876,
       "entry": "qing-event-08-yangwu-recover-xinjiang",
-      "site": "乌鲁木齐",
       "polities": [
         "q"
       ],
@@ -899,9 +883,7 @@
     },
     {
       "key": "qing-event-09-jiawu-wuxu-xinhai-abdication",
-      "year": 1912,
       "entry": "qing-event-09-jiawu-wuxu-xinhai-abdication",
-      "site": "北京",
       "polities": [
         "q",
         "rep"

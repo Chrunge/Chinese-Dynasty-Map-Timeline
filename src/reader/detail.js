@@ -38,7 +38,11 @@ function renderWest(){
 
   const citation=reading.place?reading.place.basis:reading.book.dataset?(reading.chapter?reading.chapter.how:'君主纪年据《中国朝代时间线》，同年交替者并列。'):reading.chapter?.original&&!reading.book.west?(reading.chapter.original.approx?'原时间线将该史事标为约年。':'')+'据《中国朝代时间线》所列文献，点下方链接可对读。':reading.chapter?(reading.chapter.original?'':'地图补入。')+reading.chapter.how:'王世起讫沿用《中国朝代时间线》。本页展示在位期间的概况。';
   const more=reading.place&&!reading.place.source?'':evidence.filter(s=>s.url?.startsWith('https://')).map(s=>link(s.url,s.title)).join('');
-  const anchor=reading.place&&(reading.place.historical||reading.book.dataset&&!reading.book.rulers.some(r=>r.stateId===reading.place.id))?'':reading.place?(['xing','ying','shen','ba','shu','zhongshan'].includes(reading.place.id)?'':'country:'+reading.place.id):reading.chapter?.original?'event:'+reading.chapter.key:'';
+  const matched=reading.place&&reading.book.rulers.find(r=>r.stateId===reading.place.id);
+  const country=matched?.timelineId||reading.place?.id;
+  const anchor=reading.place
+    ?reading.place.historical||reading.book.dataset&&!matched||['xing','ying','shen','ba','shu','zhongshan'].includes(country)?'':'country:'+country
+    :reading.chapter?.original?'event:'+reading.chapter.key:'';
   const base='https://chrunge.github.io/Chinese-Dynasty-Timeline/';
   const url=base+(reading.book.dataset?reading.book.dataset+'.html#v=2&time=bce-axis&dataset='+reading.book.dataset+'&year=':'#v=1&year=')+year+(anchor?'&item='+encodeURIComponent(anchor):'');
   const next=nearby(1);

@@ -2,6 +2,10 @@
 
 从项目根目录执行命令。推荐使用与 [GitHub Pages 工作流](../.github/workflows/pages.yml) 相同的 Node.js 24。普通构建与 Node 测试只依赖标准库。
 
+## 构建前准备
+
+克隆[年表仓库](https://github.com/Chrunge/Chinese-Dynasty-Timeline)到相邻目录 `../02-中国朝代时间线`。目录名不同时，在 PowerShell 里设置 `$env:DYNASTY_HISTORY_ROOT` 为年表仓库根目录的绝对路径。已发布的页面、完整离线包都可以独立打开。
+
 ## 日常工作
 
 1. 写明这次修改的目标、涉及的卷和需要保留的链接。例如“调整某一时期的国名标注，其他年份的位置和缩放保持不变”。
@@ -47,18 +51,12 @@ node build.mjs --check --sqlite
 | `browser.mjs` | 城濮专题、桌面与窄屏、拖动和触控 |
 | `west-browser.mjs`、`east-browser.mjs`、`han-browser.mjs`、`medieval-browser.mjs` | 西周、春秋战国、秦汉与三国至清，核对事件和三种桌面尺寸 |
 
-## 对照上游资料
+## 两站共同修改资料
 
-日常构建读取仓库内的快照。相邻目录有《中国朝代时间线》时，可以独立核对四组资料。
-
-```sh
-node tools/build/sync-west.mjs --check
-node tools/build/sync-han.mjs --check
-node tools/build/sync-medieval.mjs --check
-node tools/build/sync-people.mjs --check
-```
-
-西周和东周共用第一条命令，默认读相邻项目的 `data/atlas.json`。第二条读相邻项目的 `data/qin-han.json`。前两条可追加来源文件路径，后两条可追加来源数据目录。需要更新快照时，对目标脚本去掉 `--check`，检查变动的编号、任期、史事、异名和专题，再重建网站与本地库。
+1. 在年表项目里修改分卷、传记或 `data/shared/`。运行 `node build.mjs`、`node build.mjs --check` 和 `npm test`。
+2. 在地图项目里运行 `node build.mjs --sqlite`、`node build.mjs --check --sqlite` 和 `node --test`。无需复制资料文件或运行同步脚本。
+3. 若原件已改而未重建，构建会指出过期文件。编号、地点或时期冲突时，对照两站原件再修正。单纯的分卷选图差异见[资料手册](DATA.md#两站如何核对)。
+4. 发布时先提交并推送年表，等待年表检查通过，再推送配套地图。地图工作流只读年表 `master` 上的 `data/`、`dist/history-core.json` 和 `dist/release.json`。两站各自发布，年表推送不会自动改动已发布的地图。
 
 ## 发布、验收与恢复
 

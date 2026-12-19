@@ -113,14 +113,33 @@ async function showPerson(id){
       const s=pack.sources[k];return '<a href="'+safe(s.url)+'" target="_blank" rel="noopener">'+safe(s.title)+' ↗</a>';
     }).join('　');
     const section=(heading,rows)=>rows.length?'<h3>'+heading+'</h3>'+rows.join(''):'';
+    const date=(y,approx)=>y==null?'':(approx||y>841?'约':'')+yearLabel(y)+'年';
+    const account=a=>'<p>'+safe(a.text)+'</p>'+
+      (a.reference?'<small>年表 · '+westYear(a.reference.year)+' · '+safe(a.reference.title)+'</small><br>':'')+
+      (a.eventId?db.events[a.eventId].entries.map(bookLink).join(''):'')+'<small>'+refs(a)+'</small>';
+    function cards(rows,byDate){
+      const groups=new Map();
+      for(const a of rows){
+        const key=a.episode||a.uid;
+        if(!groups.has(key))groups.set(key,[]);
+        groups.get(key).push(a);
+      }
+      const list=[...groups.values()];
+      if(byDate)list.sort(([a],[b])=>(b.year??-Infinity)-(a.year??-Infinity));
+      return list.map(([a,...others])=>{
+        const title=[date(a.year,a.approx),a.label].filter(Boolean).join(' · ');
+        const parallel=others.map(b=>'<details><summary>'+safe(db.titles[b.book]+' · '+b.label)+'</summary>'+account(b)+'</details>').join('');
+        return '<section class="libCard"><b>'+safe(title)+'</b>'+
+          (others.length?'<br><small>'+safe(db.titles[a.book])+'</small>':'')+account(a)+parallel+'</section>';
+      });
+    }
     el.innerHTML='<button data-lib-back class="libMore">← 返回资料库</button><a class="profileLink" href="west.html#person='+id+'">人物链接 ↗</a>'+
       (p.aliases.length?'<p>'+safe(p.aliases.join(' · '))+'</p>':'')+
       p.records.map((r,i)=>'<details '+(i?'':'open')+'><summary>'+db.titles[r.book]+' · '+safe(r.role)+'</summary><p>'+safe(r.summary.replace(/^[^。]*人物ID（[^）]+）。/,'').replaceAll('；','。'))+'</p><small>'+refs(r)+'</small></details>').join('')+
       section('相关专题',p.topics.map(t=>'<a class="libRow" href="'+topicHref(t.id,t.step)+'">'+safe(t.title)+'<small>第 '+t.step+' 站 →</small></a>'))+
       section('相关史事',p.events.map(id=>eventCard(db.events[id])))+
-      section('履历与年表线索',p.activities.map(a=>'<section class="libCard"><b>'+(a.year==null?'':(a.approx?'约':'')+westYear(a.year)+' · ')+safe(a.label)+'</b><p>'+safe(a.text)+'</p>'+
-        (a.reference?'<small>年表 · '+westYear(a.reference.year)+' · '+safe(a.reference.title)+'</small><br>':'')+
-        (a.eventId?db.events[a.eventId].entries.map(bookLink).join(''):'')+'<small>'+refs(a)+'</small></section>'));
+      section('传记章节',cards(p.stages,true))+
+      section('履历与年表线索',cards(p.activities,false));
   }catch(err){if(el.isConnected)el.textContent=err.message}
 }
 document.addEventListener('click',e=>{

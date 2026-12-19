@@ -1,3 +1,4 @@
+import {sharedSite} from './foundation.mjs';
 import assert from 'node:assert/strict';
 import {json} from './files.mjs';
 export function westernAtlas(base,geo){
@@ -28,6 +29,10 @@ export function westernAtlas(base,geo){
   for(const [id,polygon] of Object.entries(local.zones)){assert(starts.has(id));polygon.forEach(points)}
   const events=local.events.map(item=>{
     const original=records.events.find(e=>e.id===item.key);
+    if(original){
+      const {name:place,xy,modern}=sharedSite(original);
+      Object.assign(item,{place,xy,modern});
+    }
     const year=original?.year??item.year;
     assert(Number.isInteger(year)&&year<=records.start&&year>=records.end-1);
     points(item.xy);city(item.modern);

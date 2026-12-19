@@ -631,13 +631,14 @@ function volumeFor(volumes,year,preferred){
 function westPeriod(records,year){
   if(!Number.isInteger(year)||year>records.start||year<records.last)throw RangeError('超出本图纪年范围');
   const spans=r=>r.start>=year&&year>=r.end;
-  const kings=records.royals.filter(r=>spans(r)&&(r.from==null||year<=r.from));
+  const reigning=r=>!r.contextual&&Math.max(r.start,r.accession??r.start)>=year&&year>=r.end;
+  const kings=records.royals.filter(r=>reigning(r)&&(r.from==null||year<=r.from));
   const active=new Map();
   for(const origin of records.places){
     const polity=records.states.find(s=>s.id===origin.id);
     if(year>polity.start||year<=polity.fall||polity.interruptions?.some(spans))continue;
     const change=records.variants.find(c=>c.state===origin.id&&spans(c));
-    const rules=records.rulers.filter(r=>r.stateId===origin.id&&spans(r));
+    const rules=records.rulers.filter(r=>r.stateId===origin.id&&reigning(r));
     const current={...origin,...change,king:rules.map(r=>r.name).join('、'),lands:[]};
     for(const {state,start,end,values} of records.overrides||[]){
       if(state===origin.id&&spans({start,end}))Object.assign(current,values);
@@ -1787,7 +1788,7 @@ function openDomains(selected){
 const extraCollections={政权:'polities',疆域:'territories',史源:'sources'};
 function sourceScope(id){
   const scope=id.split('/')[0];
-  return volumes.find(v=>v.volume===scope)?.title||({people:'人物',topics:'专题',domains:'疆域图录'})[scope]||scope;
+  return volumes.find(v=>v.volume===scope)?.title||({timeline:'朝代时间线',gazetteer:'地名与沿革',people:'人物',topics:'专题',domains:'疆域图录'})[scope]||scope;
 }
 function mapRecord(volume,year,place,label){
   const address=volume+'.html#year='+yearParam(year)+(place?'&place='+encodeURIComponent(place):'');
@@ -1799,7 +1800,8 @@ function referenceLink(row){
 async function recordBody(kind,row){
   if(kind==='sources')return referenceLink(row);
   if(kind==='polities'){
-    return row.spans.map(s=>{
+    const notes=new Set(row.chronologies.filter(c=>c.reason).map(c=>'年表所列时段为'+westRange(c)+'。'+c.reason));
+    return [...notes].map(text=>'<p>'+safe(text)+'</p>').join('')+row.spans.map(s=>{
       const names=[...new Set([s.name,...s.seats.map(p=>p.name)].filter(Boolean))];
       return mapRecord(s.volume,s.start,s.localId,names.join('、')+' · '+westRange(s));
     }).join('');
@@ -1941,14 +1943,33 @@ async function showPerson(id){
       const s=pack.sources[k];return '<a href="'+safe(s.url)+'" target="_blank" rel="noopener">'+safe(s.title)+' ↗</a>';
     }).join('　');
     const section=(heading,rows)=>rows.length?'<h3>'+heading+'</h3>'+rows.join(''):'';
+    const date=(y,approx)=>y==null?'':(approx||y>841?'约':'')+yearLabel(y)+'年';
+    const account=a=>'<p>'+safe(a.text)+'</p>'+
+      (a.reference?'<small>年表 · '+westYear(a.reference.year)+' · '+safe(a.reference.title)+'</small><br>':'')+
+      (a.eventId?db.events[a.eventId].entries.map(bookLink).join(''):'')+'<small>'+refs(a)+'</small>';
+    function cards(rows,byDate){
+      const groups=new Map();
+      for(const a of rows){
+        const key=a.episode||a.uid;
+        if(!groups.has(key))groups.set(key,[]);
+        groups.get(key).push(a);
+      }
+      const list=[...groups.values()];
+      if(byDate)list.sort(([a],[b])=>(b.year??-Infinity)-(a.year??-Infinity));
+      return list.map(([a,...others])=>{
+        const title=[date(a.year,a.approx),a.label].filter(Boolean).join(' · ');
+        const parallel=others.map(b=>'<details><summary>'+safe(db.titles[b.book]+' · '+b.label)+'</summary>'+account(b)+'</details>').join('');
+        return '<section class="libCard"><b>'+safe(title)+'</b>'+
+          (others.length?'<br><small>'+safe(db.titles[a.book])+'</small>':'')+account(a)+parallel+'</section>';
+      });
+    }
     el.innerHTML='<button data-lib-back class="libMore">← 返回资料库</button><a class="profileLink" href="west.html#person='+id+'">人物链接 ↗</a>'+
       (p.aliases.length?'<p>'+safe(p.aliases.join(' · '))+'</p>':'')+
       p.records.map((r,i)=>'<details '+(i?'':'open')+'><summary>'+db.titles[r.book]+' · '+safe(r.role)+'</summary><p>'+safe(r.summary.replace(/^[^。]*人物ID（[^）]+）。/,'').replaceAll('；','。'))+'</p><small>'+refs(r)+'</small></details>').join('')+
       section('相关专题',p.topics.map(t=>'<a class="libRow" href="'+topicHref(t.id,t.step)+'">'+safe(t.title)+'<small>第 '+t.step+' 站 →</small></a>'))+
       section('相关史事',p.events.map(id=>eventCard(db.events[id])))+
-      section('履历与年表线索',p.activities.map(a=>'<section class="libCard"><b>'+(a.year==null?'':(a.approx?'约':'')+westYear(a.year)+' · ')+safe(a.label)+'</b><p>'+safe(a.text)+'</p>'+
-        (a.reference?'<small>年表 · '+westYear(a.reference.year)+' · '+safe(a.reference.title)+'</small><br>':'')+
-        (a.eventId?db.events[a.eventId].entries.map(bookLink).join(''):'')+'<small>'+refs(a)+'</small></section>'));
+      section('传记章节',cards(p.stages,true))+
+      section('履历与年表线索',cards(p.activities,false));
   }catch(err){if(el.isConnected)el.textContent=err.message}
 }
 document.addEventListener('click',e=>{
@@ -2765,7 +2786,11 @@ function renderWest(){
 
   const citation=reading.place?reading.place.basis:reading.book.dataset?(reading.chapter?reading.chapter.how:'君主纪年据《中国朝代时间线》，同年交替者并列。'):reading.chapter?.original&&!reading.book.west?(reading.chapter.original.approx?'原时间线将该史事标为约年。':'')+'据《中国朝代时间线》所列文献，点下方链接可对读。':reading.chapter?(reading.chapter.original?'':'地图补入。')+reading.chapter.how:'王世起讫沿用《中国朝代时间线》。本页展示在位期间的概况。';
   const more=reading.place&&!reading.place.source?'':evidence.filter(s=>s.url?.startsWith('https://')).map(s=>link(s.url,s.title)).join('');
-  const anchor=reading.place&&(reading.place.historical||reading.book.dataset&&!reading.book.rulers.some(r=>r.stateId===reading.place.id))?'':reading.place?(['xing','ying','shen','ba','shu','zhongshan'].includes(reading.place.id)?'':'country:'+reading.place.id):reading.chapter?.original?'event:'+reading.chapter.key:'';
+  const matched=reading.place&&reading.book.rulers.find(r=>r.stateId===reading.place.id);
+  const country=matched?.timelineId||reading.place?.id;
+  const anchor=reading.place
+    ?reading.place.historical||reading.book.dataset&&!matched||['xing','ying','shen','ba','shu','zhongshan'].includes(country)?'':'country:'+country
+    :reading.chapter?.original?'event:'+reading.chapter.key:'';
   const base='https://chrunge.github.io/Chinese-Dynasty-Timeline/';
   const url=base+(reading.book.dataset?reading.book.dataset+'.html#v=2&time=bce-axis&dataset='+reading.book.dataset+'&year=':'#v=1&year=')+year+(anchor?'&item='+encodeURIComponent(anchor):'');
   const next=nearby(1);

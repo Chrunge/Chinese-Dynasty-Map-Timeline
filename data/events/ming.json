@@ -81,9 +81,7 @@
   "events": [
     {
       "key": "ming-event-01-hongwu-founding-abolish-chancellor",
-      "year": 1368,
       "entry": "ming-event-01-hongwu-founding-abolish-chancellor",
-      "site": "应天明",
       "polities": [
         "m",
         "ny"
@@ -173,9 +171,7 @@
     },
     {
       "key": "ming-event-02-jingnan-yongle-beijing",
-      "year": 1402,
       "entry": "ming-event-02-jingnan-yongle-beijing",
-      "site": "应天明",
       "polities": [
         "m"
       ],
@@ -184,9 +180,7 @@
     },
     {
       "key": "ming-event-03-zheng-he-seven-voyages",
-      "year": 1405,
       "entry": "ming-event-03-zheng-he-seven-voyages",
-      "site": "刘家港",
       "polities": [
         "m"
       ],
@@ -239,9 +233,7 @@
     },
     {
       "key": "ming-event-04-tumu-crisis-beijing-defense",
-      "year": 1449,
       "entry": "ming-event-04-tumu-crisis-beijing-defense",
-      "site": "土木堡",
       "polities": [
         "m"
       ],
@@ -283,9 +275,7 @@
     },
     {
       "key": "ming-event-05-hongzhi-yangming-daliyi",
-      "year": 1519,
       "entry": "ming-event-05-hongzhi-yangming-daliyi",
-      "site": "南昌明",
       "polities": [
         "m"
       ],
@@ -327,9 +317,7 @@
     },
     {
       "key": "ming-event-06-wokou-longqing-altan",
-      "year": 1567,
       "entry": "ming-event-06-wokou-longqing-altan",
-      "site": "月港",
       "polities": [
         "m"
       ],
@@ -349,9 +337,7 @@
     },
     {
       "key": "ming-event-07-zhang-juzheng-reforms-science",
-      "year": 1581,
       "entry": "ming-event-07-zhang-juzheng-reforms-science",
-      "site": "北京",
       "polities": [
         "m"
       ],
@@ -442,9 +428,7 @@
     },
     {
       "key": "ming-event-08-sarhu-ningyuan-jiashen",
-      "year": 1644,
       "entry": "ming-event-08-sarhu-ningyuan-jiashen",
-      "site": "北京",
       "polities": [
         "m",
         "ds"
@@ -550,9 +534,7 @@
     },
     {
       "key": "ming-event-09-southern-ming-zheng-taiwan",
-      "year": 1662,
       "entry": "ming-event-09-southern-ming-zheng-taiwan",
-      "site": "安平",
       "polities": [
         "zt"
       ],

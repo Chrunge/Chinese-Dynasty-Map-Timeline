@@ -16,16 +16,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: map
+          persist-credentials: false
+      - name: 读取中国朝代时间线共享资料
+        uses: actions/checkout@v4
+        with:
+          repository: Chrunge/Chinese-Dynasty-Timeline
+          ref: master
+          path: foundation
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/
+            /dist/release.json
+            /dist/history-core.json
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - name: 核对网页和资料，运行测试
+        working-directory: map
+        env:
+          DYNASTY_HISTORY_ROOT: ${{ github.workspace }}/foundation
         run: |
           node build.mjs --check
           node --test
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: map/dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

@@ -1,3 +1,4 @@
+import {sharedSite} from './foundation.mjs';
 import assert from 'node:assert/strict';
 import {json} from './files.mjs';
 const snapshot=json('east-timeline');
@@ -56,8 +57,9 @@ export function easternAtlas(volume,base,geo){
  const events=snapshot.events.filter(e=>inside(e.year)).map(original=>{
    const row=sites.find(p=>p.key===original.id);
    assert(row,original.name);
-   return {...row,original,year:original.year,title:original.name,short:original.name,
-     now:row.modern+'一带',paragraphs:geographyNotes[original.id]||original.story,tag:original.kind};
+   const {name:place,xy,modern}=sharedSite(original);
+   return {...row,place,xy,modern,original,year:original.year,title:original.name,short:original.name,
+     now:modern+'一带',paragraphs:geographyNotes[original.id]||original.story,tag:original.kind};
  });
  for(const [year,name,place,x,y,modern,ids,body] of chapters.additions){
    if(!inside(year))continue;

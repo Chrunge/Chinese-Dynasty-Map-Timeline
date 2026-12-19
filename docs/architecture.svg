@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1030" viewBox="0 0 1280 1030" role="img" aria-labelledby="title desc">
 <title id="title">山河纪年 · 七层架构</title>
-<desc id="desc">前六层支撑离线与在线阅读。第七层在运行前完成构建、校验和静态交付。历史数据中心包括疆域、政权、人物、事件、专题、地名、史源七库。</desc>
+<desc id="desc">前六层支撑离线与在线阅读。第七层在运行前完成构建、校验和静态交付。政权、人物、事件、地名、史源与年表共用，地图另有疆域和专题两库。</desc>
 <style>
 text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#1a3d3c}
 .number{font:700 22px Georgia,serif;fill:#9f4b34}
@@ -83,6 +83,6 @@ text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#1a3d3c}
 </g>
 <text x="60" y="840" font-size="16" letter-spacing="2">构建与交付</text>
 <path d="M217 834H1220" stroke="#bdbfb1" stroke-dasharray="5 5"/>
-<text x="60" y="998" font-size="17">原始资料统一生成两套产物　·　网站按需加载静态分包　·　本地使用 SQLite 查询</text>
+<text x="60" y="998" font-size="17">年表共享五库　＋　地图疆域与专题　·　网页按需加载　·　本地使用 SQLite 查询</text>
 <text x="1220" y="998" text-anchor="end" class="path">docs/ARCHITECTURE.md</text>
 </svg>

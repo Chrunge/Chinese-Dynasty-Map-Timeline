@@ -89,9 +89,7 @@
     },
     {
       "key": "sl-event-01-abaoji-khitan-dual-system",
-      "year": 916,
       "entry": "sl-event-01-abaoji-khitan-dual-system",
-      "site": "契丹故地",
       "polities": [
         "l"
       ],
@@ -134,9 +132,7 @@
     },
     {
       "key": "sl-event-02-chenqiao-cup-wine-unification",
-      "year": 960,
       "entry": "sl-event-02-chenqiao-cup-wine-unification",
-      "site": "陈桥",
       "polities": [
         "bs",
         "lp"
@@ -181,9 +177,7 @@
     },
     {
       "key": "sl-event-03-gaolianghe-yongxi-chanyuan",
-      "year": 1004,
       "entry": "sl-event-03-gaolianghe-yongxi-chanyuan",
-      "site": "澶州",
       "polities": [
         "bs",
         "l"
@@ -204,9 +198,7 @@
     },
     {
       "key": "sl-event-04-yuanhao-xia-qingli-reforms",
-      "year": 1043,
       "entry": "sl-event-04-yuanhao-xia-qingli-reforms",
-      "site": "开封",
       "polities": [
         "bs"
       ],
@@ -226,9 +218,7 @@
     },
     {
       "key": "sl-event-05-wang-anshi-reforms-yuanyou",
-      "year": 1069,
       "entry": "sl-event-05-wang-anshi-reforms-yuanyou",
-      "site": "开封",
       "polities": [
         "bs"
       ],
@@ -248,9 +238,7 @@
     },
     {
       "key": "sl-event-06-song-science-neo-confucianism",
-      "year": 1084,
       "entry": "sl-event-06-song-science-neo-confucianism",
-      "site": "洛阳东",
       "polities": [
         "bs"
       ],
@@ -259,9 +247,7 @@
     },
     {
       "key": "sl-event-07-jin-rise-conquer-liao",
-      "year": 1115,
       "entry": "sl-event-07-jin-rise-conquer-liao",
-      "site": "上京会宁",
       "polities": [
         "jl",
         "l"
@@ -307,9 +293,7 @@
     },
     {
       "key": "sl-event-08-jingkang-southern-song",
-      "year": 1127,
       "entry": "sl-event-08-jingkang-southern-song",
-      "site": "开封",
       "polities": [
         "bs",
         "jl",
@@ -376,9 +360,7 @@
     },
     {
       "key": "sl-event-09-yue-fei-shaoxing-treaty",
-      "year": 1141,
       "entry": "sl-event-09-yue-fei-shaoxing-treaty",
-      "site": "临安",
       "polities": [
         "ns",
         "jl"
@@ -399,9 +381,7 @@
     },
     {
       "key": "sl-event-10-caishi-dading-qianchun-zhuxi",
-      "year": 1161,
       "entry": "sl-event-10-caishi-dading-qianchun-zhuxi",
-      "site": "采石",
       "polities": [
         "ns",
         "jl"
@@ -493,9 +473,7 @@
     },
     {
       "key": "sl-event-11-mongol-conquer-xia-jin",
-      "year": 1234,
       "entry": "sl-event-11-mongol-conquer-xia-jin",
-      "site": "蔡州",
       "polities": [
         "my",
         "jl",
@@ -609,9 +587,7 @@
     },
     {
       "key": "sl-event-12-diaoyucheng-xiangyang-yashan",
-      "year": 1279,
       "entry": "sl-event-12-diaoyucheng-xiangyang-yashan",
-      "site": "崖山",
       "polities": [
         "ns",
         "my"

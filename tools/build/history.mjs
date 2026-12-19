@@ -1,33 +1,40 @@
 import assert from 'node:assert/strict';
-import {json} from './files.mjs';
+import {exceptionFor} from './coverage.mjs';
+import {core,polityKey,datasetFor} from './foundation.mjs';
 
 // Volume-specific keys remain valid in URLs. Canonical keys belong to the whole atlas.
 export const kinds=['territories','polities','people','events','topics','places','sources'];
 export function historyCenter(periods,persons,events,journeys,places){
   const tables=Object.fromEntries(kinds.map(k=>[k,new Map()]));
-  const exceptions=json('polities/identities');
-  const used=new Set();
-  const polityId=(book,id)=>{
-    const key=book+'/'+id;
-    if(Object.hasOwn(exceptions,key)){used.add(key);return exceptions[key]}
-    return id;
-  };
   const add=(kind,id,title,fields={})=>{
     assert(typeof id==='string'&&id&&title&&!tables[kind].has(id),kind+' 重复或无效 '+id);
     const row={...fields,id,title,links:[]};
     tables[kind].set(id,row);
     return row;
   };
+  // The same bibliography occurs in time volumes, profiles and captions.
+  // Only an explicit identifier is allowed to collapse those occurrences.
+  const sourceIds=new Map();
   function link(row,kind,id){
+    if(kind==='sources')id=sourceIds.get(id)??id;
     if(!row.links.some(([k,key])=>k===kind&&key===id))row.links.push([kind,id]);
   }
   function cite(scope,key,source){
-    const id=scope+'/'+key;
+    const address=scope+'/'+key;
+    const local=scope==='people'?key.split('/').at(-1):key;
+    const separate=scope==='domains'||scope==='topics'||address.startsWith('people/extra/');
+    const shared=!separate&&core.sources[local];
+    const gazetteer=!separate&&(core.extensions.historical[local]||core.extensions.medieval[local]);
+    const id=shared?'timeline/'+local:gazetteer?'gazetteer/'+local:address;
+    sourceIds.set(address,id);
     const title=source.title||source[0],path=source.url||source[1]||'';
     const url=path&&!/^https?:/.test(path)?'https://zh.wikisource.org/zh-hans/'+path:path;
-    if(!tables.sources.has(id))add('sources',id,title,{url});
+    if(shared)assert.equal(url,shared.url,'史源编号冲突 '+address);
+    if(!tables.sources.has(id))add('sources',id,title,{url,aliases:[],citations:[]});
     const existing=tables.sources.get(id);
-    assert(existing.title===title&&existing.url===url,'史源编号冲突 '+id);
+    assert.equal(existing.url,url,'史源编号冲突 '+id);
+    if(title!==existing.title&&!existing.aliases.includes(title))existing.aliases.push(title);
+    if(!existing.citations.includes(address))existing.citations.push(address);
     return id;
   }
   function site(id,p){
@@ -46,14 +53,15 @@ export function historyCenter(periods,persons,events,journeys,places){
   }
   for(const [id,s] of Object.entries(persons.sources))cite('people',id,s);
   for(const [id,p] of Object.entries(persons.people)){
-    const person=add('people',id,p.name,{aliases:p.aliases,records:p.records,activities:p.activities});
-    for(const r of [...p.records,...p.activities]){
+    const person=add('people',id,p.name,{aliases:p.aliases,records:p.records,activities:p.activities,stages:p.stages});
+    for(const r of [...p.records,...p.activities,...p.stages]){
       for(const ref of r.sources)link(person,'sources','people/'+ref);
       if(r.eventId)link(person,'events',r.eventId);
     }
     for(const key of p.events)link(person,'events',key);
     for(const t of p.topics)link(person,'topics',t.id);
   }
+  const peopleWithoutProfile=new Set([...tables.people.values()].filter(row=>!row.records.length).map(row=>row.id));
   for(const [key,ref] of Object.entries(journeys.sources))cite('topics',key,ref);
   for(const {id,title,categories,steps,people,related,paths,tag,intro,volumes} of journeys.topics){
     const topic=add('topics',id,title,{categories,steps,paths,tag,intro,volumes});
@@ -63,12 +71,15 @@ export function historyCenter(periods,persons,events,journeys,places){
       link(topic,'places',s.site);
       link(topic,'sources','topics/'+s.source);
       if(s.eventId)link(topic,'events',s.eventId);
-      for(const key of s.people||[])link(topic,'people',key);
+      for(const key of s.people||[]){
+        link(topic,'people',key);
+        if(peopleWithoutProfile.has(key))link(tables.people.get(key),'sources','topics/'+s.source);
+      }
     }
   }
   for(const v of Object.values(periods)){
     const volume=v.volume;
-    const polity=key=>polityId(volume,key);
+    const polity=key=>polityKey(volume,key);
     for(const s of v.sources)cite(volume,s.id,s);
     for(const p of v.register||[]){
       const row=site(p.id,p);
@@ -78,7 +89,7 @@ export function historyCenter(periods,persons,events,journeys,places){
     }
     for(const s of v.states){
       const id=polity(s.id);
-      const row=tables.polities.get(id)||add('polities',id,s.name,{spans:[],aliases:[]});
+      const row=tables.polities.get(id)||add('polities',id,s.name,{spans:[],aliases:[],chronologies:[]});
       const seats=v.variants.filter(p=>p.state===s.id);
       row.aliases=[...new Set([...row.aliases,s.name,...seats.map(seat=>seat.name)].filter(name=>name&&name!==row.title))];
       const rulers=v.rulers.filter(r=>r.stateId===s.id);
@@ -93,15 +104,23 @@ export function historyCenter(periods,persons,events,journeys,places){
         }
         if(seat.source)link(row,'sources',volume+'/'+seat.source);
       }
-      for(const rule of rulers)for(const ref of rule.sourceIds||[])link(row,'sources',volume+'/'+ref);
+      for(const rule of rulers){
+        for(const ref of rule.sourceIds||[])link(row,'sources',volume+'/'+ref);
+        if(rule.personId){
+          const person=tables.people.get(rule.personId);
+          assert(person,volume+' 任期缺少人物 '+rule.id);
+          link(row,'people',person.id);
+          link(person,'polities',row.id);
+        }
+      }
     }
     for(const e of v.events){
       const event=tables.events.get(e.eventId);
       assert(event&&event.year===e.year,e.key+' 纪年冲突');
-      const siteId=e.site||volume+'/event/'+e.key;
+      const siteId=e.original?.site||e.site||volume+'/event/'+e.key;
       site(siteId,{name:e.site?tables.places.get(siteId)?.title||e.place:e.place,modern:e.modern,xy:e.xy});
       const polityIds=e.ids.map(polity);
-      event.accounts.push({volume,key:e.key,title:e.title,siteId,polityIds,date:e.date,paragraphs:e.paragraphs,basis:e.how});
+      event.accounts.push({volume,shared:e.original?datasetFor(volume)+'/'+e.original.id:undefined,key:e.key,title:e.title,siteId,polityIds,date:e.date,paragraphs:e.paragraphs,basis:e.how});
       link(event,'places',siteId);
       for(const id of polityIds)link(event,'polities',id);
       for(const id of e.people)link(event,'people',id);
@@ -134,7 +153,15 @@ export function historyCenter(periods,persons,events,journeys,places){
       link(row,'polities',polity(key));
     }
   }
-  for(const key of Object.keys(exceptions))assert(used.has(key),'无效政权别名 '+key);
+  for(const [book,b] of Object.entries(core.books)){
+    if(book==='xia-shang')continue;
+    for(const {uid,id,name,start,end} of b.states){
+      const row=tables.polities.get(uid);
+      assert(row,book+' 缺少政权 '+id);
+      row.chronologies.push({book,id,name,start,end,reason:exceptionFor(book,id)?.[6]});
+      if(row.title!==name&&!row.aliases.includes(name))row.aliases.push(name);
+    }
+  }
   validateHistory(tables);
   return tables;
 }

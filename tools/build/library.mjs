@@ -24,13 +24,14 @@ export function identities(snapshot=json('people'),local=json('identities')){
   const checked=new Set();
   for(const [id,p] of Object.entries(people)){
     assert(/^[a-z0-9-]+$/.test(id)&&p.name&&Array.isArray(p.aliases),id);
-    p.activities=[];p.events=[];p.topics=[];
+    p.activities=[];p.stages=[];p.events=[];p.topics=[];
     for(const r of p.records)assert(r.sources?.length&&r.sources.every(k=>sources[k]?.url?.startsWith('https://')),id);
   }
   for(const a of activities){
-    assert(!checked.has(a.id)&&people[a.person]&&a.sources?.length&&a.sources.every(k=>sources[k]?.url?.startsWith('https://')),a.id);
-    checked.add(a.id);
-    people[a.person].activities.push(a);
+    const uid=(a.biography?'biography/':'activity/')+a.book+'/'+a.id;
+    assert(!checked.has(uid)&&people[a.person]&&a.sources?.length&&a.sources.every(k=>sources[k]?.url?.startsWith('https://')),a.id);
+    checked.add(uid);
+    people[a.person][a.biography?'stages':'activities'].push({...a,uid});
   }
   return {people,sources};
 }
@@ -58,12 +59,15 @@ export function connectEvents(periods,people,{groups,details}=json('events')){
     e.eventId=id;
     const extra=details[id]||{};
     if(extra.date)e.date=interval(extra.date,e.year);
-    e.people=extra.people||[];
+    if(e.original)assert.equal(e.original.uid,id,address+' 共享事件编号不符');
+    e.people=[...new Set([...(extra.people||[]),...(e.original?.participants||[])])];
     for(const key of e.people)assert(people[key],key);
     record.entries.push({volume:v.volume,title:e.title,place:e.place,key:e.key,
       url:v.volume+'.html#year='+time.yearParam(e.year)+'&event='+e.key});
     events.set(id,record);
   }
+  // A parallel account can carry only a subset of the same event's participants.
+  // Keep account-specific lists on the map and use their union for reverse lookup.
   for(const id in details)assert(events.has(id),id);
   for(const v of Object.values(periods))orderEvents(v.events);
   return events;
@@ -150,14 +154,14 @@ export function library(periods,journeys,events,{people,sources}){
     if(p.topic)assert(p.topics.some(t=>t.id===p.topic),id+' 缺少人物专题');
     const book=p.records[0]?.book||'extra';
     const bundle=profiles[book]??={people:{},sources:{}};
-    for(const r of [...p.records,...p.activities]){
+    for(const r of [...p.records,...p.activities,...p.stages]){
       for(const k of r.sources)bundle.sources[k]=sources[k];
       if(r.entry)r.eventId=targets.get(r.book+'/'+r.entry);
     }
     bundle.people[id]=p;
     names.push({id,name:p.name,aliases:p.aliases,book,role:p.records[0]?.role||'地图人物',
       eras:[...new Set(p.records.map(r=>titles[r.book]))],
-      events:[...new Set([...p.events,...p.activities.map(a=>a.eventId).filter(Boolean)])],topics:p.topics.map(t=>t.id)});
+      events:[...new Set([...p.events,...[...p.activities,...p.stages].map(a=>a.eventId).filter(Boolean)])],topics:p.topics.map(t=>t.id)});
   }
   const places=placeDirectory(periods,journeys.sites);
   // These sites link directly to the travel account that mentions them.

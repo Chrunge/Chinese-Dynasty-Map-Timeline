@@ -85,9 +85,7 @@
     },
     {
       "key": "tk-event-01-dongzhuo",
-      "year": 190,
       "entry": "tk-event-01-dongzhuo",
-      "site": "长安",
       "polities": [
         "eh"
       ],
@@ -96,9 +94,7 @@
     },
     {
       "key": "tk-event-02-xudu-tuntian",
-      "year": 196,
       "entry": "tk-event-02-xudu-tuntian",
-      "site": "许",
       "polities": [
         "eh",
         "ca"
@@ -108,9 +104,7 @@
     },
     {
       "key": "tk-event-03-sunce-jiangdong",
-      "year": 200,
       "entry": "tk-event-03-sunce-jiangdong",
-      "site": "吴",
       "polities": [
         "sw"
       ],
@@ -119,9 +113,7 @@
     },
     {
       "key": "tk-event-04-guandu",
-      "year": 200,
       "entry": "tk-event-04-guandu",
-      "site": "官渡",
       "polities": [
         "ca",
         "ys"
@@ -142,9 +134,7 @@
     },
     {
       "key": "tk-event-05-longzhong",
-      "year": 207,
       "entry": "tk-event-05-longzhong",
-      "site": "隆中",
       "polities": [
         "lb",
         "jz"
@@ -154,9 +144,7 @@
     },
     {
       "key": "tk-event-06-chibi",
-      "year": 208,
       "entry": "tk-event-06-chibi",
-      "site": "赤壁",
       "polities": [
         "ca",
         "lb",
@@ -178,9 +166,7 @@
     },
     {
       "key": "tk-event-07-liubei-yizhou",
-      "year": 214,
       "entry": "tk-event-07-liubei-yizhou",
-      "site": "成都",
       "polities": [
         "lb",
         "yz"
@@ -190,9 +176,7 @@
     },
     {
       "key": "tk-event-08-hanzhong-jingzhou",
-      "year": 219,
       "entry": "tk-event-08-hanzhong-jingzhou",
-      "site": "定军山",
       "polities": [
         "lb",
         "ca"
@@ -214,9 +198,7 @@
     },
     {
       "key": "tk-event-09-jiupin",
-      "year": 220,
       "entry": "tk-event-09-jiupin",
-      "site": "洛阳",
       "polities": [
         "cw"
       ],
@@ -225,9 +207,7 @@
     },
     {
       "key": "tk-event-10-wei-establishment",
-      "year": 220,
       "entry": "tk-event-10-wei-establishment",
-      "site": "洛阳",
       "polities": [
         "cw",
         "eh"
@@ -237,9 +217,7 @@
     },
     {
       "key": "tk-event-11-shu-establishment",
-      "year": 221,
       "entry": "tk-event-11-shu-establishment",
-      "site": "成都",
       "polities": [
         "sh"
       ],
@@ -248,9 +226,7 @@
     },
     {
       "key": "tk-event-12-yiling",
-      "year": 222,
       "entry": "tk-event-12-yiling",
-      "site": "夷陵",
       "polities": [
         "sh",
         "wu"
@@ -260,9 +236,7 @@
     },
     {
       "key": "tk-event-13-wu-jianyuan",
-      "year": 222,
       "entry": "tk-event-13-wu-jianyuan",
-      "site": "武昌",
       "polities": [
         "wu"
       ],
@@ -271,9 +245,7 @@
     },
     {
       "key": "tk-event-14-baidicheng",
-      "year": 223,
       "entry": "tk-event-14-baidicheng",
-      "site": "白帝",
       "polities": [
         "sh"
       ],
@@ -304,9 +276,7 @@
     },
     {
       "key": "tk-event-15-zhuge-beifa",
-      "year": 228,
       "entry": "tk-event-15-zhuge-beifa",
-      "site": "街亭",
       "polities": [
         "sh",
         "cw"
@@ -316,9 +286,7 @@
     },
     {
       "key": "tk-event-16-sunquan-emperor",
-      "year": 229,
       "entry": "tk-event-16-sunquan-emperor",
-      "site": "武昌",
       "polities": [
         "wu"
       ],
@@ -327,9 +295,7 @@
     },
     {
       "key": "tk-event-17-wuzhangyuan",
-      "year": 234,
       "entry": "tk-event-17-wuzhangyuan",
-      "site": "五丈原",
       "polities": [
         "sh",
         "cw"
@@ -339,9 +305,7 @@
     },
     {
       "key": "tk-event-18-liaodong",
-      "year": 238,
       "entry": "tk-event-18-liaodong",
-      "site": "襄平",
       "polities": [
         "cw"
       ],
@@ -350,9 +314,7 @@
     },
     {
       "key": "tk-event-19-gaopingling",
-      "year": 249,
       "entry": "tk-event-19-gaopingling",
-      "site": "高平陵",
       "polities": [
         "cw"
       ],
@@ -361,9 +323,7 @@
     },
     {
       "key": "tk-event-20-caomao-death",
-      "year": 260,
       "entry": "tk-event-20-caomao-death",
-      "site": "洛阳",
       "polities": [
         "cw"
       ],
@@ -372,9 +332,7 @@
     },
     {
       "key": "tk-event-21-wei-conquers-shu",
-      "year": 263,
       "entry": "tk-event-21-wei-conquers-shu",
-      "site": "成都",
       "polities": [
         "cw",
         "sh"
@@ -384,9 +342,7 @@
     },
     {
       "key": "tk-event-22-jin-establishment",
-      "year": 265,
       "entry": "tk-event-22-jin-establishment",
-      "site": "洛阳",
       "polities": [
         "cw",
         "wj"
@@ -396,9 +352,7 @@
     },
     {
       "key": "tk-event-23-jin-conquers-wu",
-      "year": 280,
       "entry": "tk-event-23-jin-conquers-wu",
-      "site": "建业",
       "polities": [
         "wj",
         "wu"

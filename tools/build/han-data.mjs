@@ -33,14 +33,14 @@ export function chronologyAtlas(volume,base,geo){
   }
   const sources=[...timeline.sources,...Object.values(refs)];
   const events=json(volume+'-events').map(row=>{
-    const year=date(row.date),p=registry.get(row.site);
     const original=row.entry?timeline.events.find(e=>e.id===row.entry):null;
-    assert(row.entry?original?.year===year:refs[row.source],row.title+' 纪年或史源');
+    assert(row.entry?original&&row.date==null&&row.site==null:refs[row.source],row.title+' 纪年或史源');
+    const year=original?.year??date(row.date),site=original?.site??row.site,p=registry.get(site);
     assert(p&&p.start>=year&&year>=p.end,row.title+' 地名');
     const key=original?.id||row.source+'-'+row.site+'-'+(year>0?'bce'+year:'ce'+(1-year));
     const sourceIds=original?.sourceIds||[row.source];
     const how=p.now+'。';
-    return {key,site:row.site,original,sourceIds,year,title:row.title,short:original?.name||row.title,
+    return {key,site,original,sourceIds,year,title:row.title,short:original?.name||row.title,
       place:p.name,xy:p.xy,modern:p.modern,now:p.now,ids:row.ids,paragraphs:[row.story],how,
       tag:original?.kind||'史事'};
   }).sort((a,b)=>b.year-a.year);

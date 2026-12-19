@@ -80,9 +80,7 @@
   "events": [
     {
       "key": "wj-event-01-westernjin-founding",
-      "year": 265,
       "entry": "wj-event-01-westernjin-founding",
-      "site": "洛阳",
       "polities": [
         "wj"
       ],
@@ -91,9 +89,7 @@
     },
     {
       "key": "wj-event-02-conquest-of-wu",
-      "year": 280,
       "entry": "wj-event-02-conquest-of-wu",
-      "site": "建业",
       "polities": [
         "wj",
         "wu"
@@ -103,9 +99,7 @@
     },
     {
       "key": "wj-event-03-war-of-eight-princes",
-      "year": 291,
       "entry": "wj-event-03-war-of-eight-princes",
-      "site": "洛阳",
       "polities": [
         "wj"
       ],
@@ -125,9 +119,7 @@
     },
     {
       "key": "wj-event-04-liuyuan-chenghan-304",
-      "year": 304,
       "entry": "wj-event-04-liuyuan-chenghan-304",
-      "site": "离石",
       "polities": [
         "hz",
         "wj"
@@ -148,9 +140,7 @@
     },
     {
       "key": "wj-event-05-yongjia-disaster",
-      "year": 311,
       "entry": "wj-event-05-yongjia-disaster",
-      "site": "洛阳",
       "polities": [
         "wj",
         "hz"
@@ -172,9 +162,7 @@
     },
     {
       "key": "wj-event-06-eastern-jin-founding",
-      "year": 317,
       "entry": "wj-event-06-eastern-jin-founding",
-      "site": "建康",
       "polities": [
         "ej"
       ],
@@ -195,9 +183,7 @@
     },
     {
       "key": "wj-event-07-zuti-northern-expedition",
-      "year": 320,
       "entry": "wj-event-07-zuti-northern-expedition",
-      "site": "睢阳",
       "polities": [
         "ej",
         "lz"
@@ -219,9 +205,7 @@
     },
     {
       "key": "wj-event-08-huanwen-campaigns",
-      "year": 347,
       "entry": "wj-event-08-huanwen-campaigns",
-      "site": "成都",
       "polities": [
         "ej",
         "ch"
@@ -242,9 +226,7 @@
     },
     {
       "key": "wj-event-09-fujian-wangmeng-unify-north",
-      "year": 370,
       "entry": "wj-event-09-fujian-wangmeng-unify-north",
-      "site": "邺",
       "polities": [
         "fq",
         "fy"
@@ -266,9 +248,7 @@
     },
     {
       "key": "wj-event-10-battle-of-feishui",
-      "year": 383,
       "entry": "wj-event-10-battle-of-feishui",
-      "site": "寿春",
       "polities": [
         "ej",
         "fq"
@@ -289,9 +269,7 @@
     },
     {
       "key": "wj-event-11-canhepi-northern-wei-rise",
-      "year": 395,
       "entry": "wj-event-11-canhepi-northern-wei-rise",
-      "site": "参合陂",
       "polities": [
         "nw",
         "ay"
@@ -324,9 +302,7 @@
     },
     {
       "key": "wj-event-12-liuyu-northern-expeditions",
-      "year": 417,
       "entry": "wj-event-12-liuyu-northern-expeditions",
-      "site": "长安",
       "polities": [
         "ej",
         "aq"
@@ -336,9 +312,7 @@
     },
     {
       "key": "wj-event-13-liusong-founding-yuanjia",
-      "year": 420,
       "entry": "wj-event-13-liusong-founding-yuanjia",
-      "site": "建康",
       "polities": [
         "ej",
         "ls"
@@ -348,9 +322,7 @@
     },
     {
       "key": "wj-event-14-taiwudi-unify-north",
-      "year": 439,
       "entry": "wj-event-14-taiwudi-unify-north",
-      "site": "姑臧",
       "polities": [
         "nw",
         "bl"
@@ -372,9 +344,7 @@
     },
     {
       "key": "wj-event-15-taihe-reforms-luoyang",
-      "year": 494,
       "entry": "wj-event-15-taihe-reforms-luoyang",
-      "site": "洛阳",
       "polities": [
         "nw"
       ],
@@ -395,9 +365,7 @@
     },
     {
       "key": "wj-event-16-zhongli-battle",
-      "year": 507,
       "entry": "wj-event-16-zhongli-battle",
-      "site": "钟离",
       "polities": [
         "la",
         "nw"
@@ -407,9 +375,7 @@
     },
     {
       "key": "wj-event-17-six-garrisons-heyin",
-      "year": 528,
       "entry": "wj-event-17-six-garrisons-heyin",
-      "site": "河阴",
       "polities": [
         "nw"
       ],
@@ -442,9 +408,7 @@
     },
     {
       "key": "wj-event-18-houjing-rebellion",
-      "year": 548,
       "entry": "wj-event-18-houjing-rebellion",
-      "site": "历阳",
       "polities": [
         "la"
       ],
@@ -453,9 +417,7 @@
     },
     {
       "key": "wj-event-19-shaoyuan-yubi-fubing",
-      "year": 550,
       "entry": "wj-event-19-shaoyuan-yubi-fubing",
-      "site": "邺",
       "polities": [
         "nq",
         "ew"
@@ -477,9 +439,7 @@
     },
     {
       "key": "wj-event-20-zhou-wudi-unify-north",
-      "year": 577,
       "entry": "wj-event-20-zhou-wudi-unify-north",
-      "site": "邺",
       "polities": [
         "nz",
         "nq"
@@ -501,9 +461,7 @@
     },
     {
       "key": "wj-event-21-sui-conquest-of-chen",
-      "year": 589,
       "entry": "wj-event-21-sui-conquest-of-chen",
-      "site": "建康",
       "polities": [
         "s",
         "sc"

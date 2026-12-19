@@ -1,5 +1,5 @@
 import {DatabaseSync} from 'node:sqlite';
-import {existsSync} from 'node:fs';
+import {existsSync,mkdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {kinds,validateHistory} from './history.mjs';
 
@@ -54,6 +54,7 @@ export function writeDatabase(path,kind,rows,{check=false}={}){
 export function exportDatabases(center,check=false){
   validateHistory(center);
   for(const kind of kinds){
+    if(!check)mkdirSync('data/'+kind,{recursive:true});
     writeDatabase('data/'+kind+'/index.sqlite',kind,center[kind],{check});
     console.log(kind,center[kind].size,'条，回读校验通过');
   }

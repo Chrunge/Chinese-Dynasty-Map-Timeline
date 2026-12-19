@@ -1,7 +1,7 @@
 const extraCollections={政权:'polities',疆域:'territories',史源:'sources'};
 function sourceScope(id){
   const scope=id.split('/')[0];
-  return volumes.find(v=>v.volume===scope)?.title||({people:'人物',topics:'专题',domains:'疆域图录'})[scope]||scope;
+  return volumes.find(v=>v.volume===scope)?.title||({timeline:'朝代时间线',gazetteer:'地名与沿革',people:'人物',topics:'专题',domains:'疆域图录'})[scope]||scope;
 }
 function mapRecord(volume,year,place,label){
   const address=volume+'.html#year='+yearParam(year)+(place?'&place='+encodeURIComponent(place):'');
@@ -13,7 +13,8 @@ function referenceLink(row){
 async function recordBody(kind,row){
   if(kind==='sources')return referenceLink(row);
   if(kind==='polities'){
-    return row.spans.map(s=>{
+    const notes=new Set(row.chronologies.filter(c=>c.reason).map(c=>'年表所列时段为'+westRange(c)+'。'+c.reason));
+    return [...notes].map(text=>'<p>'+safe(text)+'</p>').join('')+row.spans.map(s=>{
       const names=[...new Set([s.name,...s.seats.map(p=>p.name)].filter(Boolean))];
       return mapRecord(s.volume,s.start,s.localId,names.join('、')+' · '+westRange(s));
     }).join('');

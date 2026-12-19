@@ -19,13 +19,14 @@ function volumeFor(volumes,year,preferred){
 function westPeriod(records,year){
   if(!Number.isInteger(year)||year>records.start||year<records.last)throw RangeError('超出本图纪年范围');
   const spans=r=>r.start>=year&&year>=r.end;
-  const kings=records.royals.filter(r=>spans(r)&&(r.from==null||year<=r.from));
+  const reigning=r=>!r.contextual&&Math.max(r.start,r.accession??r.start)>=year&&year>=r.end;
+  const kings=records.royals.filter(r=>reigning(r)&&(r.from==null||year<=r.from));
   const active=new Map();
   for(const origin of records.places){
     const polity=records.states.find(s=>s.id===origin.id);
     if(year>polity.start||year<=polity.fall||polity.interruptions?.some(spans))continue;
     const change=records.variants.find(c=>c.state===origin.id&&spans(c));
-    const rules=records.rulers.filter(r=>r.stateId===origin.id&&spans(r));
+    const rules=records.rulers.filter(r=>r.stateId===origin.id&&reigning(r));
     const current={...origin,...change,king:rules.map(r=>r.name).join('、'),lands:[]};
     for(const {state,start,end,values} of records.overrides||[]){
       if(state===origin.id&&spans({start,end}))Object.assign(current,values);

@@ -1,3 +1,4 @@
+import {compareFoundation} from './tools/validate/shared.mjs';
 import {validateArchitecture} from './tools/validate/architecture.mjs';
 import {scriptsFor} from './tools/build/scripts.mjs';
 import {historyCenter,kinds} from './tools/build/history.mjs';
@@ -42,6 +43,8 @@ const events=connectEvents(periods,persons.people);
 const journeys=journeyAtlas(periods,geo,landscape);
 const {directory:libraryIndex,profiles,places}=library(periods,journeys,events,persons);
 const center=historyCenter(periods,persons,events,journeys,places);
+const agreement=compareFoundation(center);
+console.log('共享资料核对通过',JSON.stringify({...agreement,windows:agreement.windows.length}));
 if(!process.argv.includes('--check'))mkdirSync('dist/history',{recursive:true});
 for(const kind of kinds){
   emit('history/'+kind+'.js','registerPack("db-'+kind+'",'+JSON.stringify([...center[kind].values()])+');\n');

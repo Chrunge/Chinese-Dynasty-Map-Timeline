@@ -74,9 +74,7 @@
   "events": [
     {
       "key": "yuan-event-01-temujin-kurultai-yassa",
-      "year": 1206,
       "entry": "yuan-event-01-temujin-kurultai-yassa",
-      "site": "斡难河",
       "polities": [
         "my"
       ],
@@ -97,9 +95,7 @@
     },
     {
       "key": "yuan-event-02-ogedei-chucai-conquer-jin",
-      "year": 1234,
       "entry": "yuan-event-02-ogedei-chucai-conquer-jin",
-      "site": "蔡州",
       "polities": [
         "my",
         "ns",
@@ -144,9 +140,7 @@
     },
     {
       "key": "yuan-event-03-liangzhou-dali-diaoyucheng",
-      "year": 1259,
       "entry": "yuan-event-03-liangzhou-dali-diaoyucheng",
-      "site": "钓鱼城",
       "polities": [
         "my",
         "ns"
@@ -178,9 +172,7 @@
     },
     {
       "key": "yuan-event-04-kublai-found-yuan-unification",
-      "year": 1271,
       "entry": "yuan-event-04-kublai-found-yuan-unification",
-      "site": "燕京元",
       "polities": [
         "my",
         "ns"
@@ -237,9 +229,7 @@
     },
     {
       "key": "yuan-event-05-province-xuanzhengyuan-shoushili",
-      "year": 1280,
       "entry": "yuan-event-05-province-xuanzhengyuan-shoushili",
-      "site": "大都",
       "polities": [
         "my"
       ],
@@ -325,9 +315,7 @@
     },
     {
       "key": "yuan-event-06-yanyou-keju-zhizhi-tianli",
-      "year": 1315,
       "entry": "yuan-event-06-yanyou-keju-zhizhi-tianli",
-      "site": "大都",
       "polities": [
         "my"
       ],
@@ -347,9 +335,7 @@
     },
     {
       "key": "yuan-event-07-toqto-zhizheng-three-histories",
-      "year": 1343,
       "entry": "yuan-event-07-toqto-zhizheng-three-histories",
-      "site": "大都",
       "polities": [
         "my"
       ],
@@ -475,9 +461,7 @@
     },
     {
       "key": "yuan-event-08-red-turban-ming-conquer-dadu",
-      "year": 1368,
       "entry": "yuan-event-08-red-turban-ming-conquer-dadu",
-      "site": "大都",
       "polities": [
         "m",
         "my",
