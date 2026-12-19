@@ -1,15 +1,15 @@
 // Keep dated territorial sketches separate from the timeline's local activity areas.
 let domainRows=[],domainStamp=0,domainTable=null;
 const domainKinds={line:'局部疆界',map:'分界示意',range:'区域概略',seat:'治所与驻地',office:'军政管辖',contact:'交往',contested:'争夺地',neighbor:'周边势力',indirect:'羁縻'};
-function setDomains(table,period){
-  const rows=(table?.entries||[]).filter(r=>r.start>=period.year&&r.end<=period.year&&(!r.state||period.active.has(r.state)));
+function setDomains(table,context){
+  const rows=(table?.entries||[]).filter(r=>r.start>=context.year&&r.end<=context.year&&(!r.state||context.active.has(r.state)));
   if(domainTable===table&&rows.length===domainRows.length&&rows.every((r,i)=>r===domainRows[i].record))return;
   domainTable=table;
   domainStamp++;
   for(const row of domainRows)row.el.remove();
   domainRows=rows.map(record=>{
     const {xy,areas,state,kind,name}=record;
-    const color=period.active.get(state)?.color||({contested:'#944629',neighbor:'#77567d',indirect:'#986928'}[kind]||'#35695b');
+    const color=context.active.get(state)?.color||({contested:'#944629',neighbor:'#77567d',indirect:'#986928'}[kind]||'#35695b');
     const el=document.createElement('button');
     el.className='domainLabel '+kind;el.hidden=true;
     el.textContent=name;el.title=record.note;
@@ -43,13 +43,13 @@ function paintDomains(ctx,z,land){
   for(const {record,paths,rings,color} of domainRows){
     if(hiddenPolities.has(record.state))continue;
     const kind=record.kind,primary=kind==='map',line=kind==='line';
-    const weight=accent&&accent!==record.state ? .3 : 1;
+    const weight=reading.accent&&reading.accent!==record.state ? .3 : 1;
     ctx.fillStyle=ctx.strokeStyle=color;
     ctx.setLineDash(line?[10/z,3/z,2/z,3/z]:[3/z,4/z]);
     ctx.lineWidth=(line?1.8:1.3)/z;
     for(const path of paths){
       if(!line){
-        ctx.globalAlpha=weight*(accent===record.state&&accent ? .52 : primary ? .34 : .14);
+        ctx.globalAlpha=weight*(reading.accent===record.state&&reading.accent ? .52 : primary ? .34 : .14);
         ctx.fill(path);
       }
       if(kind==='contested'){
@@ -82,7 +82,7 @@ function ringsBounds(points){
 function layoutDomains({w:width,h:height,left,top,z},fits,occupy){
   for(const {el,point,record} of domainRows){
     el.hidden=true;
-    if(mode==='modern'||!layers.domains||continental||hiddenPolities.has(record.state))continue;
+    if(reading.mode==='modern'||!layers.domains||continental||hiddenPolities.has(record.state))continue;
     const x=left+point[0]*z,y=top+point[1]*z;
     if(record.kind==='map'&&layers.nations&&!nationLabels.get(record.state)?.hidden)continue;
     const w=record.name.length*13+24,h=24;
@@ -105,7 +105,7 @@ function domainGuide(){
     '<p>底图坐标和轮廓由本项目概绘。图录的年份是本图选取的展示时段，机构存续时间见各条说明。留白处未绘，不能据此推算疆域面积。</p>';
 }
 function domainSummary(){
-  if(!atlas.domains)return '';
+  if(!reading.book.domains)return '';
   const title=domainRows.map(r=>r.record.name).join('、');
   const note=domainRows.some(r=>['map','line'].includes(r.record.kind))?'实线或点划线 · 形势图概绘':
     domainRows.some(r=>r.paths.length)?'短虚线 · 地区概略':'标记 · 地望参照';
@@ -116,11 +116,11 @@ function domainDate(r){
   return r.start===r.end?westYear(r.start):westRange(r);
 }
 function openDomains(selected){
-  if(atlas.journeys)pause();else stop();
-  const table=domainTable||atlas.domains;
+  if(reading.book.journeys)pause();else stop();
+  const table=domainTable||reading.book.domains;
   const visible=domainRows.map(r=>r.record);
   const rows=selected?[selected]:[...visible,...table.entries.filter(r=>!visible.includes(r))];
-  const year=atlas.journeys?route.steps[index].year:period.year;
+  const year=reading.book.journeys?reading.route.steps[reading.index].year:reading.period.year;
   dialog(westYear(year)+' · 疆域与设治',domainGuide()+
     rows.map(r=>{
       const current=visible.includes(r);
@@ -128,7 +128,7 @@ function openDomains(selected){
         '<h3>'+r.name+'</h3><p>'+r.note+'</p><div class="references">'+r.sources.map(id=>{
           const [title,url]=table.references[id];
           return '<a target="_blank" rel="noopener" href="'+url+'">'+title+' ↗</a>';
-        }).join('')+'</div>'+(atlas.journeys?'':'<button class="domainMore" data-domain="'+table.entries.indexOf(r)+'">'+
+        }).join('')+'</div>'+(reading.book.journeys?'':'<button class="domainMore" data-domain="'+table.entries.indexOf(r)+'">'+
         (current?'查看位置':'转到'+westYear(r.start))+' →</button>')+'</section>';
     }).join(''));
   for(const button of $('content').querySelectorAll('[data-domain]'))button.onclick=()=>{
@@ -143,14 +143,14 @@ function fitDomains(record){
   if(!rows.length)return;
   const pts=rows.flatMap(r=>[r.point,...r.rings.flat()]);
   if(!record)for(const r of rows){
-    const capital=period.active.get(r.record.state);
+    const capital=reading.period.active.get(r.record.state);
     if(capital)pts.push(project(capital.xy));
   }
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
   const l=Math.min(...xs),t=Math.min(...ys),r=Math.max(...xs),b=Math.max(...ys);
-  const {w,h}=view.frame;
+  const {w,h}=reading.view.frame;
   layers.domains=true;
-  if(mode==='modern')mode='compare';
-  view.set((l+r)/2,(t+b)/2,Math.min(.55,w*.77/Math.max(r-l,1),h*.68/Math.max(b-t,1)));
+  if(reading.mode==='modern')reading.mode='compare';
+  reading.view.set((l+r)/2,(t+b)/2,Math.min(.55,w*.77/Math.max(r-l,1),h*.68/Math.max(b-t,1)));
   refresh();
 }

@@ -22,7 +22,7 @@ function safe(value){
   return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 }
 function personChips(ids){
-  return ids?.length?'<div class="peopleLinks">'+ids.map(id=>'<button data-person="'+id+'">'+safe(atlas.personNames[id])+' ↗</button>').join('')+'</div>':'';
+  return ids?.length?'<div class="peopleLinks">'+ids.map(id=>'<button data-person="'+id+'">'+safe(reading.book.personNames[id])+' ↗</button>').join('')+'</div>':'';
 }
 const topicHref=(id,step=1)=>'journeys.html#route='+id+'&step='+step;
 function bookLink(entry){
@@ -41,7 +41,7 @@ async function quickLookup(input){
     if(!dest.isConnected||q!==input.value.trim())return;
     const people=db.names.filter(p=>[p.name,...p.aliases].includes(q));
     dest.innerHTML=people.map(personButton).join('')+Object.values(db.events).flatMap(e=>e.entries)
-      .filter(e=>e.title===q&&e.volume!==atlas.volume).slice(0,4).map(bookLink).join('');
+      .filter(e=>e.title===q&&e.volume!==reading.book.volume).slice(0,4).map(bookLink).join('');
   }catch(err){dest.textContent=err.message}
 }
 function personButton(p){

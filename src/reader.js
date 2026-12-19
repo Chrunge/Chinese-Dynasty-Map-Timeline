@@ -4,17 +4,17 @@ const main=document.querySelector('main');
 const link=(url,name)=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+' ↗</a>';
 const dot=p=>'<i class="dot" style="--tone:'+p.color+'"></i>';
 function openScene(item,save=true){
-  scene=item;targetCity=null;place=null;
+  store.commit('scene',{scene:item,targetCity:null,place:null});
   modal.close();expand(false);
   const [id,title,xy,zoom,question,first,second,refs]=item;
-  const {w,h}=view.frame;
-  view.set(...project(xy),zoom*Math.min(w/1030,h/705,1.6));
+  const {w,h}=reading.view.frame;
+  reading.view.set(...project(xy),zoom*Math.min(w/1030,h/705,1.6));
   Object.assign(layers,{wetlands:true,coasts:true,streams:true,modernWater:true});
   if(id==='jin')Object.assign(layers,{areas:true,cities:true,nations:true,land:true,sites:true});
   setMode('compare');
   const next=landscape.scenes[(landscape.scenes.indexOf(item)+1)%landscape.scenes.length];
   $('landscapes').classList.add('active');
-  $('story').innerHTML='<button class="back">← 回到'+chapter.title+'</button>'+
+  $('story').innerHTML='<button class="back">← 回到'+reading.chapter.title+'</button>'+
     '<div class="rubric">山河变迁 · '+String(landscape.scenes.indexOf(item)+1).padStart(2,'0')+'</div>'+
     '<h1>'+title+'</h1><p class="caption">'+question+'</p><p>'+first+'</p><p>'+second+'</p>'+
     '<div class="chips"><button data-recenter>回到本图</button><button data-next>下一处　'+next[1]+' →</button></div>'+
@@ -28,7 +28,7 @@ function openScene(item,save=true){
   for(const btn of $('steps').children)btn.removeAttribute('aria-current');
   $('reader').scrollTop=0;
   document.title=title+' · 山河变迁 | 山河纪年';
-  const hash='#chapter='+chapter.key+'&scene='+id;
+  const hash='#chapter='+reading.chapter.key+'&scene='+id;
   if(save&&location.hash!==hash)history.pushState(null,'',hash);
 }
 $('landscapes').onclick=()=>{
@@ -41,32 +41,32 @@ $('landscapes').onclick=()=>{
   };
 };
 function renderStory(){
-  scene=null;$('landscapes').classList.remove('active');
-  const item=place||chapter;
-  const title=place?(place.name===place.city?place.name+'国':place.name+' · '+place.city):chapter.title;
-  const rubric=place?(place.kind==='region'?'区域':'都邑')+' · '+place.king:chapter.date;
-  const related=place?'':'<h3>相关列国</h3><div class="chips">'+chapter.ids.map(id=>{
+  reading.scene=null;$('landscapes').classList.remove('active');
+  const item=reading.place||reading.chapter;
+  const title=reading.place?(reading.place.name===reading.place.city?reading.place.name+'国':reading.place.name+' · '+reading.place.city):reading.chapter.title;
+  const rubric=reading.place?(reading.place.kind==='region'?'区域':'都邑')+' · '+reading.place.king:reading.chapter.date;
+  const related=reading.place?'':'<h3>相关列国</h3><div class="chips">'+reading.chapter.ids.map(id=>{
     const p=places.get(id);
     return '<button data-place="'+id+'">'+dot(p)+p.name+'</button>';
   }).join('')+'</div>';
-  const tail=place?(place.timelineId?'&item=country%3A'+place.timelineId:''):
-    chapter.key==='chengpu'?'&item=event%3Ae25':'';
-  $('story').innerHTML=(place?'<button class="back">← 回到'+chapter.title+'</button>':'')+
+  const tail=reading.place?(reading.place.timelineId?'&item=country%3A'+reading.place.timelineId:''):
+    reading.chapter.key==='chengpu'?'&item=event%3Ae25':'';
+  $('story').innerHTML=(reading.place?'<button class="back">← 回到'+reading.chapter.title+'</button>':'')+
     '<div class="rubric">'+rubric+'</div><h1>'+title+'</h1>'+
     '<button class="loc"><svg viewBox="0 0 24 24"><path d="M12 22C10 19 4 14 4 9a8 8 0 0 1 16 0c0 5-6 10-8 13Z"/><circle cx="12" cy="9" r="2.6"/></svg>'+item.now+' <em>定位</em></button>'+
-    '<button id="pair" title="对照古地和附近的现代城市"><i class="'+(place?'point':'pinKey')+'"></i>'+ (place?place.city:chapter.place)+'<span></span><i class="modernKey"></i>'+pairedCity().name+'<em>对照位置 ↗</em></button>'+
-    (place?'<p>'+place.info+'</p>':chapter.paragraphs.map(s=>'<p>'+s+'</p>').join('')+
-      '<blockquote>'+chapter.quote+link(source,'《春秋》僖公二十八年')+'</blockquote>')+
-    related+'<details><summary>地望说明</summary><p>'+item.how+'</p>'+(place?'<p>参见'+place.basis+'</p>':'')+'</details>'+
+    '<button id="pair" title="对照古地和附近的现代城市"><i class="'+(reading.place?'point':'pinKey')+'"></i>'+ (reading.place?reading.place.city:reading.chapter.place)+'<span></span><i class="modernKey"></i>'+pairedCity().name+'<em>对照位置 ↗</em></button>'+
+    (reading.place?'<p>'+reading.place.info+'</p>':reading.chapter.paragraphs.map(s=>'<p>'+s+'</p>').join('')+
+      '<blockquote>'+reading.chapter.quote+link(source,'《春秋》僖公二十八年')+'</blockquote>')+
+    related+'<details><summary>地望说明</summary><p>'+item.how+'</p>'+(reading.place?'<p>参见'+reading.place.basis+'</p>':'')+'</details>'+
     '<div class="actions">'+link(timeline+tail,'中国朝代时间线')+'<a href="journeys.html#catalog">历史专题</a><button id="copy">复制此页链接</button></div>';
   $('reader').scrollTop=0;
   document.title=title+' · 前632年 | 山河纪年';
   for(const [i,b] of Array.from($('steps').children).entries()){
-    if(chapter===atlas.events[i])b.setAttribute('aria-current','step');
+    if(reading.chapter===reading.book.events[i])b.setAttribute('aria-current','step');
     else b.removeAttribute('aria-current');
   }
 }
-for(const [i,e] of atlas.events.entries()){
+for(const [i,e] of reading.book.events.entries()){
   const btn=document.createElement('button');
   btn.className='chapter';
   btn.innerHTML='<i>0'+(i+1)+'</i><div><span>'+e.date+'</span><b>'+e.short+'</b></div>';
@@ -74,28 +74,27 @@ for(const [i,e] of atlas.events.entries()){
   $('steps').append(btn);
 }
 function select(item){
-  targetCity=null;
-  if(mode==='modern')mode='compare';
-  if(item.key){chapter=item;place=null}
-  else place=item;
-  if(place&&!layers.nations&&!layers.cities)layers.nations=true;
-  if(!place)layers.sites=true;
+  reading.targetCity=null;
+  if(reading.mode==='modern')reading.mode='compare';
+  store.commit('selection',item.key?{chapter:item,place:null}:{place:item});
+  if(reading.place&&!layers.nations&&!layers.cities)layers.nations=true;
+  if(!reading.place)layers.sites=true;
   modal.close();
   expand(false);
   focusOn(item);
   renderStory();refresh();
-  const hash='#chapter='+chapter.key+(place?'&place='+place.id:'');
+  const hash='#chapter='+reading.chapter.key+(reading.place?'&place='+reading.place.id:'');
   if(location.hash!==hash)history.pushState(null,'',hash);
 }
 function readHash(){
-  targetCity=null;
+  reading.targetCity=null;
   const params=new URLSearchParams(location.hash.slice(1));
-  chapter=atlas.events.find(e=>e.key===params.get('chapter'))||atlas.events[1];
+  reading.chapter=reading.book.events.find(e=>e.key===params.get('chapter'))||reading.book.events[1];
   const route=landscape.scenes.find(item=>item[0]===params.get('scene'));
   if(route){openScene(route,false);return}
-  place=places.get(params.get('place'))||null;
-  if(place||chapter!==atlas.events[1])focusOn(place||chapter);
-  else view.home();
+  reading.place=places.get(params.get('place'))||null;
+  if(reading.place||reading.chapter!==reading.book.events[1])focusOn(reading.place||reading.chapter);
+  else reading.view.home();
   renderStory();refresh();
 }
 window.addEventListener('hashchange',readHash);
@@ -110,9 +109,9 @@ $('story').onclick=async e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
   if(btn.dataset.place)select(places.get(btn.dataset.place));
-  if(btn.classList.contains('back'))select(chapter);
+  if(btn.classList.contains('back'))select(reading.chapter);
   if(btn.id==='pair')comparePair();
-  if(btn.classList.contains('loc')){if(mode==='modern')setMode('compare');targetCity=null;expand(false);focusOn(place||chapter,true)}
+  if(btn.classList.contains('loc')){if(reading.mode==='modern')setMode('compare');reading.targetCity=null;expand(false);focusOn(reading.place||reading.chapter,true)}
   if(btn.id==='copy'){
     try{
       await navigator.clipboard.writeText(location.href);

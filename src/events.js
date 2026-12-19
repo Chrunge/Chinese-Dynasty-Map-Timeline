@@ -16,10 +16,10 @@ const reader=$('reader');
 let listBook,selectedRow;
 map.insertAdjacentHTML('beforeend','<div id="mapNote" hidden><button id="dismiss" aria-label="关闭地点提示">×</button><b></b><small></small><button id="pinFocus">定位</button><button id="pinRead">详情 ›</button></div>');
 function focusItem(){
-  if(!place&&!chapter)return;
-  if(mode==='modern')mode='compare';
-  layers[place?'cities':'sites']=true;
-  focusOn(place||chapter,true);refresh();
+  if(!reading.place&&!reading.chapter)return;
+  if(reading.mode==='modern')reading.mode='compare';
+  layers[reading.place?'cities':'sites']=true;
+  focusOn(reading.place||reading.chapter,true);refresh();
 }
 $('dismiss').onclick=()=>$('mapNote').hidden=true;
 $('pinFocus').onclick=focusItem;
@@ -47,22 +47,22 @@ function revealEvent(force=false){
 }
 new ResizeObserver(()=>revealEvent()).observe($('eventList'));
 function renderEvents(){
-  const {year,active}=period;
+  const {year,active}=reading.period;
   const list=$('eventList');
-  const bookChanged=listBook!==atlas;
+  const bookChanged=listBook!==reading.book;
   if(bookChanged){
-    listBook=atlas;
-    $('eraName').textContent=atlas.title;
-    $('eraDates').textContent=westRange({start:atlas.start,end:atlas.last});
-    $('eraNote').textContent=eraNotes[atlas.volume];
-    $('eventCount').textContent=atlas.events.length+' 件';
-    list.innerHTML=atlas.events.map((e,i)=>'<section class="entry"><button data-row="'+i+'"><time>'+shortYear(e.year)+'年</time><strong>'+safe(e.title)+'</strong></button></section>').join('');
+    listBook=reading.book;
+    $('eraName').textContent=reading.book.title;
+    $('eraDates').textContent=westRange({start:reading.book.start,end:reading.book.last});
+    $('eraNote').textContent=eraNotes[reading.book.volume];
+    $('eventCount').textContent=reading.book.events.length+' 件';
+    list.innerHTML=reading.book.events.map((e,i)=>'<section class="entry"><button data-row="'+i+'"><time>'+shortYear(e.year)+'年</time><strong>'+safe(e.title)+'</strong></button></section>').join('');
   }
   const centers=[...active.values()].filter(p=>p.kind!=='region').sort((a,b)=>b.lands.length-a.lands.length);
   const top=centers.slice(0,3).map(p=>p.name+' · '+p.city);
   $('capitals').textContent=top.length?'都邑与驻地　'+top.join('　'):'';
   $('capitals').title=centers.map(p=>p.name+' · '+p.city).join('，');
-  const idx=chapter?atlas.events.indexOf(chapter):atlas.events.findIndex(e=>e.year<year);
+  const idx=reading.chapter?reading.book.events.indexOf(reading.chapter):reading.book.events.findIndex(e=>e.year<year);
   const row=list.children[idx<0?list.children.length-1:idx];
   if(selectedRow){
     selectedRow.classList.remove('near');
@@ -70,25 +70,25 @@ function renderEvents(){
     selectedRow.querySelector('.abstract')?.remove();
   }
   selectedRow=row;
-  if(chapter){
+  if(reading.chapter){
     row.firstElementChild.setAttribute('aria-current','true');
-    row.insertAdjacentHTML('beforeend','<div class="abstract"><p>'+safe(chapter.paragraphs[0])+'</p><button data-focus>定位</button><button data-read>读详情 →</button></div>');
+    row.insertAdjacentHTML('beforeend','<div class="abstract"><p>'+safe(reading.chapter.paragraphs[0])+'</p><button data-focus>定位</button><button data-read>读详情 →</button></div>');
   }else if(row)row.classList.add('near');
   revealEvent(bookChanged);
-  const item=place||chapter;
+  const item=reading.place||reading.chapter;
   $('mapNote').hidden=!item;
   if(item){
-    $('mapNote').querySelector('b').textContent=place?place.name:chapter.title;
+    $('mapNote').querySelector('b').textContent=reading.place?reading.place.name:reading.chapter.title;
     $('mapNote').querySelector('small').textContent=(item.city||item.place)+' · '+item.now;
   }
-  if(place||!$('detailPane').hidden)openDetail();
+  if(reading.place||!$('detailPane').hidden)openDetail();
   else $('story').replaceChildren();
-  document.title=(place?.name||chapter?.title||atlas.title)+' · '+westYear(year)+' | 山河纪年';
+  document.title=(reading.place?.name||reading.chapter?.title||reading.book.title)+' · '+westYear(year)+' | 山河纪年';
 }
 $('eventList').onclick=e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
   if(btn.hasAttribute('data-focus'))focusItem();
   else if(btn.hasAttribute('data-read'))openDetail();
-  else select(atlas.events[+btn.dataset.row]);
+  else select(reading.book.events[+btn.dataset.row]);
 };

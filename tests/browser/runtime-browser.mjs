@@ -19,10 +19,10 @@ try{
    return route.fulfill({path:resolve('dist',name)});
  });
  const click=q=>p.locator(q).click();
- const waitYear=y=>p.waitForFunction(y=>period.year===y,y);
+ const waitYear=y=>p.waitForFunction(y=>reading.period.year===y,y);
  const jump=async value=>{await p.fill('#yearReadout',value);await p.press('#yearReadout','Enter')};
  await p.goto(base);
- await p.waitForFunction(()=>period&&document.querySelector('.here:not([hidden])'));
+ await p.waitForFunction(()=>reading.period&&document.querySelector('.here:not([hidden])'));
  assert.equal(loads.filter(s=>s.includes('.data.js')).length,1);
  const canvas=await p.locator('#base').elementHandle();
  await click('#axisBands [data-volume="three-kingdoms"]');
@@ -30,7 +30,7 @@ try{
  await jump('238');await waitYear(-237);
  assert.match(p.url(),/three-kingdoms.html#year=CE238/);
  await p.waitForFunction(()=>document.querySelectorAll('.nation:not([hidden])').length===3);
- const frame=()=>p.evaluate(()=>[view.frame.x,view.frame.y,view.frame.z]);
+ const frame=()=>p.evaluate(()=>[reading.view.frame.x,reading.view.frame.y,reading.view.frame.z]);
  const before=await frame();
  await p.getByRole('button',{name:/263年.*蜀汉灭亡/}).click();
  await waitYear(-262);
@@ -67,7 +67,7 @@ try{
  assert.equal(await p.evaluate(()=>hiddenPolities.size),2);
  await click('#restore');await p.selectOption('#legendMode','accent');
  await click('#countries [data-id="sun-wu"]');
- assert.equal(await p.evaluate(()=>accent),'sun-wu');
+ assert.equal(await p.evaluate(()=>reading.accent),'sun-wu');
  await p.evaluate(()=>Promise.all([goYear(-1911,'qing'),goYear(632,'spring')]));
  assert.equal(await p.textContent('#eraName'),'春秋');
  assert.equal(await p.evaluate(()=>goYear(-1420,'ming')),false);

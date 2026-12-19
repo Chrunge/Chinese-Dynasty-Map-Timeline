@@ -14,7 +14,7 @@ try{
  const errors=[];
  page.on('pageerror',error=>errors.push(error.message));
  const open=path=>page.goto(new URL(path,url).href);
- const ready=id=>page.waitForFunction(id=>typeof route!=='undefined'&&route?.id===id,id);
+ const ready=id=>page.waitForFunction(id=>typeof reading.route!=='undefined'&&reading.route?.id===id,id);
  await open('journeys.html#catalog');
  await loc('#cards button').first().waitFor();
  assert.equal(await page.evaluate(()=>packs.size),0);
@@ -61,7 +61,7 @@ try{
  await page.screenshot({path:'.validation/person.png'});
  await click('#libProfile a.libRow[href*="route=TK02"]');await ready('TK02');
  await click('#catalog');
- const term=await page.evaluate(()=>route.steps[0].story.slice(0,12));
+ const term=await page.evaluate(()=>reading.route.steps[0].story.slice(0,12));
  await loc('#query').fill(term);
  await loc('#cards [data-route="TK02"]').waitFor();
  assert.equal(await page.evaluate(()=>packs.has('text')),true);

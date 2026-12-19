@@ -1,10 +1,6 @@
 const $=id=>document.getElementById(id);
-const places=new Map(atlas.places.map(p=>[p.id,p]));
-let view=camera(atlas.volume,atlas.home);
+const places=new Map(reading.book.places.map(p=>[p.id,p]));
 const map=$('map');
-let chapter=atlas.events[atlas.timeline?0:1], place=null;
-let scene=null,route=null;
-const layers={domains:true,coasts:true,wetlands:true,modernWater:true,areas:true,relief:true,streams:true,nations:true,cities:true,sites:true,land:true,borders:true,modernCities:true};
 // Keep the early reconstruction available without projecting it onto later maps.
 function waterDefaults(volume){
   const modernBase=['yuan','ming','qing'].includes(volume);
@@ -12,54 +8,51 @@ function waterDefaults(volume){
   Object.assign(layers,{modernBase,coasts:!modernBase,wetlands:!modernBase,streams:!modernBase,modernWater:true});
   $('todayKey').lastChild.textContent=modernBase?'现代水系参照':'今水系';
 }
-waterDefaults(atlas.volume);
-let mode='ancient', targetCity=null;
+waterDefaults(reading.book.volume);
 const cities=geo.cities.map(([name,x,y,province,tier])=>({name,xy:[x,y],province,tier}));
 const reference={taoqiu:'菏泽',chengpu:'菏泽',jiantu:'新乡',wen:'焦作',jin:'临汾',chu:'荆州',qin:'宝鸡',qi:'淄博',zhou:'洛阳',lu:'济宁',song:'商丘',wei:'安阳',cao:'菏泽',zheng:'郑州',chen:'周口',cai:'驻马店',xu:'许昌',ju:'日照',zhu:'济宁',yan:'北京',wu:'无锡',yue:'绍兴'};
 function pairedCity(){
-  const name=atlas.journeys?currentSite().modern:atlas.timeline?(place||chapter)?.modern:reference[place?.id||chapter.key];
+  const name=reading.book.journeys?currentSite().modern:reading.book.timeline?(reading.place||reading.chapter)?.modern:reference[reading.place?.id||reading.chapter.key];
   return name&&cities.find(c=>c.name===name);
 }
 function setMode(next){
-  mode=next;
-  if(mode==='ancient')targetCity=null;
-  if(mode!=='ancient'&&!layers.borders&&!layers.modernCities)layers.borders=layers.modernCities=true;
+  reading.mode=next;
+  if(reading.mode==='ancient')reading.targetCity=null;
+  if(reading.mode!=='ancient'&&!layers.borders&&!layers.modernCities)layers.borders=layers.modernCities=true;
   refresh();
 }
 function locateCity(city){
-  targetCity=city;
+  reading.targetCity=city;
   layers.modernCities=true;
-  if(mode==='ancient')setMode('compare');
-  view.set(...project(city.xy),Math.max(view.frame.z,city.tier===3?1.32:.72));
+  if(reading.mode==='ancient')setMode('compare');
+  reading.view.set(...project(city.xy),Math.max(reading.view.frame.z,city.tier===3?1.32:.72));
   refresh();
 }
 function comparePair(){
-  const item=atlas.journeys?currentSite():place||chapter, city=pairedCity();
+  const item=reading.book.journeys?currentSite():reading.place||reading.chapter, city=pairedCity();
   const [x,y]=project(item.xy),[cx,cy]=project(city.xy);
-  const {w,h}=view.frame;
-  targetCity=city;
+  const {w,h}=reading.view.frame;
+  reading.targetCity=city;
   layers.modernCities=true;
-  layers[place?'cities':'sites']=true;
+  layers[reading.place?'cities':'sites']=true;
   setMode('compare');
-  view.set((x+cx)/2,(y+cy)/2,Math.min(1.65,w*.58/Math.max(1,Math.abs(x-cx)),h*.52/Math.max(1,Math.abs(y-cy))));
+  reading.view.set((x+cx)/2,(y+cy)/2,Math.min(1.65,w*.58/Math.max(1,Math.abs(x-cx)),h*.52/Math.max(1,Math.abs(y-cy))));
   redraw();
 }
 $('national').onclick=()=>{
-  if(view.frame.preset==='national')view.home();
+  if(reading.view.frame.preset==='national')reading.view.home();
   else {
-    if(mode==='ancient')setMode('compare');
-    view.nationwide();
+    if(reading.mode==='ancient')setMode('compare');
+    reading.view.nationwide();
   }
-  targetCity=null;redraw();
+  reading.targetCity=null;redraw();
 };
 for(const btn of $('modes').children)btn.onclick=()=>setMode(btn.dataset.mode);
-const hiddenPolities=new Set();
-let accent=null;
 const areaPaths=new Map();
 function mountAreas(){
   for(const path of areaPaths.values())path.remove();
   areaPaths.clear();
-  for(const [id,points] of Object.entries(atlas.zones)){
+  for(const [id,points] of Object.entries(reading.book.zones)){
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
     const extra=landscape.outliers.filter(([country])=>country===id).map(([,pts])=>curve(pts,true));
     path.setAttribute('d',[points.length?curve(points,true):'',...extra].join(' '));
@@ -68,7 +61,7 @@ function mountAreas(){
     $('areas').append(path);
     areaPaths.set(id,path);
   }
-  $('streams').innerHTML='<path d="'+geo.uplands+'" fill="none" stroke="#287f87" stroke-linejoin="round" style="stroke-width:calc(var(--weight) * 1.95px)"/>'+atlas.rivers.map(([,points,width])=>
+  $('streams').innerHTML='<path d="'+geo.uplands+'" fill="none" stroke="#287f87" stroke-linejoin="round" style="stroke-width:calc(var(--weight) * 1.95px)"/>'+reading.book.rivers.map(([,points,width])=>
     '<path d="'+curve(points)+'" fill="none" stroke="#167986" opacity=".91" stroke-linecap="round" style="stroke-width:calc(var(--weight) * '+width+'px)"/>'
   ).join('');
 }
@@ -82,7 +75,7 @@ for(const [key] of terrainTiles){
 
 const labels=[], nationLabels=new Map();
 function addLabel(type,xy,text,record,angle=0){
-  const el=document.createElement(record||type==='landmark'&&atlas.register?'button':'span');
+  const el=document.createElement(record||type==='landmark'&&reading.book.register?'button':'span');
   el.className=type;
   if(type==='city'||type==='site'){
     el.innerHTML='<i class="'+(type==='city'?'point':'')+'"></i><b>'+text+'</b>';
@@ -98,12 +91,12 @@ function addLabel(type,xy,text,record,angle=0){
   labels.push({el,type,record,text,angle,xy:project(xy)});
 }
 function mountLabels(){
-  for(const e of atlas.events)addLabel('site',e.xy,e.place,e);
+  for(const e of reading.book.events)addLabel('site',e.xy,e.place,e);
   for(const p of places.values())addLabel('nation',p.label,p.name,p);
   for(const p of places.values())addLabel('city',p.xy,p.city,p);
-  for(const [name,x,y,angle] of atlas.geo.water)addLabel('river',[x,y],name,null,angle);
-  for(const [name,x,y,angle] of atlas.geo.mountains)addLabel('land',[x,y],name,null,angle);
-  for(const [name,x,y] of atlas.geo.minor)addLabel('tiny',[x,y],name);
+  for(const [name,x,y,angle] of reading.book.geo.water)addLabel('river',[x,y],name,null,angle);
+  for(const [name,x,y,angle] of reading.book.geo.mountains)addLabel('land',[x,y],name,null,angle);
+  for(const [name,x,y] of reading.book.geo.minor)addLabel('tiny',[x,y],name);
 
 }
 
@@ -125,30 +118,27 @@ for(const city of cities){
 const commonCount=labels.length;
 mountLabels();
 function mountMap(book){
-  const prior=view.frame;
+  const prior=reading.view.frame;
   for(const {el} of labels.splice(commonCount))el.remove();
   nationLabels.clear();places.clear();
-  hiddenPolities.clear();accent=null;solo=null;
-  atlas=book;
-  for(const p of atlas.places)places.set(p.id,p);
-  chapter=place=targetCity=null;
-  waterDefaults(atlas.volume);
+  store.switchBook(book,camera(book.volume,book.home));
+  for(const p of reading.book.places)places.set(p.id,p);
+  waterDefaults(reading.book.volume);
   layers.fiefs=false;
   $('fiefKey').hidden=true;
   mountAreas();
   mountLabels();
   $('areas').append($('landFocus'));
-  view=camera(atlas.volume,atlas.home);
-  view.resize(prior.w,prior.h);
-  if(prior.preset==='national')view.nationwide();
-  else if(!prior.preset)view.set(prior.x,prior.y,prior.z);
+  reading.view.resize(prior.w,prior.h);
+  if(prior.preset==='national')reading.view.nationwide();
+  else if(!prior.preset)reading.view.set(prior.x,prior.y,prior.z);
 }
 function layoutLabels({w,h,left,top,z}){
   const narrow=w<580, compact=matchMedia('(max-width:780px)').matches;
   // Reserve the tools and occupied text rectangles in screen pixels.
   const used=[[0,0,narrow?43:62,narrow?68:88],compact?[w-127,0,w,55]:[w-69,0,w,158],
     [0,h-(narrow?66:96),Math.min(w-90,550),h],[w-125,h-48,w,h]];
-  if(atlas.timeline&&!atlas.journeys){
+  if(reading.book.timeline&&!reading.book.journeys){
     const legend=$('polityLegend'),card=$('mapNote');
     used[2]=[0,h-legend.offsetHeight-22,legend.offsetWidth+24,h];
     used[1]=[w-70,0,w,202];
@@ -159,13 +149,13 @@ function layoutLabels({w,h,left,top,z}){
       !used.some(([l,t,r,d])=>x<r&&x+a>l&&y<d&&y+b>t);
   }
   function occupy(x,y,a,b,pad=2){used.push([x-pad,y-pad,x+a+pad,y+b+pad])}
-  if(atlas.journeys)layoutStops({w,h,left,top,z},fits,occupy);
-  const ref=targetCity||pairedCity();
+  if(reading.book.journeys)layoutStops({w,h,left,top,z},fits,occupy);
+  const ref=reading.targetCity||pairedCity();
   const rank=l=>{
-    if(place&&l.siteId===place.id)return -3;
-    if(place&&l.record===place)return l.type==='city'?-2:-1;
-    if(chapter&&l.record===chapter)return 0;
-    if(l.record===ref&&!scene&&z>.12)return 1;
+    if(reading.place&&l.siteId===reading.place.id)return -3;
+    if(reading.place&&l.record===reading.place)return l.type==='city'?-2:-1;
+    if(reading.chapter&&l.record===reading.chapter)return 0;
+    if(l.record===ref&&!reading.scene&&z>.12)return 1;
     if(l.type==='province'&&z<.145)return 2;
     if(l.type==='today'&&l.record.tier===1)return 4;
     if(l.type==='today')return l.record.tier===3?8:6;
@@ -183,21 +173,21 @@ function layoutLabels({w,h,left,top,z}){
       domainsPlaced=true;
     }
     const {el,type,record:p,text,angle,xy}=l;
-    if(atlas.timeline&&(l.inactive||((type==='nation'||type==='city')&&hiddenPolities.has(p.id))||(type==='site'&&p!==chapter))){el.hidden=true;continue}
-    const active=!!chapter&&p===chapter, chosen=!!place&&p===place;
+    if(reading.book.timeline&&(l.inactive||((type==='nation'||type==='city')&&hiddenPolities.has(p.id))||(type==='site'&&p!==reading.chapter))){el.hidden=true;continue}
+    const active=!!reading.chapter&&p===reading.chapter, chosen=!!reading.place&&p===reading.place;
     let x=left+xy[0]*z, y=top+xy[1]*z;
     if(type==='landmark'){
-      const primary=place&&place.id===l.siteId;
+      const primary=reading.place&&reading.place.id===l.siteId;
       el.classList.toggle('selected',!!primary);
       const a=text.length*14+21;
-      el.hidden=mode==='modern'||!layers.cities||(!primary&&z<(l.major ? .09 : .17))||!fits(x-a/2,y-10,a,20);
+      el.hidden=reading.mode==='modern'||!layers.cities||(!primary&&z<(l.major ? .09 : .17))||!fits(x-a/2,y-10,a,20);
       if(!el.hidden){el.style.left=x+'px';el.style.top=y+'px';occupy(x-a/2,y-10,a,20)}
       continue;
     }
     if(type==='today'){
-      const primary=p===targetCity||(p===ref&&!scene&&mode==='compare');
-      if(mode==='ancient'||!layers.modernCities||x<6||x>w-6||y<6||y>h-6||
-          (!primary&&z<(p.tier===1 ? .115 : p.tier===3 ? .70 : .255))||(primary&&!targetCity&&z<.13)){
+      const primary=p===reading.targetCity||(p===ref&&!reading.scene&&reading.mode==='compare');
+      if(reading.mode==='ancient'||!layers.modernCities||x<6||x>w-6||y<6||y>h-6||
+          (!primary&&z<(p.tier===1 ? .115 : p.tier===3 ? .70 : .255))||(primary&&!reading.targetCity&&z<.13)){
         el.hidden=true;continue;
       }
       const a=text.length*13+10,b=21;
@@ -219,7 +209,7 @@ function layoutLabels({w,h,left,top,z}){
     if(type==='wetland'||type==='modernRiver'){
       const now=type==='modernRiver';
       const a=text.length*15+7,b=19;
-      if((now?((mode==='ancient'&&!layers.modernBase)||!layers.modernWater):(mode==='modern'||!layers.wetlands))||
+      if((now?((reading.mode==='ancient'&&!layers.modernBase)||!layers.modernWater):(reading.mode==='modern'||!layers.wetlands))||
         z<(now ? .19 : .225)||!fits(x-a/2,y-b/2,a,b)){
         el.hidden=true;continue;
       }
@@ -227,7 +217,7 @@ function layoutLabels({w,h,left,top,z}){
       occupy(x-a/2,y-b/2,a,b);continue;
     }
     if(type==='islands'){
-      el.hidden=mode==='ancient'||!layers.borders||z<.10||!fits(x-25,y-17,50,14);
+      el.hidden=reading.mode==='ancient'||!layers.borders||z<.10||!fits(x-25,y-17,50,14);
       if(!el.hidden){el.style.left=x+'px';el.style.top=(y-10)+'px';occupy(x-25,y-17,50,14)}
       continue;
     }
@@ -239,14 +229,14 @@ function layoutLabels({w,h,left,top,z}){
         const offset=shifts.find(([dx,dy])=>fits(x+dx-a/2,y+dy-b/2,a,b));
         if(offset){x+=offset[0];y+=offset[1]}
       }
-      if((!ocean&&(mode==='ancient'||!layers.borders||z>.49))||!fits(x-a/2,y-b/2,a,b)){
+      if((!ocean&&(reading.mode==='ancient'||!layers.borders||z>.49))||!fits(x-a/2,y-b/2,a,b)){
         el.hidden=true;continue;
       }
       el.hidden=false;el.style.left=x+'px';el.style.top=y+'px';
       occupy(x-a/2,y-b/2,a,b);continue;
     }
     const layer={nation:'nations',city:'cities',site:'sites',river:'streams'}[type]||'land';
-    if(mode==='modern'||(z<(atlas.home||atlas.journeys ? .075 : .11)&&!active&&!chosen)||!layers[layer]||x<0||x>w||y<0||y>h||
+    if(reading.mode==='modern'||(z<(reading.book.home||reading.book.journeys ? .075 : .11)&&!active&&!chosen)||!layers[layer]||x<0||x>w||y<0||y>h||
        (type==='site'&&!active&&z<.61)||(type==='tiny'&&z<.68)){
       el.hidden=true;continue;
     }
@@ -272,14 +262,14 @@ function layoutLabels({w,h,left,top,z}){
       occupy(x-r,y-r,2*r,2*r);
     }else{
       const nation=type==='nation';
-      const large=nation&&(atlas.timeline?(atlas.west?p.id==='zhou':p.lands.length>=3):['qin','jin','qi','chu'].includes(p.id));
+      const large=nation&&(reading.book.timeline?(reading.book.west?p.id==='zhou':p.lands.length>=3):['qin','jin','qi','chu'].includes(p.id));
       const size=clamp(Math.round(z*78),narrow?23:28,44)*(large?1:nation&&['xu','zhu','ju','cao'].includes(p.id) ? .61 : .75);
       const rad=angle*Math.PI/180;
       const a=nation?size*text.length+1:Math.abs(Math.cos(rad))*text.length*19+16;
       const b=nation?size+1:Math.abs(Math.sin(rad))*text.length*19+18;
       if(nation&&!fits(x-a/2,y-b/2,a,b)){
         const shifts=[[0,6],[0,-6],[-7,0],[7,0],[7,7],[-7,7],[7,-7],[-7,-7]];
-        if(atlas.timeline)shifts.push([0,-14],[0,14],[14,0],[-14,0]);
+        if(reading.book.timeline)shifts.push([0,-14],[0,14],[14,0],[-14,0]);
         const shift=shifts.find(([dx,dy])=>fits(x+dx-a/2,y+dy-b/2,a,b));
         if(shift){x+=shift[0];y+=shift[1];el.style.left=x+'px';el.style.top=y+'px'}
       }
@@ -291,10 +281,10 @@ function layoutLabels({w,h,left,top,z}){
   }
 }
 function draw(){
-  const f=view.frame;
-  paintBase($('base'),f,layers,mode);
+  const f=reading.view.frame;
+  paintBase($('base'),f,layers,reading.mode);
   $('national').setAttribute('aria-pressed',f.preset==='national');
-  $('national').lastElementChild.textContent=f.preset==='national'?(atlas.journeys?'返回全程':'返回中原'):'全国视野';
+  $('national').lastElementChild.textContent=f.preset==='national'?(reading.book.journeys?'返回全程':'返回中原'):'全国视野';
   $('earth').style.opacity=f.z<.14 ? .68 : 1;
   $('streams').style.setProperty('--weight',clamp(2.7,.52/f.z,2.2/f.z));
   $('earth').style.transform='translate('+f.left+'px,'+f.top+'px) scale('+f.z+')';
@@ -303,18 +293,18 @@ function draw(){
   $('scale').style.width=bar.width+'px';
   $('minus').disabled=f.z<=f.min;
   $('plus').disabled=f.z>=f.max;
-  if(atlas.west)$('fiefKey').style.bottom=($('polityLegend').offsetHeight+23)+'px';
+  if(reading.book.west)$('fiefKey').style.bottom=($('polityLegend').offsetHeight+23)+'px';
   layoutLabels(f);
 }
 let frame=0;
 function redraw(){
-  if(atlas.journeys&&!route)return;
+  if(reading.book.journeys&&!reading.route)return;
   if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
 }
 function layerAvailable(key){
-  if(key==='domains')return !continental&&domainRows.length>0&&mode!=='modern';
-  if(key==='relief'||(atlas.journeys&&key==='sites')||(layers.modernBase&&key==='modernWater'))return true;
-  return ['modernCities','borders','modernWater'].includes(key)?mode!=='ancient':mode!=='modern';
+  if(key==='domains')return !continental&&domainRows.length>0&&reading.mode!=='modern';
+  if(key==='relief'||(reading.book.journeys&&key==='sites')||(layers.modernBase&&key==='modernWater'))return true;
+  return ['modernCities','borders','modernWater'].includes(key)?reading.mode!=='ancient':reading.mode!=='modern';
 }
 for(const button of $('legend').children){
   const key=button.dataset.layer;
@@ -324,45 +314,45 @@ for(const button of $('legend').children){
   };
 }
 function refresh(){
-  if(atlas.journeys&&!route)return;
-  if(atlas.west)colorFiefs();
-  if(atlas.timeline&&!atlas.journeys)refreshPolities();
-  else for(const [id,path] of areaPaths)path.style.opacity=place?.id===id ? .62 : .36;
-  for(const btn of $('modes').children)btn.setAttribute('aria-pressed',btn.dataset.mode===mode);
-  if(atlas.west)$('westPins').style.display=mode!=='modern'&&layers.sites?'':'none';
-  for(const key of ['areas','streams'])$(key).style.display=layers[key]&&mode!=='modern'?'':'none';
+  if(reading.book.journeys&&!reading.route)return;
+  if(reading.book.west)colorFiefs();
+  if(reading.book.timeline&&!reading.book.journeys)refreshPolities();
+  else for(const [id,path] of areaPaths)path.style.opacity=reading.place?.id===id ? .62 : .36;
+  for(const btn of $('modes').children)btn.setAttribute('aria-pressed',btn.dataset.mode===reading.mode);
+  if(reading.book.west)$('westPins').style.display=reading.mode!=='modern'&&layers.sites?'':'none';
+  for(const key of ['areas','streams'])$(key).style.display=layers[key]&&reading.mode!=='modern'?'':'none';
   for(const button of $('legend').children){
     const key=button.dataset.layer;
-    button.hidden=!layerAvailable(key)||(button.id==='edgeKey'&&mode==='compare')||
-      (button.id==='gainKey'&&mode!=='compare');
+    button.hidden=!layerAvailable(key)||(button.id==='edgeKey'&&reading.mode==='compare')||
+      (button.id==='gainKey'&&reading.mode!=='compare');
     button.setAttribute('aria-pressed',String(layers[key]));
     button.title=(layers[key]?'隐藏':'显示')+button.textContent;
   }
-  $('legend').dataset.mode=mode;
+  $('legend').dataset.mode=reading.mode;
   $('legend').hidden=Array.from($('legend').children).every(item=>item.hidden);
   redraw();
 }
-function resize(){view.resize(map.clientWidth,map.clientHeight);redraw()}
+function resize(){reading.view.resize(map.clientWidth,map.clientHeight);redraw()}
 new ResizeObserver(resize).observe(map);
 resize();
 function zoomBy(factor){
-  const {w,h}=view.frame;
-  view.move(factor,w/2,h/2);redraw();
+  const {w,h}=reading.view.frame;
+  reading.view.move(factor,w/2,h/2);redraw();
 }
 function focusOn(record,close=false){
-  const {z}=view.frame;
-  view.set(...project(record.xy),Math.max(z,close ? .82 : .29));
+  const {z}=reading.view.frame;
+  reading.view.set(...project(record.xy),Math.max(z,close ? .82 : .29));
   redraw();
 }
 $('plus').onclick=()=>zoomBy(1.42);
 $('minus').onclick=()=>zoomBy(1/1.42);
-$('home').onclick=()=>{view.home();redraw()};
+$('home').onclick=()=>{reading.view.home();redraw()};
 map.onkeydown=e=>{
   const offsets={ArrowLeft:[65,0],ArrowRight:[-65,0],ArrowDown:[0,-65],ArrowUp:[0,65]};
-  if(offsets[e.key])view.move(1,0,0,...offsets[e.key]);
+  if(offsets[e.key])reading.view.move(1,0,0,...offsets[e.key]);
   else if(['+','='].includes(e.key))zoomBy(1.42);
   else if(e.key==='-')zoomBy(1/1.42);
-  else if(e.key==='Home')view.home();
+  else if(e.key==='Home')reading.view.home();
   else return;
   e.preventDefault();redraw();
 };
@@ -370,7 +360,7 @@ map.addEventListener('wheel',e=>{
   e.preventDefault();
   const box=map.getBoundingClientRect();
   const delta=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?box.height:1);
-  view.move(Math.exp(-clamp(delta,-250,250)*.0022),e.clientX-box.left,e.clientY-box.top);
+  reading.view.move(Math.exp(-clamp(delta,-250,250)*.0022),e.clientX-box.left,e.clientY-box.top);
   redraw();
 },{passive:false});
 
@@ -398,7 +388,7 @@ map.onpointermove=e=>{
   const [x,y,d]=gesture();
   pointers.set(e.pointerId,pos);
   const [u,v,next]=gesture();
-  view.move(next/d,x,y,u,v);redraw();
+  reading.view.move(next/d,x,y,u,v);redraw();
 };
 map.onpointerup=map.onpointercancel=map.onlostpointercapture=e=>{
   pointers.delete(e.pointerId);
@@ -408,7 +398,7 @@ map.addEventListener('click',e=>{
   if(dragged&&e.detail&&!e.target.closest('#tools,#switches,#legend,#mapNote,#polityLegend'))e.stopPropagation();
 },true);
 
-function applyPeriod(period,originById,records=atlas){
+function applyPeriod(period,originById,records=reading.book){
   setDomains(records.domains,period);
   for(const [id,original] of originById){
     const region=period.active.get(id),p=region||original;

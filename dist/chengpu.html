@@ -384,36 +384,36 @@ function yearOptions(query){
   return years.flatMap(year=>{
     // Keep every valid volume visible for dates shared by two chapters.
     const matches=volumes.filter(v=>year<=v.start&&year>=v.last);
-    const first=volumeFor(matches,year,atlas.volume);
+    const first=volumeFor(matches,year,reading.book.volume);
     return matches.sort((a,b)=>Number(b===first)-Number(a===first)).map(book=>
       '<button data-year="'+year+'" data-volume="'+book.volume+'">'+westYear(year)+'<small>'+book.title+' · 查看地图 →</small></button>');
   }).join('');
 }
 function jumpYear(btn){
   const y=Number(btn.dataset.year);
-  if(atlas.timeline&&!atlas.journeys)goYear(y,btn.dataset.volume);
+  if(reading.book.timeline&&!reading.book.journeys)goYear(y,btn.dataset.volume);
   else location.href=btn.dataset.volume+'.html#year='+yearParam(y);
 }
 function historicalPlace(site){
-  const basis=atlas.sources.find(s=>s.id===site.source).title;
-  const events=atlas.events.filter(e=>e.place===site.name&&site.start>=e.year&&site.end<=e.year);
+  const basis=reading.book.sources.find(s=>s.id===site.source).title;
+  const events=reading.book.events.filter(e=>e.place===site.name&&site.start>=e.year&&site.end<=e.year);
   const names=site.aliases.length?'相关名称有'+site.aliases.join('、')+'。':'';
   return {...site,city:site.name,historical:true,basis:basis+'。取传世地名的大致位置，标注时段用于选择底图。',
     info:site.now+'。'+names+'可在'+westRange(site)+'的地图中查看。',events};
 }
 function crossPlaces(query){
-  if(!query||!atlas.timeline)return '';
-  return placeIndex.filter(p=>p.volume!==atlas.volume&&p.terms.some(t=>t.includes(query)))
+  if(!query||!reading.book.timeline)return '';
+  return placeIndex.filter(p=>p.volume!==reading.book.volume&&p.terms.some(t=>t.includes(query)))
     .slice(0,12).map(p=>'<button data-href="'+p.href+'">'+p.name+'<small>'+p.title+' · '+p.modern+' ↗</small></button>').join('');
 }
 
 const picker=document.getElementById('volumePicker');
 function navigateBook(href){
-  if(atlas.timeline&&!atlas.journeys&&openVolumeLink(href))return;
+  if(reading.book.timeline&&!reading.book.journeys&&openVolumeLink(href))return;
   location.href=href;
 }
 picker.onchange=()=>navigateBook(picker.value);
-window.addEventListener('pageshow',()=>{picker.value=atlas.timeline&&!atlas.journeys?atlas.volume+'.html':picker.querySelector('[selected]').value});
+window.addEventListener('pageshow',()=>{picker.value=reading.book.timeline&&!reading.book.journeys?reading.book.volume+'.html':picker.querySelector('[selected]').value});
 
 // Web Mercator, 512-pixel tiles at zoom 7. The relief starts at tile (100, 47).
 const WORLD = 65536, WEST = -12288, EAST = 14336, NORTH = -7680, SOUTH = 12800;
@@ -496,18 +496,63 @@ function camera(western=false,frame){
   return {set,home,nationwide,resize,move,expand,get frame(){return {w,h,x,y,z,min,max,preset,left:w/2-x*z,top:h/2-y*z}}};
 }
 
+// One state owner per open document. Camera gestures do not dispatch a year change.
+function createReadingStore(book,view){
+  const layers={domains:true,coasts:true,wetlands:true,modernWater:true,areas:true,relief:true,
+    streams:true,nations:true,cities:true,sites:true,land:true,borders:true,modernCities:true};
+  const current=Object.seal({
+    book,view,layers,hiddenPolities:new Set(),accent:null,solo:null,mode:'ancient',
+    targetCity:null,period:null,chapter:book.events[book.timeline?0:1]||null,place:null,
+    route:null,index:0,scene:null,clock:null,playing:null
+  });
+  const listeners=new Map();
+  function on(type,fn){
+    if(!listeners.has(type))listeners.set(type,new Set());
+    const list=listeners.get(type);
+    list.add(fn);
+    return ()=>list.delete(fn);
+  }
+  function commit(type,patch,meta={}){
+    if(!Object.keys(patch).every(k=>Object.hasOwn(current,k)))throw Error('未知阅读状态');
+    if(type==='year'&&(!patch.period||patch.chapter&&!patch.period.events.includes(patch.chapter)))
+      throw Error('年份与事件不一致');
+    if(type==='step'&&(!patch.route?.steps[patch.index]||patch.route.steps[patch.index].year!==patch.period?.year))
+      throw Error('站次与纪年不一致');
+    Object.assign(current,patch);
+    for(const fn of listeners.get(type)||[])fn(current,meta);
+  }
+  function switchBook(book,view){
+    current.hiddenPolities.clear();
+    commit('volume',{book,view,period:null,place:null,chapter:null,targetCity:null,accent:null,solo:null});
+  }
+  return Object.freeze({current,on,commit,switchBook});
+}
+if(typeof module!=='undefined')module.exports={createReadingStore};
+
+function chooseYear(book,year,eventKey,placeId,resolvePlace){
+  const period=westPeriod(book,year);
+  const chapter=period.events.find(e=>e.key===eventKey)||period.events[0]||null;
+  const site=book.register?.find(g=>g.id===placeId&&year<=g.start&&year>=g.end);
+  const place=period.active.get(placeId)||(site?resolvePlace(site):null);
+  return {period,chapter,place,targetCity:null};
+}
+
+const store=createReadingStore(atlas,camera(atlas.volume,atlas.home));
+const reading=store.current;
+const {layers,hiddenPolities}=reading;
+
 // Keep dated territorial sketches separate from the timeline's local activity areas.
 let domainRows=[],domainStamp=0,domainTable=null;
 const domainKinds={line:'局部疆界',map:'分界示意',range:'区域概略',seat:'治所与驻地',office:'军政管辖',contact:'交往',contested:'争夺地',neighbor:'周边势力',indirect:'羁縻'};
-function setDomains(table,period){
-  const rows=(table?.entries||[]).filter(r=>r.start>=period.year&&r.end<=period.year&&(!r.state||period.active.has(r.state)));
+function setDomains(table,context){
+  const rows=(table?.entries||[]).filter(r=>r.start>=context.year&&r.end<=context.year&&(!r.state||context.active.has(r.state)));
   if(domainTable===table&&rows.length===domainRows.length&&rows.every((r,i)=>r===domainRows[i].record))return;
   domainTable=table;
   domainStamp++;
   for(const row of domainRows)row.el.remove();
   domainRows=rows.map(record=>{
     const {xy,areas,state,kind,name}=record;
-    const color=period.active.get(state)?.color||({contested:'#944629',neighbor:'#77567d',indirect:'#986928'}[kind]||'#35695b');
+    const color=context.active.get(state)?.color||({contested:'#944629',neighbor:'#77567d',indirect:'#986928'}[kind]||'#35695b');
     const el=document.createElement('button');
     el.className='domainLabel '+kind;el.hidden=true;
     el.textContent=name;el.title=record.note;
@@ -541,13 +586,13 @@ function paintDomains(ctx,z,land){
   for(const {record,paths,rings,color} of domainRows){
     if(hiddenPolities.has(record.state))continue;
     const kind=record.kind,primary=kind==='map',line=kind==='line';
-    const weight=accent&&accent!==record.state ? .3 : 1;
+    const weight=reading.accent&&reading.accent!==record.state ? .3 : 1;
     ctx.fillStyle=ctx.strokeStyle=color;
     ctx.setLineDash(line?[10/z,3/z,2/z,3/z]:[3/z,4/z]);
     ctx.lineWidth=(line?1.8:1.3)/z;
     for(const path of paths){
       if(!line){
-        ctx.globalAlpha=weight*(accent===record.state&&accent ? .52 : primary ? .34 : .14);
+        ctx.globalAlpha=weight*(reading.accent===record.state&&reading.accent ? .52 : primary ? .34 : .14);
         ctx.fill(path);
       }
       if(kind==='contested'){
@@ -580,7 +625,7 @@ function ringsBounds(points){
 function layoutDomains({w:width,h:height,left,top,z},fits,occupy){
   for(const {el,point,record} of domainRows){
     el.hidden=true;
-    if(mode==='modern'||!layers.domains||continental||hiddenPolities.has(record.state))continue;
+    if(reading.mode==='modern'||!layers.domains||continental||hiddenPolities.has(record.state))continue;
     const x=left+point[0]*z,y=top+point[1]*z;
     if(record.kind==='map'&&layers.nations&&!nationLabels.get(record.state)?.hidden)continue;
     const w=record.name.length*13+24,h=24;
@@ -603,7 +648,7 @@ function domainGuide(){
     '<p>底图坐标和轮廓由本项目概绘。图录的年份是本图选取的展示时段，机构存续时间见各条说明。留白处未绘，不能据此推算疆域面积。</p>';
 }
 function domainSummary(){
-  if(!atlas.domains)return '';
+  if(!reading.book.domains)return '';
   const title=domainRows.map(r=>r.record.name).join('、');
   const note=domainRows.some(r=>['map','line'].includes(r.record.kind))?'实线或点划线 · 形势图概绘':
     domainRows.some(r=>r.paths.length)?'短虚线 · 地区概略':'标记 · 地望参照';
@@ -614,11 +659,11 @@ function domainDate(r){
   return r.start===r.end?westYear(r.start):westRange(r);
 }
 function openDomains(selected){
-  if(atlas.journeys)pause();else stop();
-  const table=domainTable||atlas.domains;
+  if(reading.book.journeys)pause();else stop();
+  const table=domainTable||reading.book.domains;
   const visible=domainRows.map(r=>r.record);
   const rows=selected?[selected]:[...visible,...table.entries.filter(r=>!visible.includes(r))];
-  const year=atlas.journeys?route.steps[index].year:period.year;
+  const year=reading.book.journeys?reading.route.steps[reading.index].year:reading.period.year;
   dialog(westYear(year)+' · 疆域与设治',domainGuide()+
     rows.map(r=>{
       const current=visible.includes(r);
@@ -626,7 +671,7 @@ function openDomains(selected){
         '<h3>'+r.name+'</h3><p>'+r.note+'</p><div class="references">'+r.sources.map(id=>{
           const [title,url]=table.references[id];
           return '<a target="_blank" rel="noopener" href="'+url+'">'+title+' ↗</a>';
-        }).join('')+'</div>'+(atlas.journeys?'':'<button class="domainMore" data-domain="'+table.entries.indexOf(r)+'">'+
+        }).join('')+'</div>'+(reading.book.journeys?'':'<button class="domainMore" data-domain="'+table.entries.indexOf(r)+'">'+
         (current?'查看位置':'转到'+westYear(r.start))+' →</button>')+'</section>';
     }).join(''));
   for(const button of $('content').querySelectorAll('[data-domain]'))button.onclick=()=>{
@@ -641,15 +686,15 @@ function fitDomains(record){
   if(!rows.length)return;
   const pts=rows.flatMap(r=>[r.point,...r.rings.flat()]);
   if(!record)for(const r of rows){
-    const capital=period.active.get(r.record.state);
+    const capital=reading.period.active.get(r.record.state);
     if(capital)pts.push(project(capital.xy));
   }
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
   const l=Math.min(...xs),t=Math.min(...ys),r=Math.max(...xs),b=Math.max(...ys);
-  const {w,h}=view.frame;
+  const {w,h}=reading.view.frame;
   layers.domains=true;
-  if(mode==='modern')mode='compare';
-  view.set((l+r)/2,(t+b)/2,Math.min(.55,w*.77/Math.max(r-l,1),h*.68/Math.max(b-t,1)));
+  if(reading.mode==='modern')reading.mode='compare';
+  reading.view.set((l+r)/2,(t+b)/2,Math.min(.55,w*.77/Math.max(r-l,1),h*.68/Math.max(b-t,1)));
   refresh();
 }
 
@@ -830,12 +875,8 @@ function renderBase(canvas,{w,h,z,left,top},layers,mode,outside){
 }
 
 const $=id=>document.getElementById(id);
-const places=new Map(atlas.places.map(p=>[p.id,p]));
-let view=camera(atlas.volume,atlas.home);
+const places=new Map(reading.book.places.map(p=>[p.id,p]));
 const map=$('map');
-let chapter=atlas.events[atlas.timeline?0:1], place=null;
-let scene=null,route=null;
-const layers={domains:true,coasts:true,wetlands:true,modernWater:true,areas:true,relief:true,streams:true,nations:true,cities:true,sites:true,land:true,borders:true,modernCities:true};
 // Keep the early reconstruction available without projecting it onto later maps.
 function waterDefaults(volume){
   const modernBase=['yuan','ming','qing'].includes(volume);
@@ -843,54 +884,51 @@ function waterDefaults(volume){
   Object.assign(layers,{modernBase,coasts:!modernBase,wetlands:!modernBase,streams:!modernBase,modernWater:true});
   $('todayKey').lastChild.textContent=modernBase?'现代水系参照':'今水系';
 }
-waterDefaults(atlas.volume);
-let mode='ancient', targetCity=null;
+waterDefaults(reading.book.volume);
 const cities=geo.cities.map(([name,x,y,province,tier])=>({name,xy:[x,y],province,tier}));
 const reference={taoqiu:'菏泽',chengpu:'菏泽',jiantu:'新乡',wen:'焦作',jin:'临汾',chu:'荆州',qin:'宝鸡',qi:'淄博',zhou:'洛阳',lu:'济宁',song:'商丘',wei:'安阳',cao:'菏泽',zheng:'郑州',chen:'周口',cai:'驻马店',xu:'许昌',ju:'日照',zhu:'济宁',yan:'北京',wu:'无锡',yue:'绍兴'};
 function pairedCity(){
-  const name=atlas.journeys?currentSite().modern:atlas.timeline?(place||chapter)?.modern:reference[place?.id||chapter.key];
+  const name=reading.book.journeys?currentSite().modern:reading.book.timeline?(reading.place||reading.chapter)?.modern:reference[reading.place?.id||reading.chapter.key];
   return name&&cities.find(c=>c.name===name);
 }
 function setMode(next){
-  mode=next;
-  if(mode==='ancient')targetCity=null;
-  if(mode!=='ancient'&&!layers.borders&&!layers.modernCities)layers.borders=layers.modernCities=true;
+  reading.mode=next;
+  if(reading.mode==='ancient')reading.targetCity=null;
+  if(reading.mode!=='ancient'&&!layers.borders&&!layers.modernCities)layers.borders=layers.modernCities=true;
   refresh();
 }
 function locateCity(city){
-  targetCity=city;
+  reading.targetCity=city;
   layers.modernCities=true;
-  if(mode==='ancient')setMode('compare');
-  view.set(...project(city.xy),Math.max(view.frame.z,city.tier===3?1.32:.72));
+  if(reading.mode==='ancient')setMode('compare');
+  reading.view.set(...project(city.xy),Math.max(reading.view.frame.z,city.tier===3?1.32:.72));
   refresh();
 }
 function comparePair(){
-  const item=atlas.journeys?currentSite():place||chapter, city=pairedCity();
+  const item=reading.book.journeys?currentSite():reading.place||reading.chapter, city=pairedCity();
   const [x,y]=project(item.xy),[cx,cy]=project(city.xy);
-  const {w,h}=view.frame;
-  targetCity=city;
+  const {w,h}=reading.view.frame;
+  reading.targetCity=city;
   layers.modernCities=true;
-  layers[place?'cities':'sites']=true;
+  layers[reading.place?'cities':'sites']=true;
   setMode('compare');
-  view.set((x+cx)/2,(y+cy)/2,Math.min(1.65,w*.58/Math.max(1,Math.abs(x-cx)),h*.52/Math.max(1,Math.abs(y-cy))));
+  reading.view.set((x+cx)/2,(y+cy)/2,Math.min(1.65,w*.58/Math.max(1,Math.abs(x-cx)),h*.52/Math.max(1,Math.abs(y-cy))));
   redraw();
 }
 $('national').onclick=()=>{
-  if(view.frame.preset==='national')view.home();
+  if(reading.view.frame.preset==='national')reading.view.home();
   else {
-    if(mode==='ancient')setMode('compare');
-    view.nationwide();
+    if(reading.mode==='ancient')setMode('compare');
+    reading.view.nationwide();
   }
-  targetCity=null;redraw();
+  reading.targetCity=null;redraw();
 };
 for(const btn of $('modes').children)btn.onclick=()=>setMode(btn.dataset.mode);
-const hiddenPolities=new Set();
-let accent=null;
 const areaPaths=new Map();
 function mountAreas(){
   for(const path of areaPaths.values())path.remove();
   areaPaths.clear();
-  for(const [id,points] of Object.entries(atlas.zones)){
+  for(const [id,points] of Object.entries(reading.book.zones)){
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
     const extra=landscape.outliers.filter(([country])=>country===id).map(([,pts])=>curve(pts,true));
     path.setAttribute('d',[points.length?curve(points,true):'',...extra].join(' '));
@@ -899,7 +937,7 @@ function mountAreas(){
     $('areas').append(path);
     areaPaths.set(id,path);
   }
-  $('streams').innerHTML='<path d="'+geo.uplands+'" fill="none" stroke="#287f87" stroke-linejoin="round" style="stroke-width:calc(var(--weight) * 1.95px)"/>'+atlas.rivers.map(([,points,width])=>
+  $('streams').innerHTML='<path d="'+geo.uplands+'" fill="none" stroke="#287f87" stroke-linejoin="round" style="stroke-width:calc(var(--weight) * 1.95px)"/>'+reading.book.rivers.map(([,points,width])=>
     '<path d="'+curve(points)+'" fill="none" stroke="#167986" opacity=".91" stroke-linecap="round" style="stroke-width:calc(var(--weight) * '+width+'px)"/>'
   ).join('');
 }
@@ -913,7 +951,7 @@ for(const [key] of terrainTiles){
 
 const labels=[], nationLabels=new Map();
 function addLabel(type,xy,text,record,angle=0){
-  const el=document.createElement(record||type==='landmark'&&atlas.register?'button':'span');
+  const el=document.createElement(record||type==='landmark'&&reading.book.register?'button':'span');
   el.className=type;
   if(type==='city'||type==='site'){
     el.innerHTML='<i class="'+(type==='city'?'point':'')+'"></i><b>'+text+'</b>';
@@ -929,12 +967,12 @@ function addLabel(type,xy,text,record,angle=0){
   labels.push({el,type,record,text,angle,xy:project(xy)});
 }
 function mountLabels(){
-  for(const e of atlas.events)addLabel('site',e.xy,e.place,e);
+  for(const e of reading.book.events)addLabel('site',e.xy,e.place,e);
   for(const p of places.values())addLabel('nation',p.label,p.name,p);
   for(const p of places.values())addLabel('city',p.xy,p.city,p);
-  for(const [name,x,y,angle] of atlas.geo.water)addLabel('river',[x,y],name,null,angle);
-  for(const [name,x,y,angle] of atlas.geo.mountains)addLabel('land',[x,y],name,null,angle);
-  for(const [name,x,y] of atlas.geo.minor)addLabel('tiny',[x,y],name);
+  for(const [name,x,y,angle] of reading.book.geo.water)addLabel('river',[x,y],name,null,angle);
+  for(const [name,x,y,angle] of reading.book.geo.mountains)addLabel('land',[x,y],name,null,angle);
+  for(const [name,x,y] of reading.book.geo.minor)addLabel('tiny',[x,y],name);
 
 }
 
@@ -956,30 +994,27 @@ for(const city of cities){
 const commonCount=labels.length;
 mountLabels();
 function mountMap(book){
-  const prior=view.frame;
+  const prior=reading.view.frame;
   for(const {el} of labels.splice(commonCount))el.remove();
   nationLabels.clear();places.clear();
-  hiddenPolities.clear();accent=null;solo=null;
-  atlas=book;
-  for(const p of atlas.places)places.set(p.id,p);
-  chapter=place=targetCity=null;
-  waterDefaults(atlas.volume);
+  store.switchBook(book,camera(book.volume,book.home));
+  for(const p of reading.book.places)places.set(p.id,p);
+  waterDefaults(reading.book.volume);
   layers.fiefs=false;
   $('fiefKey').hidden=true;
   mountAreas();
   mountLabels();
   $('areas').append($('landFocus'));
-  view=camera(atlas.volume,atlas.home);
-  view.resize(prior.w,prior.h);
-  if(prior.preset==='national')view.nationwide();
-  else if(!prior.preset)view.set(prior.x,prior.y,prior.z);
+  reading.view.resize(prior.w,prior.h);
+  if(prior.preset==='national')reading.view.nationwide();
+  else if(!prior.preset)reading.view.set(prior.x,prior.y,prior.z);
 }
 function layoutLabels({w,h,left,top,z}){
   const narrow=w<580, compact=matchMedia('(max-width:780px)').matches;
   // Reserve the tools and occupied text rectangles in screen pixels.
   const used=[[0,0,narrow?43:62,narrow?68:88],compact?[w-127,0,w,55]:[w-69,0,w,158],
     [0,h-(narrow?66:96),Math.min(w-90,550),h],[w-125,h-48,w,h]];
-  if(atlas.timeline&&!atlas.journeys){
+  if(reading.book.timeline&&!reading.book.journeys){
     const legend=$('polityLegend'),card=$('mapNote');
     used[2]=[0,h-legend.offsetHeight-22,legend.offsetWidth+24,h];
     used[1]=[w-70,0,w,202];
@@ -990,13 +1025,13 @@ function layoutLabels({w,h,left,top,z}){
       !used.some(([l,t,r,d])=>x<r&&x+a>l&&y<d&&y+b>t);
   }
   function occupy(x,y,a,b,pad=2){used.push([x-pad,y-pad,x+a+pad,y+b+pad])}
-  if(atlas.journeys)layoutStops({w,h,left,top,z},fits,occupy);
-  const ref=targetCity||pairedCity();
+  if(reading.book.journeys)layoutStops({w,h,left,top,z},fits,occupy);
+  const ref=reading.targetCity||pairedCity();
   const rank=l=>{
-    if(place&&l.siteId===place.id)return -3;
-    if(place&&l.record===place)return l.type==='city'?-2:-1;
-    if(chapter&&l.record===chapter)return 0;
-    if(l.record===ref&&!scene&&z>.12)return 1;
+    if(reading.place&&l.siteId===reading.place.id)return -3;
+    if(reading.place&&l.record===reading.place)return l.type==='city'?-2:-1;
+    if(reading.chapter&&l.record===reading.chapter)return 0;
+    if(l.record===ref&&!reading.scene&&z>.12)return 1;
     if(l.type==='province'&&z<.145)return 2;
     if(l.type==='today'&&l.record.tier===1)return 4;
     if(l.type==='today')return l.record.tier===3?8:6;
@@ -1014,21 +1049,21 @@ function layoutLabels({w,h,left,top,z}){
       domainsPlaced=true;
     }
     const {el,type,record:p,text,angle,xy}=l;
-    if(atlas.timeline&&(l.inactive||((type==='nation'||type==='city')&&hiddenPolities.has(p.id))||(type==='site'&&p!==chapter))){el.hidden=true;continue}
-    const active=!!chapter&&p===chapter, chosen=!!place&&p===place;
+    if(reading.book.timeline&&(l.inactive||((type==='nation'||type==='city')&&hiddenPolities.has(p.id))||(type==='site'&&p!==reading.chapter))){el.hidden=true;continue}
+    const active=!!reading.chapter&&p===reading.chapter, chosen=!!reading.place&&p===reading.place;
     let x=left+xy[0]*z, y=top+xy[1]*z;
     if(type==='landmark'){
-      const primary=place&&place.id===l.siteId;
+      const primary=reading.place&&reading.place.id===l.siteId;
       el.classList.toggle('selected',!!primary);
       const a=text.length*14+21;
-      el.hidden=mode==='modern'||!layers.cities||(!primary&&z<(l.major ? .09 : .17))||!fits(x-a/2,y-10,a,20);
+      el.hidden=reading.mode==='modern'||!layers.cities||(!primary&&z<(l.major ? .09 : .17))||!fits(x-a/2,y-10,a,20);
       if(!el.hidden){el.style.left=x+'px';el.style.top=y+'px';occupy(x-a/2,y-10,a,20)}
       continue;
     }
     if(type==='today'){
-      const primary=p===targetCity||(p===ref&&!scene&&mode==='compare');
-      if(mode==='ancient'||!layers.modernCities||x<6||x>w-6||y<6||y>h-6||
-          (!primary&&z<(p.tier===1 ? .115 : p.tier===3 ? .70 : .255))||(primary&&!targetCity&&z<.13)){
+      const primary=p===reading.targetCity||(p===ref&&!reading.scene&&reading.mode==='compare');
+      if(reading.mode==='ancient'||!layers.modernCities||x<6||x>w-6||y<6||y>h-6||
+          (!primary&&z<(p.tier===1 ? .115 : p.tier===3 ? .70 : .255))||(primary&&!reading.targetCity&&z<.13)){
         el.hidden=true;continue;
       }
       const a=text.length*13+10,b=21;
@@ -1050,7 +1085,7 @@ function layoutLabels({w,h,left,top,z}){
     if(type==='wetland'||type==='modernRiver'){
       const now=type==='modernRiver';
       const a=text.length*15+7,b=19;
-      if((now?((mode==='ancient'&&!layers.modernBase)||!layers.modernWater):(mode==='modern'||!layers.wetlands))||
+      if((now?((reading.mode==='ancient'&&!layers.modernBase)||!layers.modernWater):(reading.mode==='modern'||!layers.wetlands))||
         z<(now ? .19 : .225)||!fits(x-a/2,y-b/2,a,b)){
         el.hidden=true;continue;
       }
@@ -1058,7 +1093,7 @@ function layoutLabels({w,h,left,top,z}){
       occupy(x-a/2,y-b/2,a,b);continue;
     }
     if(type==='islands'){
-      el.hidden=mode==='ancient'||!layers.borders||z<.10||!fits(x-25,y-17,50,14);
+      el.hidden=reading.mode==='ancient'||!layers.borders||z<.10||!fits(x-25,y-17,50,14);
       if(!el.hidden){el.style.left=x+'px';el.style.top=(y-10)+'px';occupy(x-25,y-17,50,14)}
       continue;
     }
@@ -1070,14 +1105,14 @@ function layoutLabels({w,h,left,top,z}){
         const offset=shifts.find(([dx,dy])=>fits(x+dx-a/2,y+dy-b/2,a,b));
         if(offset){x+=offset[0];y+=offset[1]}
       }
-      if((!ocean&&(mode==='ancient'||!layers.borders||z>.49))||!fits(x-a/2,y-b/2,a,b)){
+      if((!ocean&&(reading.mode==='ancient'||!layers.borders||z>.49))||!fits(x-a/2,y-b/2,a,b)){
         el.hidden=true;continue;
       }
       el.hidden=false;el.style.left=x+'px';el.style.top=y+'px';
       occupy(x-a/2,y-b/2,a,b);continue;
     }
     const layer={nation:'nations',city:'cities',site:'sites',river:'streams'}[type]||'land';
-    if(mode==='modern'||(z<(atlas.home||atlas.journeys ? .075 : .11)&&!active&&!chosen)||!layers[layer]||x<0||x>w||y<0||y>h||
+    if(reading.mode==='modern'||(z<(reading.book.home||reading.book.journeys ? .075 : .11)&&!active&&!chosen)||!layers[layer]||x<0||x>w||y<0||y>h||
        (type==='site'&&!active&&z<.61)||(type==='tiny'&&z<.68)){
       el.hidden=true;continue;
     }
@@ -1103,14 +1138,14 @@ function layoutLabels({w,h,left,top,z}){
       occupy(x-r,y-r,2*r,2*r);
     }else{
       const nation=type==='nation';
-      const large=nation&&(atlas.timeline?(atlas.west?p.id==='zhou':p.lands.length>=3):['qin','jin','qi','chu'].includes(p.id));
+      const large=nation&&(reading.book.timeline?(reading.book.west?p.id==='zhou':p.lands.length>=3):['qin','jin','qi','chu'].includes(p.id));
       const size=clamp(Math.round(z*78),narrow?23:28,44)*(large?1:nation&&['xu','zhu','ju','cao'].includes(p.id) ? .61 : .75);
       const rad=angle*Math.PI/180;
       const a=nation?size*text.length+1:Math.abs(Math.cos(rad))*text.length*19+16;
       const b=nation?size+1:Math.abs(Math.sin(rad))*text.length*19+18;
       if(nation&&!fits(x-a/2,y-b/2,a,b)){
         const shifts=[[0,6],[0,-6],[-7,0],[7,0],[7,7],[-7,7],[7,-7],[-7,-7]];
-        if(atlas.timeline)shifts.push([0,-14],[0,14],[14,0],[-14,0]);
+        if(reading.book.timeline)shifts.push([0,-14],[0,14],[14,0],[-14,0]);
         const shift=shifts.find(([dx,dy])=>fits(x+dx-a/2,y+dy-b/2,a,b));
         if(shift){x+=shift[0];y+=shift[1];el.style.left=x+'px';el.style.top=y+'px'}
       }
@@ -1122,10 +1157,10 @@ function layoutLabels({w,h,left,top,z}){
   }
 }
 function draw(){
-  const f=view.frame;
-  paintBase($('base'),f,layers,mode);
+  const f=reading.view.frame;
+  paintBase($('base'),f,layers,reading.mode);
   $('national').setAttribute('aria-pressed',f.preset==='national');
-  $('national').lastElementChild.textContent=f.preset==='national'?(atlas.journeys?'返回全程':'返回中原'):'全国视野';
+  $('national').lastElementChild.textContent=f.preset==='national'?(reading.book.journeys?'返回全程':'返回中原'):'全国视野';
   $('earth').style.opacity=f.z<.14 ? .68 : 1;
   $('streams').style.setProperty('--weight',clamp(2.7,.52/f.z,2.2/f.z));
   $('earth').style.transform='translate('+f.left+'px,'+f.top+'px) scale('+f.z+')';
@@ -1134,18 +1169,18 @@ function draw(){
   $('scale').style.width=bar.width+'px';
   $('minus').disabled=f.z<=f.min;
   $('plus').disabled=f.z>=f.max;
-  if(atlas.west)$('fiefKey').style.bottom=($('polityLegend').offsetHeight+23)+'px';
+  if(reading.book.west)$('fiefKey').style.bottom=($('polityLegend').offsetHeight+23)+'px';
   layoutLabels(f);
 }
 let frame=0;
 function redraw(){
-  if(atlas.journeys&&!route)return;
+  if(reading.book.journeys&&!reading.route)return;
   if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
 }
 function layerAvailable(key){
-  if(key==='domains')return !continental&&domainRows.length>0&&mode!=='modern';
-  if(key==='relief'||(atlas.journeys&&key==='sites')||(layers.modernBase&&key==='modernWater'))return true;
-  return ['modernCities','borders','modernWater'].includes(key)?mode!=='ancient':mode!=='modern';
+  if(key==='domains')return !continental&&domainRows.length>0&&reading.mode!=='modern';
+  if(key==='relief'||(reading.book.journeys&&key==='sites')||(layers.modernBase&&key==='modernWater'))return true;
+  return ['modernCities','borders','modernWater'].includes(key)?reading.mode!=='ancient':reading.mode!=='modern';
 }
 for(const button of $('legend').children){
   const key=button.dataset.layer;
@@ -1155,45 +1190,45 @@ for(const button of $('legend').children){
   };
 }
 function refresh(){
-  if(atlas.journeys&&!route)return;
-  if(atlas.west)colorFiefs();
-  if(atlas.timeline&&!atlas.journeys)refreshPolities();
-  else for(const [id,path] of areaPaths)path.style.opacity=place?.id===id ? .62 : .36;
-  for(const btn of $('modes').children)btn.setAttribute('aria-pressed',btn.dataset.mode===mode);
-  if(atlas.west)$('westPins').style.display=mode!=='modern'&&layers.sites?'':'none';
-  for(const key of ['areas','streams'])$(key).style.display=layers[key]&&mode!=='modern'?'':'none';
+  if(reading.book.journeys&&!reading.route)return;
+  if(reading.book.west)colorFiefs();
+  if(reading.book.timeline&&!reading.book.journeys)refreshPolities();
+  else for(const [id,path] of areaPaths)path.style.opacity=reading.place?.id===id ? .62 : .36;
+  for(const btn of $('modes').children)btn.setAttribute('aria-pressed',btn.dataset.mode===reading.mode);
+  if(reading.book.west)$('westPins').style.display=reading.mode!=='modern'&&layers.sites?'':'none';
+  for(const key of ['areas','streams'])$(key).style.display=layers[key]&&reading.mode!=='modern'?'':'none';
   for(const button of $('legend').children){
     const key=button.dataset.layer;
-    button.hidden=!layerAvailable(key)||(button.id==='edgeKey'&&mode==='compare')||
-      (button.id==='gainKey'&&mode!=='compare');
+    button.hidden=!layerAvailable(key)||(button.id==='edgeKey'&&reading.mode==='compare')||
+      (button.id==='gainKey'&&reading.mode!=='compare');
     button.setAttribute('aria-pressed',String(layers[key]));
     button.title=(layers[key]?'隐藏':'显示')+button.textContent;
   }
-  $('legend').dataset.mode=mode;
+  $('legend').dataset.mode=reading.mode;
   $('legend').hidden=Array.from($('legend').children).every(item=>item.hidden);
   redraw();
 }
-function resize(){view.resize(map.clientWidth,map.clientHeight);redraw()}
+function resize(){reading.view.resize(map.clientWidth,map.clientHeight);redraw()}
 new ResizeObserver(resize).observe(map);
 resize();
 function zoomBy(factor){
-  const {w,h}=view.frame;
-  view.move(factor,w/2,h/2);redraw();
+  const {w,h}=reading.view.frame;
+  reading.view.move(factor,w/2,h/2);redraw();
 }
 function focusOn(record,close=false){
-  const {z}=view.frame;
-  view.set(...project(record.xy),Math.max(z,close ? .82 : .29));
+  const {z}=reading.view.frame;
+  reading.view.set(...project(record.xy),Math.max(z,close ? .82 : .29));
   redraw();
 }
 $('plus').onclick=()=>zoomBy(1.42);
 $('minus').onclick=()=>zoomBy(1/1.42);
-$('home').onclick=()=>{view.home();redraw()};
+$('home').onclick=()=>{reading.view.home();redraw()};
 map.onkeydown=e=>{
   const offsets={ArrowLeft:[65,0],ArrowRight:[-65,0],ArrowDown:[0,-65],ArrowUp:[0,65]};
-  if(offsets[e.key])view.move(1,0,0,...offsets[e.key]);
+  if(offsets[e.key])reading.view.move(1,0,0,...offsets[e.key]);
   else if(['+','='].includes(e.key))zoomBy(1.42);
   else if(e.key==='-')zoomBy(1/1.42);
-  else if(e.key==='Home')view.home();
+  else if(e.key==='Home')reading.view.home();
   else return;
   e.preventDefault();redraw();
 };
@@ -1201,7 +1236,7 @@ map.addEventListener('wheel',e=>{
   e.preventDefault();
   const box=map.getBoundingClientRect();
   const delta=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?box.height:1);
-  view.move(Math.exp(-clamp(delta,-250,250)*.0022),e.clientX-box.left,e.clientY-box.top);
+  reading.view.move(Math.exp(-clamp(delta,-250,250)*.0022),e.clientX-box.left,e.clientY-box.top);
   redraw();
 },{passive:false});
 
@@ -1229,7 +1264,7 @@ map.onpointermove=e=>{
   const [x,y,d]=gesture();
   pointers.set(e.pointerId,pos);
   const [u,v,next]=gesture();
-  view.move(next/d,x,y,u,v);redraw();
+  reading.view.move(next/d,x,y,u,v);redraw();
 };
 map.onpointerup=map.onpointercancel=map.onlostpointercapture=e=>{
   pointers.delete(e.pointerId);
@@ -1239,7 +1274,7 @@ map.addEventListener('click',e=>{
   if(dragged&&e.detail&&!e.target.closest('#tools,#switches,#legend,#mapNote,#polityLegend'))e.stopPropagation();
 },true);
 
-function applyPeriod(period,originById,records=atlas){
+function applyPeriod(period,originById,records=reading.book){
   setDomains(records.domains,period);
   for(const [id,original] of originById){
     const region=period.active.get(id),p=region||original;
@@ -1300,7 +1335,7 @@ function safe(value){
   return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 }
 function personChips(ids){
-  return ids?.length?'<div class="peopleLinks">'+ids.map(id=>'<button data-person="'+id+'">'+safe(atlas.personNames[id])+' ↗</button>').join('')+'</div>':'';
+  return ids?.length?'<div class="peopleLinks">'+ids.map(id=>'<button data-person="'+id+'">'+safe(reading.book.personNames[id])+' ↗</button>').join('')+'</div>':'';
 }
 const topicHref=(id,step=1)=>'journeys.html#route='+id+'&step='+step;
 function bookLink(entry){
@@ -1319,7 +1354,7 @@ async function quickLookup(input){
     if(!dest.isConnected||q!==input.value.trim())return;
     const people=db.names.filter(p=>[p.name,...p.aliases].includes(q));
     dest.innerHTML=people.map(personButton).join('')+Object.values(db.events).flatMap(e=>e.entries)
-      .filter(e=>e.title===q&&e.volume!==atlas.volume).slice(0,4).map(bookLink).join('');
+      .filter(e=>e.title===q&&e.volume!==reading.book.volume).slice(0,4).map(bookLink).join('');
   }catch(err){dest.textContent=err.message}
 }
 function personButton(p){
@@ -1445,12 +1480,12 @@ modal.onclick=e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
 };
 $('find').onclick=()=>{
-  dialog(atlas.timeline?'查找年份与地名':'查找地名','<input type="search" id="search" aria-label="搜索地名、君主或史事" placeholder="古今地名、君主或史事">'+libraryEntry()+'<div id="results"></div>');
-  if(atlas.journeys)return searchJourneys();
-  if(atlas.timeline)$('search').placeholder='输入前121年、公元25年、古今地名或史事';
+  dialog(reading.book.timeline?'查找年份与地名':'查找地名','<input type="search" id="search" aria-label="搜索地名、君主或史事" placeholder="古今地名、君主或史事">'+libraryEntry()+'<div id="results"></div>');
+  if(reading.book.journeys)return searchJourneys();
+  if(reading.book.timeline)$('search').placeholder='输入前121年、公元25年、古今地名或史事';
   const waters=landscape.wetlands.map(([name,x,y])=>({name,water:[x,y]}));
-  const register=(atlas.register||[]).slice().sort((a,b)=>Number(b.start>=period.year&&period.year>=b.end)-Number(a.start>=period.year&&period.year>=a.end));
-  const items=[...register,...atlas.events,...places.values(),...waters,...cities];
+  const register=(reading.book.register||[]).slice().sort((a,b)=>Number(b.start>=reading.period.year&&reading.period.year>=b.end)-Number(a.start>=reading.period.year&&reading.period.year>=a.end));
+  const items=[...register,...reading.book.events,...places.values(),...waters,...cities];
   function results(){
     const query=$('search').value.trim();
     quickLookup($('search'));
@@ -1466,11 +1501,11 @@ $('find').onclick=()=>{
         return '<button data-i="'+i+'"><i class="modernKey"></i>'+p.name+'<small>现代 · '+p.province+'</small></button>';
       }
       const name=p.key?p.title:p.name===p.city?p.name+'国':p.name+' · '+p.city;
-      const terms=p.key?[p.title,p.short,p.place,p.now,...(atlas.timeline?[westYear(p.year)]:[])]:[p.name+'国',p.city,p.king,p.now];
-      if(atlas.timeline&&!p.key)terms.push(...westSearchTerms(p.id));
-      if(!atlas.timeline&&p.id==='jin')terms.push('重耳');
+      const terms=p.key?[p.title,p.short,p.place,p.now,...(reading.book.timeline?[westYear(p.year)]:[])]:[p.name+'国',p.city,p.king,p.now];
+      if(reading.book.timeline&&!p.key)terms.push(...westSearchTerms(p.id));
+      if(!reading.book.timeline&&p.id==='jin')terms.push('重耳');
       if(!terms.some(t=>t?.includes(query)))return '';
-      return '<button data-i="'+i+'">'+(p.key?'<i class="pinKey"></i>':dot(p))+name+'<small>'+(p.key?(atlas.timeline?westYear(p.year)+' · ':'')+p.place:p.now)+'</small></button>';
+      return '<button data-i="'+i+'">'+(p.key?'<i class="pinKey"></i>':dot(p))+name+'<small>'+(p.key?(reading.book.timeline?westYear(p.year)+' · ':'')+p.place:p.now)+'</small></button>';
     }).join('')+crossPlaces(query)||'<p>暂未收录。年份范围为约前1046年至'+westYear(volumes.at(-1).last)+'。</p>';
   }
   $('search').oninput=results;
@@ -1485,36 +1520,36 @@ $('find').onclick=()=>{
     const chosen=items[b.dataset.i];
     if(chosen.aliases){
       modal.close();
-      showYear(clamp(period.year,chosen.end,chosen.start),null,chosen.id,{focus:true});
+      showYear(clamp(reading.period.year,chosen.end,chosen.start),null,chosen.id,{focus:true});
     }else if(chosen.water){
       modal.close();layers.wetlands=true;
-      if(mode==='modern')setMode('compare');
-      view.set(...project(chosen.water),1.1);redraw();
-    }else if(chosen.tier){modal.close();locateCity(chosen)}else if(atlas.timeline)westFound(chosen,$('search').value.trim());else select(chosen);
+      if(reading.mode==='modern')setMode('compare');
+      reading.view.set(...project(chosen.water),1.1);redraw();
+    }else if(chosen.tier){modal.close();locateCity(chosen)}else if(reading.book.timeline)westFound(chosen,$('search').value.trim());else select(chosen);
   };
   results();$('search').focus();
 };
 $('layers').onclick=()=>{
   const names={coasts:'古岸带与海陆变化',wetlands:'古湖泊与沼泽',modernWater:'现代主要河流与湖泊',borders:'现代省级区划',modernCities:'现代城市和县区',areas:'诸侯活动中心',nations:'国名',cities:'都邑与区域标记',sites:'史事地点',streams:'古水系示意',land:'山名与其他地名',relief:'地形晕渲'};
   if(domainRows.length)names.domains='疆域与设治';
-  if(atlas.timeline){names.areas=atlas.west?'封国与王畿':'主要势力范围';names.coasts='古岸带参照';names.wetlands='古湖泽参照'}
-  if(atlas.journeys)names.sites='专题站点与连线';
+  if(reading.book.timeline){names.areas=reading.book.west?'封国与王畿':'主要势力范围';names.coasts='古岸带参照';names.wetlands='古湖泽参照'}
+  if(reading.book.journeys)names.sites='专题站点与连线';
   if(layers.modernBase)Object.assign(names,{streams:'先秦河道参照',coasts:'先秦岸带参照',wetlands:'先秦湖泽参照'});
   const modernKey=key=>['borders','modernCities'].includes(key)||(key==='modernWater'&&!layers.modernBase);
   const visible=key=>layers[key]&&layerAvailable(key);
-  const choices=Object.entries(names).filter(([key])=>!atlas.timeline||atlas.journeys||
+  const choices=Object.entries(names).filter(([key])=>!reading.book.timeline||reading.book.journeys||
     !Array.from($('legend').children).some(btn=>btn.dataset.layer===key&&!btn.hidden));
   dialog('图层',choices.map(([key,title])=>
     '<label><input type="checkbox" value="'+key+'" '+(visible(key)?'checked':'')+'>'+title+'</label>'
   ).join('')+'<p>放大可见更多地名，中原部分地区标到县区。选择史事时会自动显示对应地点。</p>');
   for(const el of $('content').querySelectorAll('input'))el.onchange=()=>{
     layers[el.value]=el.checked;
-    if(el.checked&&modernKey(el.value)&&mode==='ancient'){
+    if(el.checked&&modernKey(el.value)&&reading.mode==='ancient'){
       for(const key of Object.keys(names))if(modernKey(key))layers[key]=key===el.value;
-      mode='compare';
+      reading.mode='compare';
     }
     if(el.checked&&!layerAvailable(el.value)){
-      mode='compare';
+      reading.mode='compare';
       for(const input of $('content').querySelectorAll('input'))input.checked=visible(input.value);
     }
     refresh();
@@ -1527,17 +1562,17 @@ const main=document.querySelector('main');
 const link=(url,name)=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+' ↗</a>';
 const dot=p=>'<i class="dot" style="--tone:'+p.color+'"></i>';
 function openScene(item,save=true){
-  scene=item;targetCity=null;place=null;
+  store.commit('scene',{scene:item,targetCity:null,place:null});
   modal.close();expand(false);
   const [id,title,xy,zoom,question,first,second,refs]=item;
-  const {w,h}=view.frame;
-  view.set(...project(xy),zoom*Math.min(w/1030,h/705,1.6));
+  const {w,h}=reading.view.frame;
+  reading.view.set(...project(xy),zoom*Math.min(w/1030,h/705,1.6));
   Object.assign(layers,{wetlands:true,coasts:true,streams:true,modernWater:true});
   if(id==='jin')Object.assign(layers,{areas:true,cities:true,nations:true,land:true,sites:true});
   setMode('compare');
   const next=landscape.scenes[(landscape.scenes.indexOf(item)+1)%landscape.scenes.length];
   $('landscapes').classList.add('active');
-  $('story').innerHTML='<button class="back">← 回到'+chapter.title+'</button>'+
+  $('story').innerHTML='<button class="back">← 回到'+reading.chapter.title+'</button>'+
     '<div class="rubric">山河变迁 · '+String(landscape.scenes.indexOf(item)+1).padStart(2,'0')+'</div>'+
     '<h1>'+title+'</h1><p class="caption">'+question+'</p><p>'+first+'</p><p>'+second+'</p>'+
     '<div class="chips"><button data-recenter>回到本图</button><button data-next>下一处　'+next[1]+' →</button></div>'+
@@ -1551,7 +1586,7 @@ function openScene(item,save=true){
   for(const btn of $('steps').children)btn.removeAttribute('aria-current');
   $('reader').scrollTop=0;
   document.title=title+' · 山河变迁 | 山河纪年';
-  const hash='#chapter='+chapter.key+'&scene='+id;
+  const hash='#chapter='+reading.chapter.key+'&scene='+id;
   if(save&&location.hash!==hash)history.pushState(null,'',hash);
 }
 $('landscapes').onclick=()=>{
@@ -1564,32 +1599,32 @@ $('landscapes').onclick=()=>{
   };
 };
 function renderStory(){
-  scene=null;$('landscapes').classList.remove('active');
-  const item=place||chapter;
-  const title=place?(place.name===place.city?place.name+'国':place.name+' · '+place.city):chapter.title;
-  const rubric=place?(place.kind==='region'?'区域':'都邑')+' · '+place.king:chapter.date;
-  const related=place?'':'<h3>相关列国</h3><div class="chips">'+chapter.ids.map(id=>{
+  reading.scene=null;$('landscapes').classList.remove('active');
+  const item=reading.place||reading.chapter;
+  const title=reading.place?(reading.place.name===reading.place.city?reading.place.name+'国':reading.place.name+' · '+reading.place.city):reading.chapter.title;
+  const rubric=reading.place?(reading.place.kind==='region'?'区域':'都邑')+' · '+reading.place.king:reading.chapter.date;
+  const related=reading.place?'':'<h3>相关列国</h3><div class="chips">'+reading.chapter.ids.map(id=>{
     const p=places.get(id);
     return '<button data-place="'+id+'">'+dot(p)+p.name+'</button>';
   }).join('')+'</div>';
-  const tail=place?(place.timelineId?'&item=country%3A'+place.timelineId:''):
-    chapter.key==='chengpu'?'&item=event%3Ae25':'';
-  $('story').innerHTML=(place?'<button class="back">← 回到'+chapter.title+'</button>':'')+
+  const tail=reading.place?(reading.place.timelineId?'&item=country%3A'+reading.place.timelineId:''):
+    reading.chapter.key==='chengpu'?'&item=event%3Ae25':'';
+  $('story').innerHTML=(reading.place?'<button class="back">← 回到'+reading.chapter.title+'</button>':'')+
     '<div class="rubric">'+rubric+'</div><h1>'+title+'</h1>'+
     '<button class="loc"><svg viewBox="0 0 24 24"><path d="M12 22C10 19 4 14 4 9a8 8 0 0 1 16 0c0 5-6 10-8 13Z"/><circle cx="12" cy="9" r="2.6"/></svg>'+item.now+' <em>定位</em></button>'+
-    '<button id="pair" title="对照古地和附近的现代城市"><i class="'+(place?'point':'pinKey')+'"></i>'+ (place?place.city:chapter.place)+'<span></span><i class="modernKey"></i>'+pairedCity().name+'<em>对照位置 ↗</em></button>'+
-    (place?'<p>'+place.info+'</p>':chapter.paragraphs.map(s=>'<p>'+s+'</p>').join('')+
-      '<blockquote>'+chapter.quote+link(source,'《春秋》僖公二十八年')+'</blockquote>')+
-    related+'<details><summary>地望说明</summary><p>'+item.how+'</p>'+(place?'<p>参见'+place.basis+'</p>':'')+'</details>'+
+    '<button id="pair" title="对照古地和附近的现代城市"><i class="'+(reading.place?'point':'pinKey')+'"></i>'+ (reading.place?reading.place.city:reading.chapter.place)+'<span></span><i class="modernKey"></i>'+pairedCity().name+'<em>对照位置 ↗</em></button>'+
+    (reading.place?'<p>'+reading.place.info+'</p>':reading.chapter.paragraphs.map(s=>'<p>'+s+'</p>').join('')+
+      '<blockquote>'+reading.chapter.quote+link(source,'《春秋》僖公二十八年')+'</blockquote>')+
+    related+'<details><summary>地望说明</summary><p>'+item.how+'</p>'+(reading.place?'<p>参见'+reading.place.basis+'</p>':'')+'</details>'+
     '<div class="actions">'+link(timeline+tail,'中国朝代时间线')+'<a href="journeys.html#catalog">历史专题</a><button id="copy">复制此页链接</button></div>';
   $('reader').scrollTop=0;
   document.title=title+' · 前632年 | 山河纪年';
   for(const [i,b] of Array.from($('steps').children).entries()){
-    if(chapter===atlas.events[i])b.setAttribute('aria-current','step');
+    if(reading.chapter===reading.book.events[i])b.setAttribute('aria-current','step');
     else b.removeAttribute('aria-current');
   }
 }
-for(const [i,e] of atlas.events.entries()){
+for(const [i,e] of reading.book.events.entries()){
   const btn=document.createElement('button');
   btn.className='chapter';
   btn.innerHTML='<i>0'+(i+1)+'</i><div><span>'+e.date+'</span><b>'+e.short+'</b></div>';
@@ -1597,28 +1632,27 @@ for(const [i,e] of atlas.events.entries()){
   $('steps').append(btn);
 }
 function select(item){
-  targetCity=null;
-  if(mode==='modern')mode='compare';
-  if(item.key){chapter=item;place=null}
-  else place=item;
-  if(place&&!layers.nations&&!layers.cities)layers.nations=true;
-  if(!place)layers.sites=true;
+  reading.targetCity=null;
+  if(reading.mode==='modern')reading.mode='compare';
+  store.commit('selection',item.key?{chapter:item,place:null}:{place:item});
+  if(reading.place&&!layers.nations&&!layers.cities)layers.nations=true;
+  if(!reading.place)layers.sites=true;
   modal.close();
   expand(false);
   focusOn(item);
   renderStory();refresh();
-  const hash='#chapter='+chapter.key+(place?'&place='+place.id:'');
+  const hash='#chapter='+reading.chapter.key+(reading.place?'&place='+reading.place.id:'');
   if(location.hash!==hash)history.pushState(null,'',hash);
 }
 function readHash(){
-  targetCity=null;
+  reading.targetCity=null;
   const params=new URLSearchParams(location.hash.slice(1));
-  chapter=atlas.events.find(e=>e.key===params.get('chapter'))||atlas.events[1];
+  reading.chapter=reading.book.events.find(e=>e.key===params.get('chapter'))||reading.book.events[1];
   const route=landscape.scenes.find(item=>item[0]===params.get('scene'));
   if(route){openScene(route,false);return}
-  place=places.get(params.get('place'))||null;
-  if(place||chapter!==atlas.events[1])focusOn(place||chapter);
-  else view.home();
+  reading.place=places.get(params.get('place'))||null;
+  if(reading.place||reading.chapter!==reading.book.events[1])focusOn(reading.place||reading.chapter);
+  else reading.view.home();
   renderStory();refresh();
 }
 window.addEventListener('hashchange',readHash);
@@ -1633,9 +1667,9 @@ $('story').onclick=async e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
   if(btn.dataset.place)select(places.get(btn.dataset.place));
-  if(btn.classList.contains('back'))select(chapter);
+  if(btn.classList.contains('back'))select(reading.chapter);
   if(btn.id==='pair')comparePair();
-  if(btn.classList.contains('loc')){if(mode==='modern')setMode('compare');targetCity=null;expand(false);focusOn(place||chapter,true)}
+  if(btn.classList.contains('loc')){if(reading.mode==='modern')setMode('compare');reading.targetCity=null;expand(false);focusOn(reading.place||reading.chapter,true)}
   if(btn.id==='copy'){
     try{
       await navigator.clipboard.writeText(location.href);

@@ -1,5 +1,5 @@
 // The same entry points work on Pages and when the downloaded folder is opened locally.
-const entryVolume=atlas.volume;
+const entryVolume=reading.book.volume;
 const bookById=id=>volumes.find(v=>v.volume===id);
 const pending=new Map();
 let navigation=0;
@@ -29,33 +29,33 @@ function cancelNavigation(){
 }
 function saveLocation(hash,replace){
   const file=location.protocol==='file:';
-  const path=file||entryVolume===atlas.volume&&/\/(?:index.html)?$/.test(location.pathname)?'':atlas.volume+'.html';
-  const url=new URL((path?path+location.search:'')+hash+(file&&entryVolume!==atlas.volume?'&volume='+atlas.volume:''),location.href);
+  const path=file||entryVolume===reading.book.volume&&/\/(?:index.html)?$/.test(location.pathname)?'':reading.book.volume+'.html';
+  const url=new URL((path?path+location.search:'')+hash+(file&&entryVolume!==reading.book.volume?'&volume='+reading.book.volume:''),location.href);
   if(url.href!==location.href)history[replace?'replaceState':'pushState'](null,'',url);
 }
 async function goYear(year,id,key,placeId,options={}){
-  const book=volumeFor(volumes,year,id||atlas.volume);
+  const book=volumeFor(volumes,year,id||reading.book.volume);
   if(!book)return false;
   if(!options.play)stop();
-  if(!period&&atlas.volume!==book.volume)showYear(atlas.start,null,null,{fromHash:true});
+  if(!reading.period&&reading.book.volume!==book.volume)showYear(reading.book.start,null,null,{fromHash:true});
   cancelNavigation();
   const request=navigation;
   const name=book.volume;
-  if(name!==atlas.volume){
+  if(name!==reading.book.volume){
     map.setAttribute('aria-busy','true');
     $('status').textContent='正在打开'+book.title+'卷…';
     try{
       await Promise.all([loadHalf(name,books,'data'),loadHalf(name,territories,'territory')]);
     }catch(error){
       if(request===navigation){
-        cancelNavigation();stop();picker.value=atlas.volume+'.html';
+        cancelNavigation();stop();picker.value=reading.book.volume+'.html';
         $('status').textContent=error.message;
         if(options.fromHash)saveLocation(currentHash(),true);
       }
       return false;
     }
     if(request!==navigation)return false;
-    if(options.play&&!clock){cancelNavigation();return false;}
+    if(options.play&&!reading.clock){cancelNavigation();return false;}
     closeDetail();
     mountMap({...books.get(name),...territories.get(name)});
     mountBook();

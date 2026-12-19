@@ -45,16 +45,15 @@ map.insertAdjacentHTML('beforeend','<section id="polityLegend" aria-label="政�
   '<div class="legendTitle"><button id="legendFold" aria-expanded="true"></button><button id="legendType"></button>'+
   '<select id="legendMode" aria-label="政权显示方式"><option value="toggle">显隐</option><option value="accent">突出</option><option value="solo">单独</option></select>'+
   '<button id="restore">全部</button></div><div id="countries"></div></section>');
-$('legendType').onclick=()=>atlas.domains?openDomains():$('territory').click();
+$('legendType').onclick=()=>reading.book.domains?openDomains():$('territory').click();
 $('legendFold').onclick=()=>{
   $('countries').hidden=!$('countries').hidden;
   $('legendFold').setAttribute('aria-expanded',!$('countries').hidden);
   redraw();
 };
-let solo=null;
 function resetPolities(){
-  solo=null;
-  hiddenPolities.clear();accent=null;domainStamp++;
+  reading.solo=null;
+  hiddenPolities.clear();reading.accent=null;domainStamp++;
   refresh();
 }
 $('restore').onclick=resetPolities;
@@ -64,49 +63,49 @@ $('countries').onclick=e=>{
   if(!id)return;
   switch($('legendMode').value){
     case 'solo':{
-      solo=solo===id?null:id;
+      reading.solo=reading.solo===id?null:id;
       hiddenPolities.clear();
       break;
     }
-    case 'accent':accent=accent===id?null:id;break;
+    case 'accent':reading.accent=reading.accent===id?null:id;break;
     default:if(!hiddenPolities.delete(id))hiddenPolities.add(id);
   }
   domainStamp++;refresh();
 };
 let legendKey='';
 function refreshPolities(){
-  if(!period)return;
-  $('polityLegend').hidden=mode==='modern';
-  const current=[...period.active.values()];
-  if(solo&&(!period.active.has(solo)||$('legendMode').value!=='solo')){
-    solo=null;hiddenPolities.clear();domainStamp++;
+  if(!reading.period)return;
+  $('polityLegend').hidden=reading.mode==='modern';
+  const current=[...reading.period.active.values()];
+  if(reading.solo&&(!reading.period.active.has(reading.solo)||$('legendMode').value!=='solo')){
+    reading.solo=null;hiddenPolities.clear();domainStamp++;
   }
-  if(solo){
+  if(reading.solo){
     hiddenPolities.clear();
-    for(const p of current)if(p.id!==solo)hiddenPolities.add(p.id);
+    for(const p of current)if(p.id!==reading.solo)hiddenPolities.add(p.id);
   }
-  if(accent&&!period.active.has(accent)){accent=null;domainStamp++}
-  const key=current.map(p=>p.id+p.name+p.color).join('/')+layers.fiefs+(atlas.west&&period.year===770);
+  if(reading.accent&&!reading.period.active.has(reading.accent)){reading.accent=null;domainStamp++}
+  const key=current.map(p=>p.id+p.name+p.color).join('/')+layers.fiefs+(reading.book.west&&reading.period.year===770);
   if(legendKey!==key){
     legendKey=key;
     $('countries').innerHTML=current.map(p=>'<button data-id="'+p.id+'">'+dot(p)+p.name+'</button>').join('');
   }
-  $('legendFold').textContent=period.phase?.name||atlas.title;
+  $('legendFold').textContent=reading.period.phase?.name||reading.book.title;
   const outlines=layers.domains?domainRows.filter(r=>r.record.kind==='map'):[];
   const keyRow=outlines[0]||domainRows.find(r=>r.record.kind==='line'||r.record.kind==='contested');
-  $('legendType').textContent=layers.domains&&keyRow?domainDate(keyRow.record)+' · '+domainKinds[keyRow.record.kind]+' ↗':atlas.domains?'疆域图录 ↗':'分封关系 ↗';
+  $('legendType').textContent=layers.domains&&keyRow?domainDate(keyRow.record)+' · '+domainKinds[keyRow.record.kind]+' ↗':reading.book.domains?'疆域图录 ↗':'分封关系 ↗';
   for(const btn of $('countries').children){
     const id=btn.dataset.id,visible=!hiddenPolities.has(id);
-    const picked=accent===id;
+    const picked=reading.accent===id;
     btn.setAttribute('aria-pressed',$('legendMode').value==='accent'?picked:visible);
     btn.classList.toggle('muted',!visible);
     btn.classList.toggle('highlight',picked);
     const path=areaPaths.get(id),name=nationLabels.get(id);
     if(path){
       path.style.display=visible?'':'none';
-      path.style.opacity=picked ? .72 : accent ? .1 : outlines.some(row=>row.record.state===id) ? .06 : place?.id===id ? .55 : .33;
+      path.style.opacity=picked ? .72 : reading.accent ? .1 : outlines.some(row=>row.record.state===id) ? .06 : reading.place?.id===id ? .55 : .33;
     }
-    name.style.opacity=!accent||picked?'1':'.42';
+    name.style.opacity=!reading.accent||picked?'1':'.42';
   }
   $('association').style.display=hiddenPolities.has('zhou')?'none':'';
 }

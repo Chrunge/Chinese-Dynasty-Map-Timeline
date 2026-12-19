@@ -15,12 +15,12 @@ const chronology=[...eventsById.values()].sort((a,b)=>b[0].year-a[0].year);
 const shortYear=y=>y>0?'前'+y:String(1-y);
 function stepTarget(dir,annual=false){
   if(annual){
-    const year=period.year-dir;
-    return volumeFor(volumes,year,atlas.volume)&&{year};
+    const year=reading.period.year-dir;
+    return volumeFor(volumes,year,reading.book.volume)&&{year};
   }
-  const index=chapter?chronology.findIndex(group=>group.some(e=>e.volume===atlas.volume&&e.key===chapter.key)):-1;
-  const target=index>=0?chronology[index+dir]:dir===1?chronology.find(g=>g[0].year<period.year):chronology.findLast(g=>g[0].year>period.year);
-  return target?.find(e=>e.volume===atlas.volume)||target?.[0];
+  const index=reading.chapter?chronology.findIndex(group=>group.some(e=>e.volume===reading.book.volume&&e.key===reading.chapter.key)):-1;
+  const target=index>=0?chronology[index+dir]:dir===1?chronology.find(g=>g[0].year<reading.period.year):chronology.findLast(g=>g[0].year>reading.period.year);
+  return target?.find(e=>e.volume===reading.book.volume)||target?.[0];
 }
 function stepTime(dir,play=false){
   const target=stepTarget(dir,$('playMode').value==='years');
@@ -38,13 +38,13 @@ function drawAxis(follow=false){
   const width=axis.clientWidth;
   if(!width)return;
   $('axis').classList.toggle('compactAxis',width<1080);
-  const pos=eraStart-period.year+.5;
+  const pos=eraStart-reading.period.year+.5;
   if(follow&&(pos<offset||pos>offset+windowYears))offset=pos-windowYears/2;
   offset=clamp(offset,0,allYears-windowYears);
   const x=t=>(t-offset)*width/windowYears;
   $('needle').style.left=x(pos)+'px';
   $('needle').hidden=x(pos)<0||x(pos)>width;
-  const key=[offset,windowYears,width,atlas.volume].join('/');
+  const key=[offset,windowYears,width,reading.book.volume].join('/');
   if(key===axisKey)return;
   axisKey=key;
   const detail=windowYears<Math.min(540,width*.55);
@@ -52,7 +52,7 @@ function drawAxis(follow=false){
   function band(v,i,start,end,title,row,rows,state='',color){
     const l=Math.max(0,x(eraStart-start)),r=Math.min(width,x(eraStart-end+1)),w=r-l;
     if(w<1)return;
-    const active=v.volume===atlas.volume&&!state;
+    const active=v.volume===reading.book.volume&&!state;
     const label=w>title.length*13+6?title:w>=17?({'魏晋南北朝':'魏晋','五代十国':'五代','宋辽金':'宋辽'}[title]||title.slice(0,2)):'';
     const tip=title+' · '+westRange({start,end});
     bands.push('<button '+(w<28?'class="tight" ':'')+'data-volume="'+v.volume+'" data-polity="'+state+'" data-from="'+start+'" data-to="'+end+'" title="'+tip+'" aria-label="'+tip+'"'+(active?' aria-current="true"':'')+
@@ -68,7 +68,7 @@ function drawAxis(follow=false){
     // Greedy interval packing keeps concurrent polities on separate rows.
     const ends=[],list=[];
     const midpoint=eraStart-Math.floor(offset+windowYears/2);
-    const v=volumeFor(volumes,midpoint,atlas.volume);
+    const v=volumeFor(volumes,midpoint,reading.book.volume);
     for(const [start,end,name,color,id] of v.bands){
       if(x(eraStart-end+1)>0&&x(eraStart-start)<width)list.push({start,end,name,color,id});
     }
@@ -118,7 +118,7 @@ function yearAt(clientX){
   return eraStart-clamp(Math.floor(offset+fraction*windowYears),0,allYears-1);
 }
 function showHover(e){
-  const y=yearAt(e.clientX),book=volumeFor(volumes,y,atlas.volume);
+  const y=yearAt(e.clientX),book=volumeFor(volumes,y,reading.book.volume);
   hoverYear.textContent=westYear(y)+' · '+book.title;
   hoverYear.style.left=clamp(e.clientX-axis.parentElement.getBoundingClientRect().left,80,axis.parentElement.clientWidth-80)+'px';
   hoverYear.hidden=false;
@@ -143,10 +143,10 @@ axis.onpointermove=e=>{
 };
 async function chooseBand(btn){
   const {volume,from,to,polity}=btn.dataset;
-  const year=clamp(period.year,+to,+from);
-  if(await goYear(period.year===year?year:+from,volume)&&polity&&period.active.has(polity)){
+  const year=clamp(reading.period.year,+to,+from);
+  if(await goYear(reading.period.year===year?year:+from,volume)&&polity&&reading.period.active.has(polity)){
     $('legendMode').value='accent';
-    hiddenPolities.clear();accent=polity;domainStamp++;refresh();
+    hiddenPolities.clear();reading.accent=polity;domainStamp++;refresh();
   }
 }
 axis.onpointerup=e=>{
@@ -161,7 +161,7 @@ axis.onlostpointercapture=axis.onpointercancel=()=>{dragAxis=null};
 axis.onclick=e=>{if(!e.detail&&e.target.closest('button'))chooseBand(e.target.closest('button'))};
 axis.onkeydown=e=>{
   const direction={ArrowRight:1,ArrowLeft:-1}[e.key];
-  if(direction)goYear(period.year-direction);
+  if(direction)goYear(reading.period.year-direction);
   else if(e.key==='+'||e.key==='=')zoomAxis(.65,.5);
   else if(e.key==='-')zoomAxis(1.5,.5);
   else if(e.key==='Home')goYear(eraStart);
@@ -187,6 +187,6 @@ $('goDate').onsubmit=e=>{
 };
 $('yearReadout').oninput=e=>e.target.setCustomValidity('');
 $('yearReadout').onfocus=e=>e.target.select();
-$('yearReadout').onblur=e=>{e.target.setCustomValidity('');e.target.value=westYear(period.year)};
+$('yearReadout').onblur=e=>{e.target.setCustomValidity('');e.target.value=westYear(reading.period.year)};
 $('playMode').onchange=()=>{stop();updateControls()};
-new ResizeObserver(()=>{if(period)drawAxis()}).observe(axis);
+new ResizeObserver(()=>{if(reading.period)drawAxis()}).observe(axis);

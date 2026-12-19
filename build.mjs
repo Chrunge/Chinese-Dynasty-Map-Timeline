@@ -41,8 +41,8 @@ const volumes=[...Object.entries(periods),['journeys',journeys]];
 function render(atlas){
  const timed=!!atlas.timeline;
 
- const viewScripts=atlas.journeys?['catalog','journeys']:timed?['runtime','territory','axis','events','workspace','west']:['reader'];
- const parts=['west-period','navigation','geometry','domains','basemap','map','library','dialogs',...viewScripts];
+ const viewScripts=atlas.journeys?['catalog','journeys']:timed?['runtime','territory','axis','events','workspace','timeline/sections','app/playback','search/volume','reader/detail','app/controller']:['reader'];
+ const parts=['west-period','navigation','geometry','state/store','domain/selection','app/session','domains','basemap','map','library','dialogs',...viewScripts];
  let html=read('src/index.html');
  const current=atlas===data?journeys:atlas;
  const picker='<select id="volumePicker" aria-label="朝代与专题">'+volumes.map(([id,v])=>

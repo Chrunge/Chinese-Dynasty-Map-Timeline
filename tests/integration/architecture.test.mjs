@@ -23,7 +23,7 @@ test('兼容十二卷、首页、城濮与专题入口，离线脚本路径全�
 test('历史计算与数据访问不能反向引用界面，领域层不执行 I/O',()=>{
  const files=readdirSync('src',{recursive:true}).map(f=>f.replaceAll('\\','/'));
  for(const path of files.filter(f=>/^(domain|repository|state)\/.*\.js$|^west-period.js$/.test(f))){
-   const code=read('src/'+path);
+   const code=read('src/'+path).replace(/^\s*\/\/.*$/gm,'');
    assert.doesNotMatch(code,/from ['"][^'"]*(?:reader|map|app|timeline|topics|search)\//,path);
    if(!path.startsWith('repository/'))assert.doesNotMatch(code,/\b(document|window|fetch|loadPack|localStorage|history|location)\b|\$\('/,path);
  }

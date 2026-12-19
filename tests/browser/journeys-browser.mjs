@@ -19,7 +19,7 @@ try{
  await loc('#query').fill('吴越争霸');
  await click('#cards [data-route="B16"]');
  assert.match(page.url(),/route=B16&step=8/);
- const ready=(id,i=0)=>page.waitForFunction(([id,i])=>typeof route!=='undefined'&&route?.id===id&&index===i,[id,i]);
+ const ready=(id,i=0)=>page.waitForFunction(([id,i])=>typeof reading.route!=='undefined'&&reading.route?.id===id&&reading.index===i,[id,i]);
  await ready('B16',7);
  assert.equal(await loc('#topics [aria-pressed="true"]').count(),1);
  await click('a[href="journeys.html#catalog"]');
@@ -62,7 +62,7 @@ try{
  await ready('B16',7);assert.match(await loc('#date span').innerText(),/战国/);
  await click('#catalog');await loc('#query').fill('桂陵');
  await click('#cards [data-route="guiling"]');
- await page.waitForFunction(()=>route?.id==='guiling');
+ await page.waitForFunction(()=>reading.route?.id==='guiling');
  await click('#track [data-step="0"]');
  await click('#playRoute');await page.waitForTimeout(6200);
  assert.equal(await loc('#progress').innerText(),'02 / 05');
